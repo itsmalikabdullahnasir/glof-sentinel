@@ -68,11 +68,11 @@ export function FilmBar({ from, to, day, playing, onPlay, onSeek, label, dark, c
             className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
           />
         </div>
-        <div className={`relative mt-2 h-5 text-sm ${soft}`} aria-hidden="true">
+        <div className={`@container relative mt-2 h-5 text-sm ${soft}`} aria-hidden="true">
           {months.map(({ d, month, year }) => (
             <span
               key={d}
-              className={`absolute -translate-x-1/2 whitespace-nowrap ${month % 6 === 1 ? "" : month === 2 ? "hidden" : month % 6 === 4 ? "max-sm:hidden" : "max-lg:hidden"}`}
+              className={`absolute -translate-x-1/2 whitespace-nowrap ${month % 6 === 1 ? "" : month === 2 ? "hidden" : month % 6 === 4 ? "@max-md:hidden" : "@max-2xl:hidden"}`}
               style={{ left: `${Math.min(Math.max(x(d), 2), 97)}%` }}
             >
               {month === 1 ? year : MONTHS[month - 1]}
