@@ -1,0 +1,112 @@
+"""Measure open lake area in one Sentinel-2 crop.
+
+Settings were chosen on Shisper Lake, December 2021 to June 2022, and nothing else.
+See docs/milestone-2.md for how they perform on other years.
+"""
+
+from dataclasses import dataclass
+
+import numpy as np
+from rasterio.features import geometry_mask
+from scipy import ndimage
+
+from .lakes import Lake
+from .sentinel2 import Crop
+
+METHOD_VERSION = "s2-0.1"
+PIXEL_M2 = 100
+
+NDWI_THRESHOLD = 0.04
+NDWI_SPREAD = 0.02  # the area change over +/- this threshold feeds the uncertainty
+SMOOTHING = 5  # median filter width in pixels
+MIN_LAKE_PIXELS = 30  # smaller bodies are reported as no lake
+MIN_VISIBLE_PCT = 70
+FROZEN_SNOW_PCT = 40
+
+# SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
+# Class 11 (snow/ice) is not masked: it often covers real lake water here.
+HIDDEN_CLASSES = (0, 1, 3, 8, 9, 10)
+
+
+@dataclass
+class Measurement:
+    status: str  # ok, cloudy or frozen
+    visible_pct: float
+    snow_pct: float  # of the visible search area
+    area_m2: float | None = None
+    uncertainty_m2: float | None = None
+    ice_pct: float | None = None  # of the lake body
+    confidence: str | None = None
+    mask: np.ndarray | None = None
+
+
+def ratio(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    # Offset-corrected reflectance can be slightly negative in deep shadow.
+    a, b = np.maximum(a, 0), np.maximum(b, 0)
+    return (a - b) / np.maximum(a + b, 0.01)
+
+
+def largest_body(water: np.ndarray) -> np.ndarray:
+    labels, count = ndimage.label(water)
+    if not count:
+        return water
+    sizes = np.bincount(labels.ravel())
+    sizes[0] = 0
+    return labels == sizes.argmax()
+
+
+def perimeter_m(mask: np.ndarray) -> float:
+    """Outline length from pixel edges, scaled for the stair-step effect (pi/4)."""
+    padded = np.pad(mask, 1).astype(int)
+    edges = np.abs(np.diff(padded, axis=0)).sum() + np.abs(np.diff(padded, axis=1)).sum()
+    return edges * 10 * np.pi / 4
+
+
+def grade(visible_pct: float, ice_pct: float, relative_error: float) -> str:
+    if visible_pct >= 95 and ice_pct <= 5 and relative_error <= 0.15:
+        return "high"
+    if visible_pct >= 80 and ice_pct <= 20 and relative_error <= 0.30:
+        return "medium"
+    return "low"
+
+
+def measure(crop: Crop, lake: Lake) -> Measurement:
+    inside = ~geometry_mask([lake.extent], crop.scl.shape, crop.affine)
+    hidden = np.isin(crop.scl, HIDDEN_CLASSES) | np.isnan(crop.refl).any(axis=0)
+    seen = inside & ~hidden
+    visible_pct = 100 * seen.sum() / inside.sum()
+    if visible_pct < MIN_VISIBLE_PCT:
+        return Measurement("cloudy", visible_pct, 0.0)
+
+    green, nir, swir = (np.nan_to_num(crop.band(b)) for b in ("B03", "B08", "B11"))
+    ndwi, mndwi = ratio(green, nir), ratio(green, swir)
+    snow = (green > 0.35) & (mndwi > 0.4)
+    snow_pct = 100 * (snow & seen).sum() / seen.sum()
+    if snow_pct > FROZEN_SNOW_PCT:
+        return Measurement("frozen", visible_pct, snow_pct)
+
+    smooth = ndimage.median_filter(ndwi, SMOOTHING)
+
+    def body(threshold):
+        return largest_body((smooth > threshold) & (mndwi > 0) & seen)
+
+    mask = body(NDWI_THRESHOLD)
+    if mask.sum() < MIN_LAKE_PIXELS:
+        # "No lake" is a real result, but only as good as the view of the search area.
+        confidence = "high" if visible_pct >= 95 and snow_pct <= 5 else "low"
+        area, error, ice_pct = 0.0, float(MIN_LAKE_PIXELS * PIXEL_M2), 0.0
+        return Measurement(
+            "ok", visible_pct, snow_pct, area, error, ice_pct, confidence, np.zeros_like(mask)
+        )
+
+    area = float(mask.sum() * PIXEL_M2)
+    outline_error = 5 * perimeter_m(mask)
+    low, high = body(NDWI_THRESHOLD + NDWI_SPREAD), body(NDWI_THRESHOLD - NDWI_SPREAD)
+    threshold_error = (high.sum() - low.sum()) * PIXEL_M2 / 2
+    touching = ndimage.binary_dilation(mask, iterations=3) & inside & hidden
+    hidden_error = touching.sum() * PIXEL_M2
+    error = float(np.sqrt(outline_error**2 + threshold_error**2 + hidden_error**2))
+    ice = (green > 0.25) & (mndwi > 0.6)
+    ice_pct = 100 * (ice & mask).sum() / mask.sum()
+    confidence = grade(visible_pct, ice_pct, error / area)
+    return Measurement("ok", visible_pct, snow_pct, area, error, ice_pct, confidence, mask)
