@@ -41,12 +41,17 @@ class Crop:
     def save(self, path: Path) -> None:
         # Reflectance is stored as integers of 1/10000, with -32768 for no data.
         packed = np.where(np.isnan(self.refl), -32768, np.round(self.refl * 10000))
-        partial = path.with_suffix(".part.npz")
-        np.savez_compressed(
-            partial, refl=packed.clip(-32768, 32767).astype("int16"), scl=self.scl,
-            affine=np.array(self.affine[:6]), scene_id=self.scene_id,
-            acquired_at=self.acquired_at.isoformat(),
-        )  # fmt: skip
+        # Write under another suffix, so a half-written file never matches *.npz.
+        partial = path.with_suffix(".part")
+        arrays = {
+            "refl": packed.clip(-32768, 32767).astype("int16"),
+            "scl": self.scl,
+            "affine": np.array(self.affine[:6]),
+            "scene_id": self.scene_id,
+            "acquired_at": self.acquired_at.isoformat(),
+        }
+        with partial.open("wb") as file:
+            np.savez_compressed(file, **arrays)
         partial.replace(path)
 
     @classmethod
