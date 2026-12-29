@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f3f7f6;
+  --color-card: #ffffff;
+  --color-ink: #10262c;
+  --color-muted: #4f656b;
+  --color-line: #d3dedc;
+  --color-lake: #0d7580;
+  --color-deep: #0a4c57;
+  --color-milk: #cfe7e4;
+  --color-faint: #9fb0b3;
+  --color-amber: #fdf0d2;
+  --color-umber: #5c4100;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display-face), sans-serif;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lake);
+  outline-offset: 2px;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-page > * + * {
+  margin-top: 1rem;
+}
+.prose-page h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+.prose-page ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-page li + li {
+  margin-top: 0.4rem;
+}
+.prose-page a,
+.link {
+  color: var(--color-lake);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
