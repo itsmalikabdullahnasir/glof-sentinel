@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: thin cloud and radar checks are built, but the method failed on an unseen lake, so it needs a redesign before expanding; see [results](docs/milestone-3.md).
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, and expanding to about 20 lakes is next; see [results](docs/milestone-3.md).
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -85,7 +85,7 @@ glof-sentinel/
 1. Search for new scenes. Keep one per acquisition: the archive holds duplicates from different processing versions, and the newest version wins.
 2. Convert to reflectance, applying the -1000 offset for processing baseline 04.00 and later. Missing this would create a false jump in the time series.
 3. Mask cloud and shadow. Record how much of the maximum lake extent was visible.
-4. Calculate NDWI and MNDWI, smooth over 5 x 5 pixels, apply NDWI > 0.04 and MNDWI > 0, and drop specks. Otsu was dropped after testing. All parts of a split lake are counted.
+4. Give each pixel a water probability from a small logistic model, keep those above 0.3, and drop specks. This replaced fixed NDWI thresholds, which failed on dark lakes. All parts of a split lake are counted.
 5. Reject or downgrade observations with poor visibility, snow/ice labels, or disagreement between the two indices.
 6. If Sentinel-2 is unusable that week, try Sentinel-1 using the same orbit direction each time. Mark lakes in radar shadow as unsuitable.
 7. Save area, uncertainty, confidence, outline and quick-look image.
@@ -114,7 +114,7 @@ These limits are starting values. I will tune them on the two-year history. The 
 | Karambar | 36.878, 73.701 | High-altitude lake; tests freezing. Confirmed in imagery |
 | Attabad | 36.312, 74.850 | **Control:** landslide-dammed, not glacial. Its northern arm floods in summer and dries by autumn, so only the main basin is a stable comparison |
 
-Borith was added as an unseen test lake. Milestone 3 expands to about 20 lakes, including Chitral, only after a redesigned method passes on a held-out random sample of inventory lakes. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
+Borith was added as an unseen test lake. Milestone 3 expands to about 20 lakes, including Chitral, now that the redesigned method has passed on a held-out random sample of inventory lakes. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
 
 ### Validation
 
