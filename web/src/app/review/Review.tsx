@@ -29,6 +29,46 @@ const ACTIONS: Record<Status, [Status, string][]> = {
 };
 const button =
   "cursor-pointer rounded-md border border-line bg-card px-3 py-1.5 hover:border-lake disabled:opacity-50";
+const field = "mt-1 block w-full rounded-md border border-line bg-card px-3 py-2";
+const primary = "cursor-pointer rounded-md bg-lake px-4 py-2 font-semibold text-white";
+
+function ChangePassword() {
+  const [message, setMessage] = useState("");
+  async function submit(form: FormData) {
+    const password = String(form.get("new-password"));
+    if (password !== form.get("repeat-password")) {
+      setMessage("The two passwords are different. Type them again.");
+      return;
+    }
+    const { error } = await db!.auth.updateUser({ password });
+    setMessage(error ? `The password was not changed: ${error.message}` : "Your password is changed.");
+  }
+  return (
+    <details className="mt-10">
+      <summary className="cursor-pointer text-lake">Change password</summary>
+      <form action={submit} className="mt-4 max-w-sm space-y-4">
+        {[
+          ["new-password", "New password, at least 10 characters"],
+          ["repeat-password", "New password again"],
+        ].map(([name, label]) => (
+          <label key={name} className="block">
+            {label}
+            <input
+              name={name}
+              type="password"
+              autoComplete="new-password"
+              minLength={10}
+              required
+              className={field}
+            />
+          </label>
+        ))}
+        <button className={primary}>Change password</button>
+        <p role="status">{message}</p>
+      </form>
+    </details>
+  );
+}
 
 function SignIn() {
   const [message, setMessage] = useState("");
@@ -40,7 +80,6 @@ function SignIn() {
     });
     setMessage(error ? "That email and password did not work. Check both and try again." : "");
   }
-  const field = "mt-1 block w-full rounded-md border border-line bg-card px-3 py-2";
   return (
     <form action={submit} className="mt-8 max-w-sm space-y-4">
       <label className="block">
@@ -58,7 +97,7 @@ function SignIn() {
         Password
         <input name="password" type="password" autoComplete="current-password" required className={field} />
       </label>
-      <button className="cursor-pointer rounded-md bg-lake px-4 py-2 font-semibold text-white">Sign in</button>
+      <button className={primary}>Sign in</button>
       <p role="alert">{message}</p>
     </form>
   );
@@ -127,6 +166,7 @@ function Flags({ session }: { session: Session }) {
           </li>
         ))}
       </ul>
+      <ChangePassword />
     </div>
   );
 }
