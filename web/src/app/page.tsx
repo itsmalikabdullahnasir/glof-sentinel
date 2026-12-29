@@ -16,13 +16,13 @@ function Row({ lake }: { lake: Lake }) {
       <td className="hidden py-2 pl-4 sm:table-cell">
         {first && last && <Silhouette before={first} after={last} />}
       </td>
-      <th scope="row" className="px-4 py-3 text-left font-semibold">
+      <th scope="row" className="py-3 pr-2 pl-4 text-left font-semibold sm:px-4">
         <Link href={`/lakes/${lake.slug}`} className="after:absolute after:inset-0 hover:text-lake">
           {lake.name}
         </Link>
         {lake.is_control && <span className="block font-normal text-muted">Control lake</span>}
       </th>
-      <td className="px-4 py-3">
+      <td className="px-2 py-3 whitespace-nowrap sm:px-4">
         {lake.latest ? (
           <>
             {lake.latest.area > 0 ? `${formatArea(lake.latest.area)} km²` : "No lake"}
@@ -32,7 +32,7 @@ function Row({ lake }: { lake: Lake }) {
           <span className="text-muted">None yet</span>
         )}
       </td>
-      <td className="px-4 py-3">
+      <td className="px-2 py-3 sm:px-4">
         <Change change={lake.change} />
       </td>
     </tr>
@@ -97,15 +97,15 @@ export default function Home() {
         <section key={region} className="mt-12">
           <h2 className="text-2xl font-bold">{region}</h2>
           <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-card">
-            <table className="w-full min-w-[30rem]">
+            <table className="w-full">
               <thead className="text-left text-[0.95rem] text-muted">
                 <tr>
                   <th scope="col" className="hidden w-28 py-3 pl-4 font-normal sm:table-cell">
                     Shape
                   </th>
-                  <th scope="col" className="px-4 py-3 font-normal">Lake</th>
-                  <th scope="col" className="px-4 py-3 font-normal">Latest trusted area</th>
-                  <th scope="col" className="px-4 py-3 font-normal">
+                  <th scope="col" className="py-3 pr-2 pl-4 font-normal sm:px-4">Lake</th>
+                  <th scope="col" className="px-2 py-3 font-normal sm:px-4">Latest trusted area</th>
+                  <th scope="col" className="px-2 py-3 font-normal sm:px-4">
                     Late summer {years[0]} to {years[1]}
                   </th>
                 </tr>
