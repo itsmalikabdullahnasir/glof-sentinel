@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, and expanding to about 20 lakes is next; see [results](docs/milestone-3.md).
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, but it can mistake winter shadow for water, which needs fixing before expanding to about 20 lakes; see [results](docs/milestone-3.md).
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -114,7 +114,7 @@ These limits are starting values. I will tune them on the two-year history. The 
 | Karambar | 36.878, 73.701 | High-altitude lake; tests freezing. Confirmed in imagery |
 | Attabad | 36.312, 74.850 | **Control:** landslide-dammed, not glacial. Its northern arm floods in summer and dries by autumn, so only the main basin is a stable comparison |
 
-Borith was added as an unseen test lake. Milestone 3 expands to about 20 lakes, including Chitral, now that the redesigned method has passed on a held-out random sample of inventory lakes. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
+Borith was added as an unseen test lake. Milestone 3 expands to about 20 lakes, including Chitral, once the winter shadow problem is fixed. The redesigned method has already passed on a held-out random sample of inventory lakes. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
 
 ### Validation
 

@@ -23,7 +23,7 @@ This covers one autumn (2020) and lakes of at least 0.01 km².
 
 ![Shisper Lake: measured and published area](docs/images/shisper_series.png)
 
-Black mountain shadow can also be mistaken for water. See [milestone 3](docs/milestone-3.md) for the full results, including earlier versions that failed.
+Deep winter shadow can also be mistaken for water: one shaded, empty valley was reported as a large lake at medium confidence. Readings from November to May should not be trusted yet. See [milestone 3](docs/milestone-3.md) for the full results, including earlier versions that failed.
 
 ## Setup
 
