@@ -29,7 +29,9 @@ STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 LAKES = [
     dict(slug="shisper", name="Shisper", lon=74.5682, lat=36.3583, type="ice_dammed",
          control=False, scene="S2B_MSIL2A_20220505T054639_R048_T43SDA_20220505T202040",
-         clip=(74.555, 36.350, 74.5745, 36.368), buffer_m=50),
+         # In May 2019 the lake reached further up the valley than in 2022.
+         also="S2B_MSIL2A_20190531T054649_R048_T43SDA_20201006T203905",
+         clip=(74.548, 36.350, 74.5745, 36.370), buffer_m=50),
     dict(slug="passu", name="Passu", lon=74.8801, lat=36.4574, type="proglacial",
          control=False, scene="S2C_MSIL2A_20260817T054631_R048_T43SDA_20260817T085418",
          clip=(74.868, 36.451, 74.890, 36.463), buffer_m=100),
@@ -64,13 +66,13 @@ def read_crop(item, bounds):
     return np.stack([(b - offset) / 10000 for b, _ in bands]), bands[0][1]
 
 
-def water_outline(refl, affine, seed, clip):
-    """Outline of the NDWI > 0 body nearest the seed, after removing thin channels."""
+def water_outline(refl, affine, clip):
+    """Outline of the largest NDWI > 0 body in the clip box, after removing thin channels."""
     nir, _, green = refl
     water = (green - nir) / np.maximum(green + nir, 1e-3) > 0
     parts = [shape(g) for g, v in shapes(water.astype("uint8"), water, transform=affine) if v]
     clipped = [p.intersection(clip) for p in parts if p.intersects(clip)]
-    lake = min(clipped, key=lambda p: (p.distance(seed), -p.area))
+    lake = max(clipped, key=lambda p: p.area)
     opened = lake.buffer(-15).buffer(15)
     if opened.geom_type == "MultiPolygon":
         opened = max(opened.geoms, key=lambda p: p.area)
@@ -78,7 +80,8 @@ def water_outline(refl, affine, seed, clip):
 
 
 def build(job):
-    lake, item, inventory = job
+    lake, items, inventory = job
+    item = items[lake["scene"]]
     seed = Point(to_utm(lake["lon"], lake["lat"]))
     if "inventory_id" in lake:
         outline = inventory[lake["inventory_id"]]
@@ -89,8 +92,12 @@ def build(job):
         clip = transform(box(*lake["clip"]), to_utm, interleaved=False)
         view = clip.buffer(500).bounds
         refl, affine = read_crop(item, view)
-        outline = water_outline(refl, affine, seed, clip)
+        outline = water_outline(refl, affine, clip)
         source = f"Sentinel-2 scene {lake['scene']}"
+        if "also" in lake:
+            other = water_outline(*read_crop(items[lake["also"]], view), clip)
+            outline = outline.union(other)
+            source += f" and {lake['also']}"
     extent = outline.buffer(lake["buffer_m"]).simplify(5)
     if extent.geom_type == "MultiPolygon":
         extent = max(extent.geoms, key=lambda p: p.area)
@@ -129,10 +136,10 @@ def main():
     (ROOT / "output").mkdir(exist_ok=True)
     _, inventory = load_inventory(ROOT / "data/raw/HKH-PK.zip")
     client = pystac_client.Client.open(STAC, modifier=pc.sign_inplace)
-    ids = sorted({lake["scene"] for lake in LAKES})
+    ids = sorted({lake[k] for lake in LAKES for k in ("scene", "also") if k in lake})
     items = {i.id: i for i in client.search(collections=["sentinel-2-l2a"], ids=ids).items()}
     with ThreadPoolExecutor(5) as pool:
-        features = list(pool.map(build, [(lk, items[lk["scene"]], inventory) for lk in LAKES]))
+        features = list(pool.map(build, [(lk, items, inventory) for lk in LAKES]))
     text = json.dumps({"type": "FeatureCollection", "features": features}, indent=1)
     (ROOT / "data/lakes.geojson").write_text(text + "\n", encoding="utf-8", newline="\n")
 

@@ -5,7 +5,7 @@
 | Lake | Extent source |
 |---|---|
 | Karambar, Attabad | HKH-PK-2020 inventory outline plus 100 m |
-| Shisper | Sentinel-2 water outline, 5 May 2022, plus 50 m |
+| Shisper | Sentinel-2 water outlines, 31 May 2019 and 5 May 2022 combined, plus 50 m |
 | Passu, Badswat | Sentinel-2 water outline, 17 August 2026, plus 100 m |
 
 ## HKH-PK-2020 glacial lake inventory
@@ -18,7 +18,7 @@
 
 ## Sentinel-2
 
-Contains modified Copernicus Sentinel data (2022, 2026), read through Microsoft Planetary Computer.
+Contains modified Copernicus Sentinel data (2018-2024, 2026), read through Microsoft Planetary Computer.
 
 ## Notes from checking the lakes by eye
 
