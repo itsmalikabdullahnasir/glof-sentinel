@@ -1,6 +1,6 @@
 # Milestone 4: weekly job
 
-29 December 2026. **In progress:** the job works and saves its results as files. The database upload waits for a hosted Supabase project.
+29 December 2026. **Done except for two things:** a run started by the schedule has not been seen yet, and the database upload waits for a hosted Supabase project.
 
 ## What it does
 
@@ -9,7 +9,9 @@
 1. runs the test suite;
 2. looks for new Sentinel-2 images of all 20 lakes over the last 30 days;
 3. measures the ones not yet recorded, with method `s2-1.1`;
-4. adds them to [`data/observations`](../data/observations), one CSV file per lake, and commits the change.
+4. adds them to [`data/observations`](../data/observations), one CSV file per lake;
+5. refreshes the lake summary and the late summer images and outlines for the website, and commits everything;
+6. uploads readings and private flags to the database, if there is one.
 
 [`last_run.json`](../data/observations/last_run.json) says when it last ran, how many images it added and what went wrong, if anything.
 
@@ -35,8 +37,7 @@ A run takes about a minute.
 | The archive changes or goes quiet | The run fails if no image is newer than 14 days |
 | The method changes | Images still inside the search period are measured again under the new version number. Older ones need a separate backfill |
 
-## Not included yet
+## Not included
 
-- **Flags.** Growth and shrinkage flags are private review items. This repository and its run logs are public, so flags wait for the database.
-- **Lake outlines and preview images**, which the website will need.
+- **Flags in public.** Growth and shrinkage flags are private review items. This repository and its run logs are public, so flags only go to the database. See [milestone 5](milestone-5.md#flags).
 - **Radar.** It is only reliable at Karambar.
