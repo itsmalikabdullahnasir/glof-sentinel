@@ -10,7 +10,7 @@ from affine import Affine
 from shapely.geometry import Point, box
 
 from glof_sentinel.lakes import Lake, load_lakes
-from glof_sentinel.sentinel2 import BANDS, Crop, newest_versions, to_reflectance
+from glof_sentinel.sentinel2 import BANDS, Crop, newest_versions, one_per_pass, tile, to_reflectance
 from glof_sentinel.terrain import Terrain
 from glof_sentinel.water import measure as measure_with_terrain
 
@@ -65,6 +65,16 @@ def test_cloud_gives_no_area():
     assert m.status == "cloudy" and m.area_m2 is None
 
 
+def test_scene_saved_without_reflectance_is_cloudy_and_keeps_its_visible_share():
+    crop = scene(SQUARE)
+    full = scene(SQUARE)
+    full.scl[10:60] = crop.scl[10:60] = 9
+    crop.refl[:] = np.nan
+    m = measure(crop, LAKE)
+    assert m.status == measure(full, LAKE).status == "cloudy"
+    assert m.visible_pct == pytest.approx(measure(full, LAKE).visible_pct)
+
+
 def test_partial_cloud_lowers_confidence_and_adds_uncertainty():
     crop = scene(SQUARE)
     crop.scl[30:45, 30:70] = 9
@@ -112,6 +122,21 @@ def test_newest_processing_version_wins():
         [item("new", 5, "05.10"), item("old", 5, "04.00"), item("b", 1, "04.00")]
     )
     assert [i.id for i in kept] == ["b", "new"]
+
+
+def test_tile_is_read_from_old_and_new_archive_records():
+    old = SimpleNamespace(properties={"s2:mgrs_tile": "43SDV"})
+    new = SimpleNamespace(properties={"grid:code": "MGRS-43SDV"})
+    assert tile(old) == tile(new) == "43SDV"
+
+
+def test_one_tile_is_kept_per_pass_whatever_the_order():
+    items = [
+        SimpleNamespace(datetime=1, properties={"s2:mgrs_tile": name})
+        for name in ("42SXF", "43SCV", "43SBV")
+    ]
+    assert [tile(i) for i in one_per_pass(items)] == ["43SBV"]
+    assert [tile(i) for i in one_per_pass(items[::-1])] == ["43SBV"]
 
 
 def test_crop_survives_saving(tmp_path):

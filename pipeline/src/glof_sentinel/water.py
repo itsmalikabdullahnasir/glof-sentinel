@@ -19,7 +19,7 @@ from rasterio.features import geometry_mask
 from scipy import ndimage
 
 from .lakes import Lake
-from .sentinel2 import Crop
+from .sentinel2 import CLOUD_CLASSES, MIN_VISIBLE_PCT, MISSING_CLASSES, Crop, sky_hides
 from .terrain import Terrain, scene_shadow
 
 METHOD_VERSION = "s2-1.1"
@@ -30,16 +30,12 @@ SURE, POSSIBLE = 0.65, 0.15  # the area between these feeds the uncertainty
 BAND_SMOOTHING = 3  # median filter width in pixels
 PROBABILITY_SMOOTHING = 0.7  # Gaussian sigma in pixels
 MIN_LAKE_PIXELS = 30  # smaller bodies are reported as no lake
-MIN_VISIBLE_PCT = 70
 SNOWY_PCT = 40
 SHADOW_TOLERANCE = 3  # degrees; also treat ground this close to mountain shadow as shaded
 MAX_SHADED_SHARE = 0.25  # a lake with more of it in mountain shadow is hidden, not measured
 WIDE_SHADOW_PCT = 25  # a cloud shadow label covering more land than this is believed
 
-# SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
-# Class 11 (snow/ice) is not masked: it often covers real lake water here.
-MISSING_CLASSES = (0, 1)
-CLOUD_CLASSES = (8, 9, 10)
+# Scene classification labels. Class 11 (snow/ice) is not masked: it often covers real lake water.
 SCL_CLOUD_SHADOW = 3  # often painted over dark lakes by mistake
 SCL_WATER = 6
 
@@ -143,6 +139,8 @@ def mostly_sunlit(water: np.ndarray, shade: np.ndarray) -> np.ndarray:
 
 
 def measure(crop: Crop, lake: Lake, terrain: Terrain, model: dict = _MODEL) -> Measurement:
+    if np.isnan(crop.refl).all():  # only the classification was downloaded, see read_crop
+        return Measurement("cloudy", 100 - sky_hides(crop.scl, crop.affine, lake), 0.0)
     inside = ~geometry_mask([lake.extent], crop.scl.shape, crop.affine)
     probability = water_probability(crop, model)
     hidden_by_sky = missing(crop) | np.isin(crop.scl, CLOUD_CLASSES)
