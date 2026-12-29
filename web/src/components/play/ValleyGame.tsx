@@ -33,7 +33,7 @@ export function ValleyGame() {
   const sound = useRef<Sound | null>(null);
   const pins = useRef<(HTMLButtonElement | null)[]>([]);
   const bridgePin = useRef<HTMLButtonElement>(null);
-  const live = useRef({ paused: false, slow: false, fast: false, phase: "start" as Phase, seen: 0, hud: 0 });
+  const live = useRef({ paused: false, slow: false, fast: false, phase: "start" as Phase, seen: 0, hud: 0, sharp: 1, slowness: 0 });
 
   const [levelIndex, setLevelIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("start");
@@ -64,7 +64,7 @@ export function ValleyGame() {
   const size = useCallback(() => {
     const box = stage.current;
     if (!box) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, box.clientWidth < 700 ? 1.75 : 1.5);
+    const ratio = Math.min(window.devicePixelRatio || 1, box.clientWidth < 700 ? 1.75 : 1.5) * live.current.sharp;
     scene.current?.resize(box.clientWidth, box.clientHeight, ratio, margins(box.clientWidth, live.current.phase));
   }, []);
 
@@ -101,6 +101,13 @@ export function ValleyGame() {
       last = now;
       if (document.hidden) return;
       const s = live.current;
+      // On a slow graphics card, draw fewer pixels rather than fewer pictures.
+      s.slowness = s.slowness * 0.95 + (real > 0.03 ? 0.05 : 0);
+      if (s.slowness > 0.7 && s.sharp > 0.4) {
+        s.sharp *= 0.75;
+        s.slowness = 0;
+        size();
+      }
       const g = game.current;
       const view = scene.current;
       const passed = s.paused && s.phase === "play" ? 0 : real * (s.fast ? 4 : s.slow ? 0.5 : 1);
@@ -149,7 +156,7 @@ export function ValleyGame() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [size]);
   useEffect(
     () => () => {
       sound.current?.close();
