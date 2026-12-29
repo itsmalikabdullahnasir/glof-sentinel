@@ -1,0 +1,753 @@
+[
+ {
+  "slug": "shisper",
+  "name": "Shisper",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "ice_dammed",
+  "is_control": false,
+  "seed_lon": 74.5682,
+  "seed_lat": 36.3583,
+  "suparco_id": null,
+  "latest": {
+   "date": "2026-10-28",
+   "area": 0.0,
+   "uncertainty": 0.003,
+   "confidence": "high"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 90,
+   "ok": 81
+  },
+  "trusted": 38,
+  "seasons": {
+   "2025": {
+    "readings": 3,
+    "area": 0.0,
+    "uncertainty": 0.003,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 5,
+    "area": 0.0,
+    "uncertainty": 0.003,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "passu",
+  "name": "Passu",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "proglacial",
+  "is_control": false,
+  "seed_lon": 74.8801,
+  "seed_lat": 36.4574,
+  "suparco_id": null,
+  "latest": {
+   "date": "2026-11-10",
+   "area": 0.0,
+   "uncertainty": 0.003,
+   "confidence": "high"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 75,
+   "ok": 96
+  },
+  "trusted": 10,
+  "seasons": {
+   "2025": null,
+   "2026": null
+  },
+  "change": "too few readings"
+ },
+ {
+  "slug": "badswat",
+  "name": "Badswat",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "debris_dammed",
+  "is_control": false,
+  "seed_lon": 74.0354,
+  "seed_lat": 36.5469,
+  "suparco_id": null,
+  "latest": {
+   "date": "2026-10-31",
+   "area": 0.6139,
+   "uncertainty": 0.1125,
+   "confidence": "medium"
+  },
+  "images": 171,
+  "status": {
+   "ok": 91,
+   "cloudy": 77,
+   "shaded": 3
+  },
+  "trusted": 51,
+  "seasons": {
+   "2025": {
+    "readings": 11,
+    "area": 0.7174,
+    "uncertainty": 0.0983,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 6,
+    "area": 0.8762,
+    "uncertainty": 0.0804,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "karambar",
+  "name": "Karambar",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 73.7012,
+  "seed_lat": 36.8784,
+  "suparco_id": null,
+  "latest": {
+   "date": "2026-11-30",
+   "area": 2.7454,
+   "uncertainty": 0.6588,
+   "confidence": "medium"
+  },
+  "images": 170,
+  "status": {
+   "cloudy": 92,
+   "frozen": 24,
+   "ok": 54
+  },
+  "trusted": 46,
+  "seasons": {
+   "2025": {
+    "readings": 13,
+    "area": 2.6336,
+    "uncertainty": 0.0618,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 7,
+    "area": 2.6344,
+    "uncertainty": 0.0628,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "attabad",
+  "name": "Attabad",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "landslide_dammed",
+  "is_control": true,
+  "seed_lon": 74.85,
+  "seed_lat": 36.3116,
+  "suparco_id": null,
+  "latest": {
+   "date": "2026-10-11",
+   "area": 3.3551,
+   "uncertainty": 0.8303,
+   "confidence": "medium"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 74,
+   "shaded": 25,
+   "ok": 72
+  },
+  "trusted": 48,
+  "seasons": {
+   "2025": {
+    "readings": 12,
+    "area": 3.9674500000000004,
+    "uncertainty": 0.42255,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 10,
+    "area": 3.6343,
+    "uncertainty": 0.5037,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "borith",
+  "name": "Borith",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": true,
+  "seed_lon": 74.8626,
+  "seed_lat": 36.4302,
+  "suparco_id": null,
+  "latest": {
+   "date": "2026-12-07",
+   "area": 0.1283,
+   "uncertainty": 0.014,
+   "confidence": "high"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 83,
+   "ok": 87,
+   "frozen": 1
+  },
+  "trusted": 59,
+  "seasons": {
+   "2025": {
+    "readings": 8,
+    "area": 0.12555,
+    "uncertainty": 0.014700000000000001,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 7,
+    "area": 0.1237,
+    "uncertainty": 0.0139,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "chatiboi",
+  "name": "Chatiboi Glacier lake",
+  "region": "Chitral",
+  "lake_type": "proglacial",
+  "is_control": false,
+  "seed_lon": 73.2876,
+  "seed_lat": 36.814,
+  "suparco_id": 3,
+  "latest": {
+   "date": "2026-10-26",
+   "area": 0.2833,
+   "uncertainty": 0.0221,
+   "confidence": "medium"
+  },
+  "images": 342,
+  "status": {
+   "ok": 184,
+   "cloudy": 114,
+   "frozen": 44
+  },
+  "trusted": 58,
+  "seasons": {
+   "2025": {
+    "readings": 3,
+    "area": 0.196,
+    "uncertainty": 0.03,
+    "by_hand": true
+   },
+   "2026": {
+    "readings": 22,
+    "area": 0.27675,
+    "uncertainty": 0.0297,
+    "by_hand": false
+   }
+  },
+  "change": "grew +41%"
+ },
+ {
+  "slug": "lashkargaz",
+  "name": "Lake near Lashkargaz",
+  "region": "Chitral",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 73.4286,
+  "seed_lat": 36.8849,
+  "suparco_id": 118,
+  "latest": {
+   "date": "2026-11-30",
+   "area": 0.18,
+   "uncertainty": 0.0198,
+   "confidence": "high"
+  },
+  "images": 257,
+  "status": {
+   "frozen": 62,
+   "cloudy": 85,
+   "ok": 110
+  },
+  "trusted": 70,
+  "seasons": {
+   "2025": {
+    "readings": 19,
+    "area": 0.186,
+    "uncertainty": 0.0179,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 12,
+    "area": 0.1795,
+    "uncertainty": 0.017849999999999998,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "bashkar-gol",
+  "name": "Bashkar Gol Chatt",
+  "region": "Chitral",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 72.3339,
+  "seed_lat": 35.912,
+  "suparco_id": 99,
+  "latest": {
+   "date": "2026-12-08",
+   "area": 1.6363,
+   "uncertainty": 0.2124,
+   "confidence": "high"
+  },
+  "images": 339,
+  "status": {
+   "ok": 174,
+   "cloudy": 125,
+   "shaded": 1,
+   "frozen": 39
+  },
+  "trusted": 127,
+  "seasons": {
+   "2025": {
+    "readings": 26,
+    "area": 1.6091000000000002,
+    "uncertainty": 0.0606,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 23,
+    "area": 1.6268,
+    "uncertainty": 0.058,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "zhagi-chhat",
+  "name": "Zhagi Chhat",
+  "region": "Chitral",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 72.1947,
+  "seed_lat": 35.8011,
+  "suparco_id": 131,
+  "latest": {
+   "date": "2026-10-09",
+   "area": 0.5765,
+   "uncertainty": 0.0715,
+   "confidence": "high"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 57,
+   "frozen": 50,
+   "ok": 64
+  },
+  "trusted": 42,
+  "seasons": {
+   "2025": {
+    "readings": 14,
+    "area": 0.5705,
+    "uncertainty": 0.061450000000000005,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 13,
+    "area": 0.5603,
+    "uncertainty": 0.0591,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "suroor-ojorik",
+  "name": "Suroor Ojorik",
+  "region": "Chitral",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 71.8,
+  "seed_lat": 36.181,
+  "suparco_id": 112,
+  "latest": {
+   "date": "2026-09-29",
+   "area": 0.2514,
+   "uncertainty": 0.0473,
+   "confidence": "medium"
+  },
+  "images": 172,
+  "status": {
+   "cloudy": 50,
+   "ok": 70,
+   "frozen": 52
+  },
+  "trusted": 31,
+  "seasons": {
+   "2025": {
+    "readings": 13,
+    "area": 0.2309,
+    "uncertainty": 0.0217,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 12,
+    "area": 0.24214999999999998,
+    "uncertainty": 0.0203,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "madak-lasht",
+  "name": "Lake near Madak Lasht",
+  "region": "Chitral",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 71.9968,
+  "seed_lat": 35.8317,
+  "suparco_id": 90,
+  "latest": {
+   "date": "2026-10-29",
+   "area": 0.0526,
+   "uncertainty": 0.0097,
+   "confidence": "medium"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 54,
+   "frozen": 43,
+   "ok": 74
+  },
+  "trusted": 59,
+  "seasons": {
+   "2025": {
+    "readings": 16,
+    "area": 0.09355,
+    "uncertainty": 0.0106,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 8,
+    "area": 0.09154999999999999,
+    "uncertainty": 0.00995,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "darband",
+  "name": "Lake near Darband",
+  "region": "Chitral",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 71.3732,
+  "seed_lat": 35.9796,
+  "suparco_id": 79,
+  "latest": {
+   "date": "2026-10-09",
+   "area": 0.0863,
+   "uncertainty": 0.012,
+   "confidence": "high"
+  },
+  "images": 171,
+  "status": {
+   "cloudy": 50,
+   "ok": 60,
+   "frozen": 57,
+   "shaded": 4
+  },
+  "trusted": 39,
+  "seasons": {
+   "2025": {
+    "readings": 14,
+    "area": 0.0847,
+    "uncertainty": 0.0092,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 14,
+    "area": 0.0837,
+    "uncertainty": 0.0087,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "darkut",
+  "name": "Lake near Darkut",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 73.4062,
+  "seed_lat": 36.6423,
+  "suparco_id": 62,
+  "latest": {
+   "date": "2026-10-08",
+   "area": 0.1621,
+   "uncertainty": 0.0255,
+   "confidence": "medium"
+  },
+  "images": 170,
+  "status": {
+   "frozen": 18,
+   "cloudy": 79,
+   "ok": 70,
+   "shaded": 3
+  },
+  "trusted": 49,
+  "seasons": {
+   "2025": {
+    "readings": 12,
+    "area": 0.17135,
+    "uncertainty": 0.0232,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 8,
+    "area": 0.17375000000000002,
+    "uncertainty": 0.022699999999999998,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "atro-sar",
+  "name": "Atro Sar",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 73.6462,
+  "seed_lat": 36.6443,
+  "suparco_id": 59,
+  "latest": {
+   "date": "2026-12-07",
+   "area": 1.0553,
+   "uncertainty": 0.1583,
+   "confidence": "medium"
+  },
+  "images": 170,
+  "status": {
+   "ok": 61,
+   "cloudy": 86,
+   "frozen": 23
+  },
+  "trusted": 50,
+  "seasons": {
+   "2025": {
+    "readings": 10,
+    "area": 1.0992000000000002,
+    "uncertainty": 0.0511,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 6,
+    "area": 1.09965,
+    "uncertainty": 0.051699999999999996,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "chatorkhand",
+  "name": "Lake near Chatorkhand",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 73.955,
+  "seed_lat": 36.2646,
+  "suparco_id": 60,
+  "latest": {
+   "date": "2026-11-30",
+   "area": 0.2334,
+   "uncertainty": 0.0424,
+   "confidence": "medium"
+  },
+  "images": 172,
+  "status": {
+   "frozen": 32,
+   "cloudy": 83,
+   "ok": 57
+  },
+  "trusted": 46,
+  "seasons": {
+   "2025": {
+    "readings": 11,
+    "area": 0.3189,
+    "uncertainty": 0.0205,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 5,
+    "area": 0.3145,
+    "uncertainty": 0.0198,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "khukhush",
+  "name": "Khukhush Lake",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 72.6117,
+  "seed_lat": 35.9939,
+  "suparco_id": 97,
+  "latest": {
+   "date": "2026-12-08",
+   "area": 1.9988,
+   "uncertainty": 0.0936,
+   "confidence": "high"
+  },
+  "images": 341,
+  "status": {
+   "ok": 167,
+   "cloudy": 108,
+   "frozen": 66
+  },
+  "trusted": 134,
+  "seasons": {
+   "2025": {
+    "readings": 27,
+    "area": 2.1398,
+    "uncertainty": 0.0931,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 28,
+    "area": 2.1321,
+    "uncertainty": 0.09855,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "rama",
+  "name": "Rama Lake",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 74.786,
+  "seed_lat": 35.3301,
+  "suparco_id": 74,
+  "latest": {
+   "date": "2026-11-07",
+   "area": 0.123,
+   "uncertainty": 0.0147,
+   "confidence": "high"
+  },
+  "images": 346,
+  "status": {
+   "frozen": 63,
+   "cloudy": 198,
+   "ok": 85
+  },
+  "trusted": 43,
+  "seasons": {
+   "2025": {
+    "readings": 14,
+    "area": 0.15335,
+    "uncertainty": 0.013049999999999999,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 3,
+    "area": 0.1611,
+    "uncertainty": 0.0208,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "rupal",
+  "name": "Rupal valley lake",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 74.616,
+  "seed_lat": 35.1929,
+  "suparco_id": 66,
+  "latest": {
+   "date": "2026-11-30",
+   "area": 0.0794,
+   "uncertainty": 0.0088,
+   "confidence": "high"
+  },
+  "images": 180,
+  "status": {
+   "frozen": 26,
+   "cloudy": 93,
+   "ok": 61
+  },
+  "trusted": 39,
+  "seasons": {
+   "2025": {
+    "readings": 8,
+    "area": 0.07825,
+    "uncertainty": 0.00865,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 3,
+    "area": 0.077,
+    "uncertainty": 0.0093,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ },
+ {
+  "slug": "kharmang",
+  "name": "Lake in upper Kharmang",
+  "region": "Gilgit-Baltistan",
+  "lake_type": "other_glacial",
+  "is_control": false,
+  "seed_lon": 76.5172,
+  "seed_lat": 34.8134,
+  "suparco_id": 71,
+  "latest": {
+   "date": "2026-10-03",
+   "area": 0.1598,
+   "uncertainty": 0.0227,
+   "confidence": "high"
+  },
+  "images": 175,
+  "status": {
+   "cloudy": 71,
+   "frozen": 56,
+   "ok": 48
+  },
+  "trusted": 24,
+  "seasons": {
+   "2025": {
+    "readings": 8,
+    "area": 0.18130000000000002,
+    "uncertainty": 0.0176,
+    "by_hand": false
+   },
+   "2026": {
+    "readings": 4,
+    "area": 0.17604999999999998,
+    "uncertainty": 0.0218,
+    "by_hand": false
+   }
+  },
+  "change": "no clear change"
+ }
+]
