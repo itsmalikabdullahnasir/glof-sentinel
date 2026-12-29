@@ -1,6 +1,6 @@
 # Milestone 3, part 1: testing on Karambar and Attabad
 
-29 December 2026. Radar, the confidence update and more lakes are still to come.
+29 December 2026. See part 2 below for thin cloud, radar and the Borith test.
 
 **In short:** the first run failed on Karambar and exposed a real flaw. After a fix, Karambar passed a new test on unseen 2025-26 images. Attabad failed that test because its northern arm really does flood and dry out each year. Thin cloud is now the main known source of wrong readings.
 
@@ -55,3 +55,69 @@ Without a fix, this could raise false "lake is draining" flags.
 5. Test the changed method on a lake it has not seen.
 
 Data: [2020 comparison](results/inventory_validation_s2-0.3.md), [stability](results/stability_s2-0.3.md) and full series in [results](results).
+
+# Part 2: thin cloud, radar and the Borith test
+
+29 December 2026. Optical method `s2-0.4`, radar method `s1-0.1`.
+
+**In short:** Borith, a lake never used in the design, **failed all four checks**. The water index does not work reliably on dark lakes. The method is not ready to expand to 20 lakes.
+
+## Thin cloud detection
+
+A pixel is now treated as unclear when the scene classification says water or shadow but the index says land, or when its colour is flat and bluish like haze. Unclear pixels lower the confidence and add to the uncertainty.
+
+- All the misleading thin cloud and shadow readings found in part 1 are now low confidence or rejected.
+- Karambar, July-October 2025-26: 100% of trusted readings are within 15% of their median, up from 92%.
+- Another flaw was fixed: on very dark water some bands are stored as 0, which was read as missing data.
+
+## Radar
+
+Radar can confirm that water is still there. It never says a lake has gone, because wind can make water look like land. Each lake calibrates its own viewing directions on 2025 images and is tested on 2026.
+
+| Lake | Usable directions | Result |
+|---|---|---|
+| Karambar | 2 of 2 | Confirmed the lake in 6 of 6 checks; area about 8% too large |
+| Attabad | 0 of 3 | Rejected: overlap 0.55 to 0.64, below the 0.70 needed |
+| Borith | 0 of 3 | Rejected: overlap 0.54 to 0.68 |
+| Shisper | none | Floating ice hides the lake even when full. It never wrongly confirmed water after the 2022 flood |
+
+Radar is safe to use, but so far it helps only at Karambar. Calibration depends on the optical outlines, so poor outlines at Borith may also have hurt its score.
+
+## Borith test
+
+Pass marks and method were committed before the run (`0e1b793`).
+
+| Check | Result | Verdict |
+|---|---|---|
+| Size, autumn 2020, within 15% of 0.127 km² | No usable scene | **fail** |
+| Steady, July-October 2025-26, at least 90% within 15% | 86% of only 7 scenes | **fail** |
+| No false drainage | 3 of 34 scenes more than 40% too low | **fail** |
+| Radar confirms the lake | No usable direction | **fail** |
+
+Two of the false drainage readings said "no lake" with **high** confidence.
+
+**Cause:** the lake is easy to see in every image checked, and hardly changes. The index compares two bands, and on dark water with slight haze or glare the two are almost equal, so the result is close to random. Winter readings, when the water is brighter, match the inventory (0.12 to 0.13 km²).
+
+## A simpler rule, tried afterwards
+
+Exploratory only, chosen after seeing every lake: call a pixel water if it is less than half as bright in infrared as the brighter ground around it.
+
+| Lake | Result |
+|---|---|
+| Borith, July-October 2025-26 | 32 scenes, median 0.132 km², 100% within 15% |
+| Karambar, July-October 2025-26 | 23 scenes, median 2.643 km², 100% within 15% |
+| Karambar, autumn 2020 | 2% below the inventory |
+| Attabad, July-October 2025-26 | 94% within 15% |
+| Shisper | **Fails:** false lake in all 62 clear scenes after the lake had gone, up to 0.51 km² |
+
+Darkness suits clear lakes and the index suits ice-filled ones. Neither works for both.
+
+## What to do next
+
+Three lakes in a row have each exposed a new flaw, so fixing one lake at a time is not converging. Before adding lakes to the site:
+
+1. Take a random sample of about 60 lakes from the 2020 inventory, of mixed size and type.
+2. Use 30 to design one method that combines both rules, and lock it.
+3. Test it once on the other 30, and publish that score.
+
+Data: [Borith](results/borith_validation_s2-0.4.md), [radar](results/radar_check_s1-0.1.md) and full series in [results](results).
