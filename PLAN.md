@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 in progress.
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md).
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -17,7 +17,7 @@ Checked at Shisper Lake, without an account or API key.
 | Sentinel-2 L2A | Works. 87 items in 2026, 35 with under 30% tile cloud. Latest: 27 Dec 2026 |
 | Sentinel-1 RTC | Works. 91 items in 2026. Latest: 28 Dec 2026 |
 | Sentinel-1 GRD | Works. 100 items in 2026. Latest: 28 Dec 2026 |
-| PlanetScope lake inventory, Sept 2020 | [Zenodo record](https://doi.org/10.5281/zenodo.15476013): 8,808 lakes, shapefile, 4.6 MB, CC BY 4.0. Not downloaded yet |
+| PlanetScope lake inventory, Sept 2020 | [Zenodo record](https://doi.org/10.5281/zenodo.15476013): 8,808 lakes, shapefile, 4.6 MB, CC BY 4.0. Downloaded and checked |
 
 ### Trial measurement: Shisper Lake, May 2022
 
@@ -109,10 +109,10 @@ These limits are starting values. I will tune them on the two-year history. The 
 | Lake | Approx. lat, lon | Role |
 |---|---|---|
 | Shisper | 36.358, 74.568 | Ice-dammed; has published areas for validation. Located in imagery |
-| Passu | 36.457, 74.879 | Glacial lake. From OpenStreetMap |
-| Badswat | near 36.552, 74.046 | Position is the village; the lake must be located in imagery |
-| Karambar | 36.878, 73.701 | High-altitude lake; tests freezing. From OpenStreetMap |
-| Attabad | 36.346, 74.865 | **Control:** landslide-dammed, not glacial; tests stability on a large lake |
+| Passu | 36.457, 74.880 | Glacial lake. Confirmed in imagery |
+| Badswat | 36.547, 74.035 | River lake behind a debris fan. Confirmed in 2018 and 2026 imagery |
+| Karambar | 36.878, 73.701 | High-altitude lake; tests freezing. Confirmed in imagery |
+| Attabad | 36.312, 74.850 | **Control:** landslide-dammed, not glacial. Its northern arm has silted up, so only the main basin is a stable comparison |
 
 Milestone 3 expands this to about 20 lakes, including Chitral, from the Zenodo inventory and named lakes in official reports. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
 
@@ -121,7 +121,7 @@ Milestone 3 expands this to about 20 lakes, including Chitral, from the Zenodo i
 | Target | Compared with |
 |---|---|
 | Shisper, 2019-2022 | Dated areas in Lovell & Muhammad (2025) |
-| Passu and one other lake | September 2020 outlines in the Zenodo inventory |
+| Karambar and Attabad | September 2020 outlines in the Zenodo inventory. Passu, Badswat and Shisper are not in it |
 
 Report bias, mean absolute error and outline overlap, separately for full and partly drained lakes. **Goal:** within 15% for clear, full lakes. If it misses, the real figure gets published.
 
@@ -139,6 +139,7 @@ Report bias, mean absolute error and outline overlap, separately for full and pa
 - RLS is on for every table. Only the pipeline's service key inserts data; an admin can update a flag's review status.
 - `status` is `ok`, `cloudy`, `frozen` or `failed`, so gaps are visible instead of silently missing.
 - A unique key on lake, scene and method version makes reruns safe.
+- An area cannot be stored without its uncertainty and confidence, or for a cloudy or frozen scene.
 - `villages` is separate because one village can sit below several lakes.
 - Downstream villages come from OpenStreetMap and are filtered by valley and elevation. The site will call them "nearby downstream settlements", not a flood-zone prediction.
 
