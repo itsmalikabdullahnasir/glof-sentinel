@@ -4,10 +4,13 @@ Rules and pass marks are in docs/shadow-protocol.md.
 """
 
 import json
+import subprocess
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
-from functools import partial
+from functools import cache, partial
 from pathlib import Path
+from types import ModuleType
 
 from fetch_terrain import terrain_for
 from sample_score import lakes_in_split
@@ -15,10 +18,12 @@ from shapely import union_all
 
 from glof_sentinel.lakes import Lake, load_lakes
 from glof_sentinel.sentinel2 import Crop
+from glof_sentinel.water import measure
 
 ROOT = Path(__file__).resolve().parents[2]
 SITES = ROOT / "data/validation/dry_sites.geojson"
-TRUSTED = ("high", "medium")
+TRUSTED = {"high", "medium"}
+OLD_METHOD = "bbab254"  # the commit that locked s2-1.0
 
 
 @dataclass
@@ -56,7 +61,21 @@ def places(split: str) -> dict[str, list[tuple[Lake, str, float]]]:
     return found
 
 
-def read_lake(split, old, new, job) -> list[Reading]:
+@cache
+def old_method():
+    """The water module as it was at s2-1.0, read from git so the comparison cannot drift."""
+    path = "pipeline/src/glof_sentinel/water.py"
+    command = ["git", "show", f"{OLD_METHOD}:{path}"]
+    source = subprocess.run(command, cwd=ROOT, capture_output=True, check=True).stdout
+    module = ModuleType("glof_sentinel.water_s2_1_0")
+    module.__package__ = "glof_sentinel"
+    module.__file__ = str(ROOT / path)  # it loads water_model.json, unchanged, from here
+    sys.modules[module.__name__] = module
+    exec(compile(source, path, "exec"), module.__dict__)
+    return module
+
+
+def read_lake(split, job) -> list[Reading]:
     slug, spots = job
     terrain = terrain_for(slug)
     readings = []
@@ -66,16 +85,16 @@ def read_lake(split, old, new, job) -> list[Reading]:
             crop = cut(wide, lake)
             results = [
                 (m.status, m.area_m2, m.confidence)
-                for m in (old(crop, lake, None), new(crop, lake, terrain))
+                for m in (old_method().measure(crop, lake), measure(crop, lake, terrain))
             ]
             readings.append(Reading(lake.slug, kind, path.stem, area, *results))
     return readings
 
 
-def read_split(split: str, old, new) -> list[Reading]:
+def read_split(split: str) -> list[Reading]:
     """Measure every place on every image with both methods."""
     with ProcessPoolExecutor(8) as pool:
-        done = pool.map(partial(read_lake, split, old, new), places(split).items())
+        done = pool.map(partial(read_lake, split), places(split).items())
         return [r for rows in done for r in rows]
 
 
