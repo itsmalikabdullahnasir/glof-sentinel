@@ -1,6 +1,6 @@
 # Milestone 4: weekly job
 
-29 December 2026. **Done except for two things:** a run started by the schedule has not been seen yet, and the database upload waits for a hosted Supabase project.
+29 December 2026. **Done except for two things:** a run started by the schedule has not been seen yet, and the database upload waits for its secret key.
 
 ## What it does
 
@@ -11,7 +11,7 @@
 3. measures the ones not yet recorded, with method `s2-1.1`;
 4. adds them to [`data/observations`](../data/observations), one CSV file per lake;
 5. refreshes the lake summary and the late summer images and outlines for the website, and commits everything;
-6. uploads readings and private flags to the database, if there is one.
+6. uploads lakes, readings and private flags to the database, if its key is set.
 
 [`last_run.json`](../data/observations/last_run.json) says when it last ran, how many images it added and what went wrong, if anything.
 
