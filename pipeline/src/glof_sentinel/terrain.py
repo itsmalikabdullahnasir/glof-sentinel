@@ -91,38 +91,26 @@ def sun_position(when: datetime, lon: float, lat: float) -> tuple[float, float]:
     return float(np.degrees(np.arcsin(up))), float(np.degrees(np.arctan2(east, north)) % 360)
 
 
-def shadow_margin(terrain: Terrain, elevation: float, azimuth: float) -> np.ndarray:
-    """How far each cell lies below the edge of the sunlight, in metres.
+def shadow_margin(terrain, elevation, azimuth, affine: Affine, shape) -> np.ndarray:
+    """How far each pixel of an image grid lies below the edge of the sunlight, in metres.
 
     Positive means shadow. Values near zero are uncertain, because the elevation model has errors.
     The azimuth is measured from grid north.
     """
-    step = PIXEL
-    angle = np.radians(azimuth)
-    drop = step * np.tan(np.radians(elevation))  # the sun ray climbs this much per step
-    d_row, d_col = -np.cos(angle), np.sin(angle)
-    height = terrain.height
-    highest = float(height.max())
-    margin = np.full(height.shape, -np.inf, "float32")
-    for i in range(1, int(REACH / step) + 1):
-        if height.min() + i * drop > highest:
-            break  # no terrain can reach the ray any more
-        toward = ndimage.shift(
-            height, (-i * d_row, -i * d_col), order=1, mode="constant", cval=-1e4, prefilter=False
-        )
-        np.maximum(margin, toward - i * drop - height, out=margin)
-    return margin
-
-
-def on_grid(terrain: Terrain, values: np.ndarray, affine: Affine, shape) -> np.ndarray:
-    """Resample terrain values onto an image grid."""
     rows, cols = np.mgrid[: shape[0], : shape[1]] + 0.5
     x, y = affine.c + affine.a * cols, affine.f + affine.e * rows
-    where = [
-        (y - terrain.affine.f) / terrain.affine.e - 0.5,
-        (x - terrain.affine.c) / terrain.affine.a - 0.5,
-    ]
-    return ndimage.map_coordinates(values, where, order=1, mode="nearest")
+    row = (y - terrain.affine.f) / terrain.affine.e - 0.5
+    col = (x - terrain.affine.c) / terrain.affine.a - 0.5
+    ground = ndimage.map_coordinates(terrain.height, [row, col], order=1, mode="nearest")
+    climb = PIXEL * np.tan(np.radians(elevation))  # the sun ray rises this much per step
+    angle = np.radians(azimuth)
+    room = float(terrain.height.max() - ground.min())  # above this no terrain can block the ray
+    margin = np.full(shape, -np.inf, "float32")
+    for i in range(1, min(int(REACH / PIXEL), int(room / climb) + 1) + 1):
+        ahead = [row - i * np.cos(angle), col + i * np.sin(angle)]
+        terrain_there = ndimage.map_coordinates(terrain.height, ahead, order=1, cval=-1e4)
+        np.maximum(margin, terrain_there - i * climb - ground, out=margin)
+    return margin
 
 
 def scene_shadow(terrain: Terrain, when: datetime, affine: Affine, shape) -> np.ndarray:
@@ -132,4 +120,4 @@ def scene_shadow(terrain: Terrain, when: datetime, affine: Affine, shape) -> np.
     elevation, azimuth = sun_position(when + PASS_DELAY, lon, lat)
     # Grid north drifts from true north away from the zone's central meridian (75°E).
     azimuth -= (lon - 75) * np.sin(np.radians(lat))
-    return on_grid(terrain, shadow_margin(terrain, elevation, azimuth), affine, shape)
+    return shadow_margin(terrain, elevation, azimuth, affine, shape)
