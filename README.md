@@ -25,6 +25,19 @@ This covers one autumn (2020) and lakes of at least 0.01 km².
 
 **Winter gives few readings.** Most lakes are frozen, cloudy or in mountain shadow from November to March, and are recorded that way with no area. Shadow used to be mistaken for water. On 1,028 readings of dry ground in an unseen winter, the current version gave no trusted false lake, against 16 before. The winter test as a whole still failed one check, on a lake that had really shrunk. April and May are untested. See [milestone 3](docs/milestone-3.md) for the full results, including earlier versions that failed.
 
+## Twenty lakes over two years
+
+The tracker now covers 20 lakes, 7 of them in Chitral. The 14 newest come from the list of potentially dangerous lakes that Pakistan's space agency, SUPARCO, [monitors](https://space4climate.gov.pk/glof-monitoring-status-05-august-2026/).
+
+![Measured area of 20 lakes, 2025 and 2026](docs/images/two_years.png)
+
+- **The lake at Chatiboi Glacier grew by nearly half** between October 2025 and October 2026, as the ice melted back. The automatic comparison missed this, because the method counted the glacier front as water in 2025. The growth was found by eye.
+- **No other lake showed a clear change** between late summer 2025 and 2026. Passu had no trusted summer reading to compare.
+- **Shisper held no lake** in either summer.
+- **Cloud shadow still causes false jumps:** 7 of 903 trusted readings showed sudden growth that was not real. One reading is never enough to act on.
+
+Details: [summary table](docs/results/two_year/summary.md) and [milestone 3, part 5](docs/milestone-3.md#part-5-twenty-lakes-over-two-years).
+
 ## Setup
 
 Needs Python 3.12. Docker is only needed for the database tests.

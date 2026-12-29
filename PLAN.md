@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, and winter shadow no longer produces trusted false lakes, though the winter test failed one of its four checks. Next is expanding to about 20 lakes; see [results](docs/milestone-3.md).
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, winter shadow no longer produces trusted false lakes (though the winter test failed one of its four checks), and 20 lakes have been measured over two years; see [results](docs/milestone-3.md). Next is the weekly job.
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -96,7 +96,7 @@ glof-sentinel/
 
 **Flags:** only from medium or high confidence observations, and always as private review items.
 
-- Growth over 25% in 4 weeks, and larger than the combined uncertainty.
+- Growth over 25% in 4 weeks, larger than the combined uncertainty, and confirmed by a second usable scene, because cloud shadow can look like water (seen in the two-year history).
 - Shrinkage over 40%, confirmed by a second usable scene or radar, because thin cloud can hide water.
 - A new water body over 0.01 km² upstream of a settlement.
 
@@ -114,7 +114,7 @@ These limits are starting values. I will tune them on the two-year history. The 
 | Karambar | 36.878, 73.701 | High-altitude lake; tests freezing. Confirmed in imagery |
 | Attabad | 36.312, 74.850 | **Control:** landslide-dammed, not glacial. Its northern arm floods in summer and dries by autumn, so only the main basin is a stable comparison |
 
-Borith was added as an unseen test lake. Milestone 3 expands to about 20 lakes, including Chitral, now that winter shadow is handled. The redesigned method has already passed on a held-out random sample of inventory lakes. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
+Borith was added as an unseen test lake. Milestone 3 added 14 more from the SUPARCO watch list, 7 of them in Chitral; see [part 5](docs/milestone-3.md#part-5-twenty-lakes-over-two-years). The redesigned method has already passed on a held-out random sample of inventory lakes. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
 
 ### Validation
 
