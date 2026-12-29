@@ -161,14 +161,14 @@ These lakes were used in the design, so this is a check for damage, not a test.
 | Borith | July-October 2025-26: 100% within 15% of the median (0.126 km²). It failed every check before |
 | Karambar | July-October 2025-26: 100% within 15%. Autumn 2020: 0.8% below the inventory |
 | Attabad | **Misses both marks:** 79% within 15%, and 16.5% above the inventory. Part of this is real, as its northern arm floods in summer |
-| Shisper, after the lake had gone | 19 of 67 scenes show a false lake, all low confidence, up to 0.05 km² |
+| Shisper, after the lake had gone | **Worse than before:** 18 of 72 scenes show a false lake. One is medium confidence and 0.72 km², see the limits below |
 
 Radar still works only at Karambar, where its area error fell from 8% to 2-4%.
 
 ## Limits
 
-- **Shisper:** of the readings above 0.05 km², only 5 of 59 are trusted. The 2022 drainage shows up only in low confidence readings, and on 10 May the lake was still measured at more than twice the published area. The method cannot yet be relied on to detect a flood there.
-- **Mountain shadow:** black shadow looks the same as deep water. A test marks this as a known failure. Elevation data could help.
+- **Shisper:** of the readings above 0.05 km², only 5 of 59 are trusted, and at least one of those 5 is false. No published full-lake date has a trusted reading, and the mean error on those dates is 30% (n=4), against 4% (n=3) for the old method. The 2022 drainage shows up only in low confidence readings, and on 10 May the lake was still measured at more than twice the published area. The method cannot yet be relied on to detect a flood there.
+- **Shadow:** deep shadow looks the same as deep water. On 26 November 2022 a dry, shaded valley floor at Shisper was reported as a 0.72 km² lake at medium confidence. The shadow label was right and the model overrode it. So readings from November to May should not be trusted yet. A unit test marks this as a known failure. Elevation data, sun angle or a second scene could help.
 - **Seasons:** the 30-lake test covers one autumn. It does not test winter, summer melt or drainage.
 - **Test design:** search areas came from the inventory outlines, so errors farther than 100 m from a lake are not counted.
 
