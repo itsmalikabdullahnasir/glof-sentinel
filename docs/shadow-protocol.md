@@ -38,7 +38,26 @@ The same 60 lakes as the [redesign](redesign-protocol.md). No lakes are added.
 
 The fix passes only if all four pass. If s2-1.0 itself gives fewer than 10 trusted false lakes on the test's dry sites, the first check shows nothing, and the test counts as inconclusive.
 
+## Changes after the design stage, before the test
+
+The rules and pass marks above are unchanged. The design images showed two things.
+
+- **The Shisper case was cloud shadow, not mountain shadow.** On 26 November 2022 the elevation data puts the valley in sunlight, and slopes facing the sun were dim too. Sentinel-2's own cloud shadow label was right, and s2-1.0 had overridden it.
+- **Mountain shadow is a real cause too.** All 21 trusted false lakes on the design dry sites were on sites mostly in shadow at midwinter.
+
+Method s2-1.1 therefore adds three rules to s2-1.0. The water model itself is unchanged.
+
+1. Possible water within 3° of mountain shadow counts as hidden.
+2. A lake with at most a quarter of its area in shadow keeps that part, and the part is added to the uncertainty. Without this rule Karambar seemed to shrink by a fifth each November.
+3. A cloud shadow label is believed if it covers more than a quarter of the land around the search area.
+
+A steepness check was tried on paper and rejected: the elevation data is older than Shisper and Attabad, so it shows both real lakes as steep ground.
+
+On the design images this gives 0 trusted false lakes in 978 readings, against 21 for s2-1.0.
+
 ## Known limits of this test
+
+- Winter lakes are mostly frozen or hidden. The design images gave only 4 trusted lake readings from 291, so the second and third checks may rest on very few readings.
 
 - The autumn check reuses images already seen, so it only guards against damage.
 - The true area of a frozen lake is unknown. Lakes are compared with the September 2020 inventory.
