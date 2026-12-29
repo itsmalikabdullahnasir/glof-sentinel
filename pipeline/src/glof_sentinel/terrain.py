@@ -122,4 +122,9 @@ def scene_shadow(terrain: Terrain, when: datetime, affine: Affine, shape) -> np.
     elevation, azimuth = sun_position(when + PASS_DELAY, lon, lat)
     # Grid north drifts from true north away from the zone's central meridian (75°E).
     azimuth -= (lon - 75) * np.sin(np.radians(lat))
-    return skyline_above_sun(terrain, elevation, azimuth, affine, shape)
+    # Worked out at the detail of the elevation model, then interpolated: about ten times faster.
+    ratio = PIXEL / affine.a
+    coarse = affine * Affine.translation(0.5 - ratio / 2, 0.5 - ratio / 2) * Affine.scale(ratio)
+    size = tuple(int(np.ceil((n - 1) / ratio)) + 1 for n in shape)
+    skyline = skyline_above_sun(terrain, elevation, azimuth, coarse, size)
+    return ndimage.map_coordinates(skyline, np.mgrid[: shape[0], : shape[1]] / ratio, order=1)

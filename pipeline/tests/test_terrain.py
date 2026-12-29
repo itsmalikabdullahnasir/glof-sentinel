@@ -3,11 +3,14 @@ from datetime import UTC, datetime
 import numpy as np
 import pytest
 from affine import Affine
+from pyproj import Transformer
+from scipy import ndimage
 
 from glof_sentinel.terrain import (
     PASS_DELAY,
     PIXEL,
     Terrain,
+    scene_shadow,
     skyline_above_sun,
     sun_position,
 )
@@ -60,6 +63,23 @@ def test_shadow_lands_on_the_right_image_pixels():
     image = Affine(PIXEL, 0, 10 * PIXEL, 0, -PIXEL, -35 * PIXEL)
     part = skyline_above_sun(wall(), 45, 180, image, (10, 5)) > 0
     np.testing.assert_array_equal(part, whole[35:45, 10:15])
+
+
+def test_faster_scene_shadow_matches_the_direct_calculation():
+    rng = np.random.default_rng(1)
+    hills = ndimage.gaussian_filter(rng.normal(0, 1, (400, 400)), 8) * 12_000
+    x, y = 480_000, 4_020_000
+    terrain = Terrain(hills.astype("float32"), Affine(PIXEL, 0, x, 0, -PIXEL, y))
+    image, shape = Affine(10, 0, x + 6000, 0, -10, y - 6000), (90, 80)
+    when = datetime(2022, 12, 21, 5, 50, tzinfo=UTC)
+    lon, lat = Transformer.from_crs(32643, 4326, always_xy=True).transform(x + 6400, y - 6450)
+    sun_height, azimuth = sun_position(when + PASS_DELAY, lon, lat)
+    azimuth -= (lon - 75) * np.sin(np.radians(lat))
+    direct = skyline_above_sun(terrain, sun_height, azimuth, image, shape)
+    fast = scene_shadow(terrain, when, image, shape)
+    assert (direct > 0).any() and (direct < 0).any()
+    assert np.median(np.abs(fast - direct)) < 0.5
+    assert ((fast > 0) == (direct > 0)).mean() > 0.95
 
 
 def test_terrain_survives_saving(tmp_path):
