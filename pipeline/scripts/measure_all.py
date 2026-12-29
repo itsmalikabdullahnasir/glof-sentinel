@@ -30,6 +30,8 @@ OUT = ROOT / "docs/results/two_year"
 FIRST, LAST = "2024-12-30", "2026-12-29"
 SEASON = ("08-01", "10-15")
 MIN_READINGS = 3
+# Found by eye after the first run. The rule still says "no clear change" here, but it is wrong.
+INVALID = {"chatiboi": "not valid: 2025 includes glacier ice"}
 
 
 def series(slug: str, lake, pool) -> list[tuple]:
@@ -91,9 +93,10 @@ def summary(properties: list[dict]) -> str:
         rows = list(csv.DictReader(path.open(encoding="utf-8")))
         status = Counter(r["status"] for r in rows)
         before, after = season(rows, "2025"), season(rows, "2026")
+        change = INVALID.get(p["slug"]) or compare(before, after)
         lines.append(
             f"| {p['name']} | {p['region']} | {len(rows)} | {status['ok']} | {len(trusted(rows))} "
-            f"| {cell(before)} | {cell(after)} | {compare(before, after)} |"
+            f"| {cell(before)} | {cell(after)} | {change} |"
         )
     return "\n".join(lines) + "\n"
 

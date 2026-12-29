@@ -12,7 +12,7 @@ Late summer is 1 August to 15 October: median area in km² ± median uncertainty
 | Karambar | Gilgit-Baltistan | 170 | 54 | 46 | 2.634 ± 0.062 (n=13) | 2.634 ± 0.063 (n=7) | no clear change |
 | Attabad | Gilgit-Baltistan | 171 | 72 | 48 | 3.967 ± 0.423 (n=12) | 3.634 ± 0.504 (n=10) | no clear change |
 | Borith | Gilgit-Baltistan | 171 | 87 | 59 | 0.126 ± 0.015 (n=8) | 0.124 ± 0.014 (n=7) | no clear change |
-| Chatiboi Glacier lake | Chitral | 342 | 184 | 58 | 0.249 ± 0.052 (n=11) | 0.277 ± 0.030 (n=22) | no clear change |
+| Chatiboi Glacier lake | Chitral | 342 | 184 | 58 | 0.249 ± 0.052 (n=11) | 0.277 ± 0.030 (n=22) | not valid: 2025 includes glacier ice |
 | Lake near Lashkargaz | Chitral | 257 | 110 | 70 | 0.186 ± 0.018 (n=19) | 0.179 ± 0.018 (n=12) | no clear change |
 | Bashkar Gol Chatt | Chitral | 339 | 174 | 127 | 1.609 ± 0.061 (n=26) | 1.627 ± 0.058 (n=23) | no clear change |
 | Zhagi Chhat | Chitral | 171 | 64 | 42 | 0.571 ± 0.061 (n=14) | 0.560 ± 0.059 (n=13) | no clear change |
