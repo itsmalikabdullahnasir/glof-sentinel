@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md).
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 has started; see [first tests](docs/milestone-3.md).
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -97,7 +97,7 @@ glof-sentinel/
 **Flags:** only from medium or high confidence observations, and always as private review items.
 
 - Growth over 25% in 4 weeks, and larger than the combined uncertainty.
-- Shrinkage over 40% between consecutive usable observations.
+- Shrinkage over 40%, confirmed by a second usable scene or radar, because thin cloud can hide water.
 - A new water body over 0.01 km² upstream of a settlement.
 
 These limits are starting values. I will tune them on the two-year history. The 52-week comparison uses the same season, because lakes grow every summer.
@@ -112,7 +112,7 @@ These limits are starting values. I will tune them on the two-year history. The 
 | Passu | 36.457, 74.880 | Glacial lake. Confirmed in imagery |
 | Badswat | 36.547, 74.035 | River lake behind a debris fan. Confirmed in 2018 and 2026 imagery |
 | Karambar | 36.878, 73.701 | High-altitude lake; tests freezing. Confirmed in imagery |
-| Attabad | 36.312, 74.850 | **Control:** landslide-dammed, not glacial. Its northern arm has silted up, so only the main basin is a stable comparison |
+| Attabad | 36.312, 74.850 | **Control:** landslide-dammed, not glacial. Its northern arm floods in summer and dries by autumn, so only the main basin is a stable comparison |
 
 Milestone 3 expands this to about 20 lakes, including Chitral, from the Zenodo inventory and named lakes in official reports. Each one is checked by eye. I have not yet confirmed a separate lake at Ghulkin.
 
