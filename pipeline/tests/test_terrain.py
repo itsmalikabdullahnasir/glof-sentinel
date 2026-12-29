@@ -8,7 +8,7 @@ from glof_sentinel.terrain import (
     PASS_DELAY,
     PIXEL,
     Terrain,
-    shadow_margin,
+    skyline_above_sun,
     sun_position,
 )
 
@@ -28,7 +28,7 @@ def wall() -> Terrain:
 
 
 def shaded(terrain, elevation, azimuth):
-    return shadow_margin(terrain, elevation, azimuth, terrain.affine, terrain.height.shape) > 0
+    return skyline_above_sun(terrain, elevation, azimuth, terrain.affine, terrain.height.shape) > 0
 
 
 def test_shadow_falls_away_from_the_sun_and_has_the_right_length():
@@ -42,6 +42,12 @@ def test_a_higher_sun_shortens_the_shadow():
     assert low > 2 * high
 
 
+def test_flat_ground_is_far_from_shadow():
+    flat = Terrain(np.zeros((101, 101), "float32"), wall().affine)
+    clear = skyline_above_sun(flat, 30, 180, flat.affine, (101, 80))[20:-20]
+    np.testing.assert_allclose(clear, -30, atol=0.01)
+
+
 def test_eastern_sun_throws_shadow_west():
     terrain = wall()
     terrain.height = terrain.height.T
@@ -52,7 +58,7 @@ def test_eastern_sun_throws_shadow_west():
 def test_shadow_lands_on_the_right_image_pixels():
     whole = shaded(wall(), 45, 180)
     image = Affine(PIXEL, 0, 10 * PIXEL, 0, -PIXEL, -35 * PIXEL)
-    part = shadow_margin(wall(), 45, 180, image, (10, 5)) > 0
+    part = skyline_above_sun(wall(), 45, 180, image, (10, 5)) > 0
     np.testing.assert_array_equal(part, whole[35:45, 10:15])
 
 

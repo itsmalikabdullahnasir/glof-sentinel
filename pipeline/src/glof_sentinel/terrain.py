@@ -91,33 +91,35 @@ def sun_position(when: datetime, lon: float, lat: float) -> tuple[float, float]:
     return float(np.degrees(np.arcsin(up))), float(np.degrees(np.arctan2(east, north)) % 360)
 
 
-def shadow_margin(terrain, elevation, azimuth, affine: Affine, shape) -> np.ndarray:
-    """How far each pixel of an image grid lies below the edge of the sunlight, in metres.
+def skyline_above_sun(terrain, elevation, azimuth, affine: Affine, shape) -> np.ndarray:
+    """Height of the skyline above the sun, in degrees, for each pixel of an image grid.
 
-    Positive means shadow. Values near zero are uncertain, because the elevation model has errors.
-    The azimuth is measured from grid north.
+    Positive means mountain shadow. Values a few degrees either side of zero are uncertain,
+    because of errors in the elevation model. The azimuth is measured from grid north.
     """
     rows, cols = np.mgrid[: shape[0], : shape[1]] + 0.5
     x, y = affine.c + affine.a * cols, affine.f + affine.e * rows
     row = (y - terrain.affine.f) / terrain.affine.e - 0.5
     col = (x - terrain.affine.c) / terrain.affine.a - 0.5
     ground = ndimage.map_coordinates(terrain.height, [row, col], order=1, mode="nearest")
-    climb = PIXEL * np.tan(np.radians(elevation))  # the sun ray rises this much per step
     angle = np.radians(azimuth)
-    room = float(terrain.height.max() - ground.min())  # above this no terrain can block the ray
-    margin = np.full(shape, -np.inf, "float32")
-    for i in range(1, min(int(REACH / PIXEL), int(room / climb) + 1) + 1):
-        ahead = [row - i * np.cos(angle), col + i * np.sin(angle)]
-        terrain_there = ndimage.map_coordinates(terrain.height, ahead, order=1, cval=-1e4)
-        np.maximum(margin, terrain_there - i * climb - ground, out=margin)
-    return margin
+    steepest = np.full(shape, -np.inf, "float32")  # climb per metre from the pixel to the skyline
+    highest = float(terrain.height.max())
+    for distance in range(PIXEL, REACH + 1, PIXEL):
+        if ((highest - ground) / distance <= steepest).all():
+            break  # nothing further away can stand higher in the sky
+        step = distance / PIXEL
+        ahead = [row - step * np.cos(angle), col + step * np.sin(angle)]
+        there = ndimage.map_coordinates(terrain.height, ahead, order=1, cval=-1e4)
+        np.maximum(steepest, (there - ground) / distance, out=steepest)
+    return np.degrees(np.arctan(steepest)) - elevation
 
 
 def scene_shadow(terrain: Terrain, when: datetime, affine: Affine, shape) -> np.ndarray:
-    """Shadow margin in metres for every pixel of an image."""
+    """Height of the skyline above the sun, in degrees, for every pixel of an image."""
     x, y = affine * (shape[1] / 2, shape[0] / 2)
     lon, lat = Transformer.from_crs(UTM, 4326, always_xy=True).transform(x, y)
     elevation, azimuth = sun_position(when + PASS_DELAY, lon, lat)
     # Grid north drifts from true north away from the zone's central meridian (75°E).
     azimuth -= (lon - 75) * np.sin(np.radians(lat))
-    return shadow_margin(terrain, elevation, azimuth, affine, shape)
+    return skyline_above_sun(terrain, elevation, azimuth, affine, shape)
