@@ -11,8 +11,8 @@ const DOCS = "https://github.com/itsmalikabdullahnasir/glof-sentinel/blob/main/d
 
 const CHECKS = [
   ["Typical area error", "15% or less", "4.3%"],
-  ["Lakes within 25% of the inventory area", "at least 70%", "92%"],
-  ["Trusted images showing a lake far too small", "at most 5%", "0 of 111"],
+  ["Lakes within 25% of the inventory area", "at least 70%", "88%"],
+  ["Trusted images showing a lake far too small", "at most 5%", "2.6%"],
   ["Lakes with a trusted reading", "at least 24 of 30", "25"],
 ];
 
@@ -85,7 +85,11 @@ export default function Methods() {
           </table>
         </div>
         <p>
-          That covers autumn 2020 and lakes of at least 0.01 km². A second test, on unseen winter
+          That covers autumn 2020 and lakes of at least 0.01 km². The shadow check was added afterwards. With
+          it, the same images give 92% and no lake that is far too small, but they were no longer unseen.
+        </p>
+        <p>
+          A second test, on unseen winter
           images, <strong>failed one of its four checks</strong>: two of seven trusted lake readings
           were far too small. Both were of one lake that had really shrunk. It gave no trusted false
           lake in 1,028 readings of dry ground. April and May are untested.{" "}
