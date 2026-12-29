@@ -17,7 +17,7 @@ The same 60 lakes as the [redesign](redesign-protocol.md). No lakes are added.
 - **Design:** the 30 design lakes, November 2020 to March 2021, plus Shisper, Karambar, Attabad and Borith.
 - **Test:** the 30 test lakes, November 2021 to March 2022. Their autumn 2020 images have been used before; their winter images have not.
 - **Images:** up to 10 per lake, spread evenly over the winter, from scenes under 50% cloud.
-- **Dry sites:** the outline of each lake is moved onto dry ground within 2 km. Any lake reported there is false. Up to four per lake, flattest ground first: two that are mostly in shadow at midwinter and two chosen without looking at shadow. A site must average under 25° slope, and hold no inventory lake and no water ever recorded by the JRC surface water map (1984-2020). They are chosen from elevation and map data only, by a script, before any image is downloaded.
+- **Dry sites:** the outline of each lake is moved onto dry ground within 2 km. Any lake reported there is false. Up to four per lake, flattest ground first: two that are mostly in shadow at midwinter and two chosen without looking at shadow. A site must average under 25° slope, and hold no inventory lake and no water ever recorded by the JRC surface water map (1984-2020). They are chosen from elevation and map data only, by a script, before any winter image of the test lakes is downloaded. List: [dry_sites.geojson](../data/validation/dry_sites.geojson).
 
 ## Rules
 
