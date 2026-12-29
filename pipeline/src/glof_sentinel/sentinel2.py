@@ -10,6 +10,7 @@ import pystac_client
 import rasterio
 from affine import Affine
 from rasterio.enums import Resampling
+from rasterio.vrt import WarpedVRT
 from rasterio.windows import from_bounds
 
 from .lakes import UTM, Lake
@@ -105,13 +106,17 @@ def read_crop(item, lake: Lake) -> Crop:
     bounds = lake.grid_bounds()
     shape = (round((bounds[3] - bounds[1]) / 10), round((bounds[2] - bounds[0]) / 10))
 
+    affine = Affine(10, 0, bounds[0], 0, -10, bounds[3])
+
     def read(name):
         with rasterio.Env(**GDAL_OPTIONS), rasterio.open(signed.assets[name].href) as src:
-            if src.crs.to_epsg() != UTM:
-                raise ValueError(f"{item.id} is not in EPSG:{UTM}")
-            window = from_bounds(*bounds, src.transform)
-            return src.read(1, window=window, out_shape=shape, resampling=Resampling.nearest)
+            if src.crs.to_epsg() == UTM:
+                window = from_bounds(*bounds, src.transform)
+                return src.read(1, window=window, out_shape=shape, resampling=Resampling.nearest)
+            # Lakes west of 72 degrees east are stored in the neighbouring UTM zone.
+            grid = {"crs": UTM, "transform": affine, "height": shape[0], "width": shape[1]}
+            with WarpedVRT(src, resampling=Resampling.nearest, **grid) as warped:
+                return warped.read(1)
 
     refl = np.stack([to_reflectance(read(b), baseline(item)) for b in BANDS])
-    affine = Affine(10, 0, bounds[0], 0, -10, bounds[3])
     return Crop(item.id, item.datetime, refl, read("SCL").astype("uint8"), affine)
