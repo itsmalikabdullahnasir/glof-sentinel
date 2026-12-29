@@ -23,7 +23,7 @@ This covers one autumn (2020) and lakes of at least 0.01 km².
 
 ![Shisper Lake: measured and published area](docs/images/shisper_series.png)
 
-Deep winter shadow can also be mistaken for water: one shaded, empty valley was reported as a large lake at medium confidence. Readings from November to May should not be trusted yet. See [milestone 3](docs/milestone-3.md) for the full results, including earlier versions that failed.
+**Winter gives few readings.** Most lakes are frozen, cloudy or in mountain shadow from November to March, and are recorded that way with no area. Shadow used to be mistaken for water. On 1,028 readings of dry ground in an unseen winter, the current version gave no trusted false lake, against 16 before. The winter test as a whole still failed one check, on a lake that had really shrunk. April and May are untested. See [milestone 3](docs/milestone-3.md) for the full results, including earlier versions that failed.
 
 ## Setup
 
