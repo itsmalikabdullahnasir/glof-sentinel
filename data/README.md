@@ -4,7 +4,7 @@
 
 | Lake | Extent source |
 |---|---|
-| Karambar, Attabad | HKH-PK-2020 inventory outline plus 100 m |
+| Karambar, Attabad, Borith | HKH-PK-2020 inventory outline plus 100 m |
 | Shisper | Sentinel-2 water outlines, 31 May 2019 and 5 May 2022 combined, plus 50 m |
 | Passu, Badswat | Sentinel-2 water outline, 17 August 2026, plus 100 m |
 

@@ -1,4 +1,4 @@
-"""Build data/lakes.geojson: seed points and maximum extents for the first five lakes.
+"""Build data/lakes.geojson: seed points and maximum extents for the first six lakes.
 
 Extents come from the 2020 inventory where it has the lake, otherwise from a clear
 Sentinel-2 scene chosen by eye. Overlays are written to output/ for a visual check.
@@ -44,6 +44,9 @@ LAKES = [
     dict(slug="attabad", name="Attabad", lon=74.8500, lat=36.3116, type="landslide_dammed",
          control=True, scene="S2C_MSIL2A_20260817T054631_R048_T43SDA_20260817T085418",
          inventory_id=5558, buffer_m=100),
+    dict(slug="borith", name="Borith", lon=74.8626, lat=36.4302, type="other_glacial",
+         control=True, scene="S2C_MSIL2A_20260817T054631_R048_T43SDA_20260817T085418",
+         inventory_id=5559, buffer_m=100),
 ]  # fmt: skip
 
 to_utm = Transformer.from_crs(4326, UTM, always_xy=True).transform

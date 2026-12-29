@@ -49,7 +49,7 @@ select pg_temp.must_fail($q$insert into public.flags (lake_id, observation_id, r
 
 -- The public can read lakes and observations, and nothing else.
 set local role anon;
-select pg_temp.must_equal((select count(*) from public.lakes), 5, 'public reads 5 lakes');
+select pg_temp.must_equal((select count(*) from public.lakes), 6, 'public reads 6 lakes');
 select pg_temp.must_equal((select count(*) from public.observations where scene_id = 'TEST'), 1,
   'public reads observations');
 select pg_temp.must_fail('select * from public.flags', 'public reading flags');

@@ -9,8 +9,8 @@ LAKES = json.loads((ROOT / "data/lakes.geojson").read_text(encoding="utf-8"))["f
 INVENTORY = ROOT / "data/raw/HKH-PK.zip"
 
 
-def test_five_unique_lakes():
-    assert len({f["properties"]["slug"] for f in LAKES}) == len(LAKES) == 5
+def test_six_unique_lakes():
+    assert len({f["properties"]["slug"] for f in LAKES}) == len(LAKES) == 6
 
 
 @pytest.mark.parametrize("lake", LAKES, ids=lambda f: f["properties"]["slug"])
