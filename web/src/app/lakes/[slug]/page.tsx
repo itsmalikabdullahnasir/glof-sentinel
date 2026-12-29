@@ -7,6 +7,7 @@ import { Compare } from "@/components/Compare";
 import { LakeMap } from "@/components/LakeMap";
 import { getNote, getObservations, getSettlements, getViews, lakes, years } from "@/lib/data";
 import { CONFIDENCE, formatArea, formatDate, LAKE_TYPES, STATUS } from "@/lib/format";
+import { file, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,11 @@ export const generateStaticParams = () => lakes.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lake = lakes.find((l) => l.slug === slug);
-  return { title: lake?.name, description: getNote(slug) };
+  return {
+    title: lake?.name,
+    description: getNote(slug),
+    alternates: { canonical: `${SITE}/lakes/${slug}` },
+  };
 }
 
 export default async function LakePage({ params }: Props) {
@@ -99,7 +104,7 @@ export default async function LakePage({ params }: Props) {
           </div>
         </details>
         <p className="mt-3">
-          <a href={`/files/observations/${slug}.csv`} download className="link">
+          <a href={file(`observations/${slug}.csv`)} download className="link">
             Download these readings (CSV)
           </a>
         </p>

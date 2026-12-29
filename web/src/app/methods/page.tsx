@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lakes } from "@/lib/data";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How it works",
   description: "How the lakes are measured, how well it works and where it fails.",
+  alternates: { canonical: `${SITE}/methods` },
 };
 
 const DOCS = "https://github.com/itsmalikabdullahnasir/glof-sentinel/blob/main/docs";

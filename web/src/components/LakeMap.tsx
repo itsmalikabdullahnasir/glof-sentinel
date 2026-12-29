@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { StyleSpecification } from "maplibre-gl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { file } from "@/lib/site";
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
 
@@ -43,7 +44,7 @@ export function LakeMap({ label, lakes, outline, settlements = [], className = "
       const [maplibre, reply] = await Promise.all([import("maplibre-gl"), fetch(STYLE)]);
       const style: StyleSpecification = await reply.json();
       if (cancelled || !box.current) return;
-      maplibre.setWorkerUrl("/files/maplibre-gl-worker.mjs");
+      maplibre.setWorkerUrl(file("maplibre-gl-worker.mjs"));
       // Borders here are disputed, and lake sizes do not depend on them.
       style.layers = style.layers.filter((l) => !/boundary|country|state/.test(l.id));
       const bounds = new maplibre.LngLatBounds();

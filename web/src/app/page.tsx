@@ -1,10 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Change } from "@/components/Change";
 import { LakeMap } from "@/components/LakeMap";
 import { Silhouette } from "@/components/Silhouette";
 import { getViews, lakes, lastRun, years } from "@/lib/data";
 import { formatArea, formatDate } from "@/lib/format";
+import { SITE } from "@/lib/site";
 import type { Lake } from "@/lib/types";
+
+export const metadata: Metadata = { alternates: { canonical: SITE } };
 
 const regions = [...new Set(lakes.map((l) => l.region))].sort();
 

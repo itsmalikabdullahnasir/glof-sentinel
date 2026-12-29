@@ -3,6 +3,7 @@
 import { createClient, type Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { formatArea, formatDate } from "@/lib/format";
+import { BASE, MAIN_SITE } from "@/lib/site";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -94,7 +95,7 @@ function SignIn() {
       return;
     }
     const { error } = await db!.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/review`,
+      redirectTo: `${window.location.origin}${BASE}/review`,
     });
     setMessage(
       error
@@ -173,7 +174,7 @@ function Flags({ session }: { session: Session }) {
             className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-card p-4"
           >
             <div>
-              <a href={`/lakes/${f.lakes.slug}`} className="link font-semibold">
+              <a href={`${BASE}/lakes/${f.lakes.slug}`} className="link font-semibold">
                 {f.lakes.name}
               </a>
               <p>
@@ -204,7 +205,17 @@ export function Review() {
     const { data } = db.auth.onAuthStateChange((_event, next) => setSession(next));
     return () => data.subscription.unsubscribe();
   }, []);
-  if (!db) return <p className="mt-8">This page is not connected to a database yet.</p>;
+  if (!db) {
+    return (
+      <p className="mt-8">
+        This copy of the site has no sign in. Reviews are done on the main site:{" "}
+        <a href={`${MAIN_SITE}/review`} className="link">
+          open the review page there
+        </a>
+        .
+      </p>
+    );
+  }
   if (session === undefined) return <p className="mt-8">Loading…</p>;
   return session ? <Flags session={session} /> : <SignIn />;
 }

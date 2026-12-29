@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { lakes, lastRun } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+import { file, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Data",
   description: "Download every measurement, with sources and licences.",
+  alternates: { canonical: `${SITE}/data` },
 };
 
 const COLUMNS = [
@@ -29,12 +31,12 @@ export default function Data() {
         </p>
         <ul>
           <li>
-            <a href="/files/summary.json" download>
+            <a href={file("summary.json")} download>
               Summary of all lakes (JSON)
             </a>
           </li>
           <li>
-            <a href="/files/lakes.geojson" download>
+            <a href={file("lakes.geojson")} download>
               Lakes and their search areas (GeoJSON)
             </a>
           </li>
@@ -44,7 +46,7 @@ export default function Data() {
         <ul className="sm:columns-2">
           {lakes.map((l) => (
             <li key={l.slug} className="break-inside-avoid">
-              <a href={`/files/observations/${l.slug}.csv`} download>
+              <a href={file(`observations/${l.slug}.csv`)} download>
                 {l.name}
               </a>
             </li>

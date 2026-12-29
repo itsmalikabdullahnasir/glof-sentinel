@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CONFIDENCE, formatArea, formatDate } from "@/lib/format";
+import { file } from "@/lib/site";
 import type { View } from "@/lib/types";
 
 const TALLEST = 600; // pixels, so that long narrow lakes still fit on a screen
@@ -47,7 +48,7 @@ export function Compare({ name, before, after }: { name: string; before: View; a
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
         <img
-          src={`/files/views/${after.image}`}
+          src={file(`views/${after.image}`)}
           alt={`${name} from space on ${formatDate(after.date)}`}
           className={layer}
           draggable={false}
@@ -56,7 +57,7 @@ export function Compare({ name, before, after }: { name: string; before: View; a
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
           <img
-            src={`/files/views/${before.image}`}
+            src={file(`views/${before.image}`)}
             alt={`${name} from space on ${formatDate(before.date)}`}
             className={layer}
             draggable={false}
