@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md).
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md).
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -44,9 +44,9 @@ This is one lake over three dates, so it guides the design but does not prove ac
 
 | Brief | Plan | Reason |
 |---|---|---|
-| Otsu threshold | Otsu only when the crop clearly has two classes; otherwise a fixed threshold and low confidence | Findings 1 and 2 |
+| Otsu threshold | A fixed threshold on smoothed NDWI | Findings 1 and 2, and the milestone 2 tests |
 | SCL masks cloud and snow | SCL masks cloud and shadow only; snow/ice becomes a warning flag | Finding 3 |
-| Largest water body touching the seed point | Same, limited to a hand-checked maximum lake extent | Stops the mask spreading down the valley |
+| Largest water body touching the seed point | All water bodies inside a hand-checked maximum lake extent | Glacier ice can split a lake; the extent stops the mask spreading down the valley |
 | Sentinel-1 GRD | Sentinel-1 RTC first, GRD only as a fallback | RTC is already terrain-corrected, which matters in steep valleys |
 | Radar covers frozen weeks | Frozen lakes are recorded as `frozen` with no area | Radar sees through cloud, but does not reliably show water under ice |
 | Flag growth only | Also flag sudden shrinkage | A rapid drop can mean the lake has drained in a flood |
@@ -85,7 +85,7 @@ glof-sentinel/
 1. Search for new scenes. Keep one per acquisition: the archive holds duplicates from different processing versions, and the newest version wins.
 2. Convert to reflectance, applying the -1000 offset for processing baseline 04.00 and later. Missing this would create a false jump in the time series.
 3. Mask cloud and shadow. Record how much of the maximum lake extent was visible.
-4. Calculate NDWI and MNDWI, choose the threshold, remove specks and keep the body at the seed point.
+4. Calculate NDWI and MNDWI, smooth over 5 x 5 pixels, apply NDWI > 0.04 and MNDWI > 0, and drop specks. Otsu was dropped after testing. All parts of a split lake are counted.
 5. Reject or downgrade observations with poor visibility, snow/ice labels, or disagreement between the two indices.
 6. If Sentinel-2 is unusable that week, try Sentinel-1 using the same orbit direction each time. Mark lakes in radar shadow as unsuitable.
 7. Save area, uncertainty, confidence, outline and quick-look image.
