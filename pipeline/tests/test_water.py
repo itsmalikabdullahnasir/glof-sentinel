@@ -11,7 +11,8 @@ from shapely.geometry import Point, box
 
 from glof_sentinel.lakes import Lake, load_lakes
 from glof_sentinel.sentinel2 import BANDS, Crop, newest_versions, to_reflectance
-from glof_sentinel.water import measure
+from glof_sentinel.terrain import Terrain
+from glof_sentinel.water import measure as measure_with_terrain
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -21,6 +22,15 @@ SNOW = {"B02": 0.80, "B03": 0.80, "B04": 0.80, "B08": 0.75, "B11": 0.08, "B12": 
 ICE = {"B02": 0.40, "B03": 0.40, "B04": 0.38, "B08": 0.30, "B11": 0.03, "B12": 0.03}
 
 LAKE = Lake("test", Point(500, 500), box(100, 100, 900, 900))
+GROUND = Affine(30, 0, -15_000, 0, -30, 16_000)
+FLAT = Terrain(np.zeros((1000, 1000), "float32"), GROUND)
+# The same scene at the bottom of a pit 3 km deep, so mountains shade all of it.
+PIT = Terrain(np.full((1000, 1000), 3000, "float32"), GROUND)
+PIT.height[490:545, 490:545] = 0
+
+
+def measure(crop, lake, terrain=FLAT):
+    return measure_with_terrain(crop, lake, terrain)
 
 
 def scene(water=None, base=ROCK, fill=WATER, scl=5):
@@ -31,7 +41,7 @@ def scene(water=None, base=ROCK, fill=WATER, scl=5):
             refl[i][water] = fill[band]
     classes = np.full((100, 100), scl, "uint8")
     return Crop(
-        "T", datetime(2026, 1, 1, tzinfo=UTC), refl, classes, Affine(10, 0, 0, 0, -10, 1000)
+        "T", datetime(2026, 1, 1, 5, 50, tzinfo=UTC), refl, classes, Affine(10, 0, 0, 0, -10, 1000)
     )
 
 
@@ -146,11 +156,28 @@ def test_black_clear_water_is_measured():
     assert m.area_m2 == pytest.approx(160_000, rel=0.02) and m.confidence == "high"
 
 
-@pytest.mark.xfail(strict=True, reason="Known limit: black mountain shadow looks like deep water")
-def test_dark_shadow_is_not_trusted_as_water():
+def test_dark_ground_in_mountain_shadow_is_not_trusted_as_water():
     crop = scene(SQUARE, fill=dict.fromkeys(BANDS, 0.0001))
-    crop.scl[SQUARE] = 2
-    assert measure(crop, LAKE).confidence == "low"
+    assert measure(crop, LAKE, FLAT).confidence == "high"
+    m = measure(crop, LAKE, PIT)
+    assert m.confidence == "low" and m.area_m2 == 0
+    assert m.uncertainty_m2 >= 160_000  # a lake that size could be hidden there
+
+
+def test_fully_shaded_scene_gives_no_area():
+    m = measure(scene(base=dict.fromkeys(BANDS, 0.0001)), LAKE, PIT)
+    assert m.status == "shaded" and m.area_m2 is None
+
+
+def test_bright_ground_in_mountain_shadow_is_still_dry():
+    assert measure(scene(), LAKE, PIT).area_m2 == 0
+
+
+def test_wide_cloud_shadow_is_believed_even_where_the_ground_looks_like_water():
+    """Shisper, 26 November 2022: a dim, empty valley was reported as a 0.72 km² lake."""
+    crop = scene(SQUARE, fill=dict.fromkeys(BANDS, 0.0001))
+    crop.scl[:] = 3
+    assert measure(crop, LAKE).status == "cloudy"
 
 
 def test_snowy_ground_does_not_make_an_open_lake_frozen():

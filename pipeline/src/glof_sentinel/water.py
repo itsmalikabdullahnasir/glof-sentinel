@@ -5,6 +5,9 @@ six bands, three band ratios, and how dark the pixel is compared with the ground
 The model was fitted on 30 randomly drawn inventory lakes and four known ones by
 pipeline/scripts/train_water.py, and its numbers are in water_model.json. See
 docs/redesign-protocol.md for how it was chosen and tested.
+
+In mountain shadow the model cannot tell water from dry ground, so possible water there counts as
+hidden. See docs/shadow-protocol.md.
 """
 
 import json
@@ -17,8 +20,9 @@ from scipy import ndimage
 
 from .lakes import Lake
 from .sentinel2 import Crop
+from .terrain import Terrain, scene_shadow
 
-METHOD_VERSION = "s2-1.0"
+METHOD_VERSION = "s2-1.1"
 PIXEL_M2 = 100
 
 WATER_THRESHOLD = 0.3  # below 0.5 because lake edge pixels are part water
@@ -28,6 +32,8 @@ PROBABILITY_SMOOTHING = 0.7  # Gaussian sigma in pixels
 MIN_LAKE_PIXELS = 30  # smaller bodies are reported as no lake
 MIN_VISIBLE_PCT = 70
 SNOWY_PCT = 40
+SHADOW_TOLERANCE = 3  # degrees; also treat ground this close to mountain shadow as shaded
+WIDE_SHADOW_PCT = 25  # a cloud shadow label covering more land than this is believed
 
 # SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
 # Class 11 (snow/ice) is not masked: it often covers real lake water here.
@@ -41,8 +47,10 @@ _MODEL = json.loads(Path(__file__).with_name("water_model.json").read_text("utf-
 
 @dataclass
 class Measurement:
-    status: str  # ok, cloudy or frozen
-    visible_pct: float  # of the search area, without cloud, shadow or missing pixels
+    status: str  # ok, cloudy, shaded (by mountains) or frozen
+    visible_pct: (
+        float  # of the search area, without cloud, missing pixels or possible water in shadow
+    )
     snow_pct: float  # snow or ice, of the visible search area
     area_m2: float | None = None
     uncertainty_m2: float | None = None
@@ -111,16 +119,34 @@ def grade(visible_pct: float, ice_pct: float, relative_error: float) -> str:
     return "low"
 
 
-def measure(crop: Crop, lake: Lake, model: dict = _MODEL) -> Measurement:
+def believable_cloud_shadow(crop: Crop, inside: np.ndarray, probability: np.ndarray) -> np.ndarray:
+    """Cloud shadow pixels, without those where the label was painted over a dark lake.
+
+    The label is ignored on confident water, unless it also covers much of the land around the
+    search area. A real cloud shadow does that; a mislabelled lake does not.
+    """
+    shadow = crop.scl == SCL_CLOUD_SHADOW
+    around = ~inside & ~missing(crop)
+    if around.any() and 100 * shadow[around].mean() > WIDE_SHADOW_PCT:
+        return shadow
+    return shadow & (probability <= WATER_THRESHOLD)
+
+
+def measure(crop: Crop, lake: Lake, terrain: Terrain, model: dict = _MODEL) -> Measurement:
     inside = ~geometry_mask([lake.extent], crop.scl.shape, crop.affine)
     probability = water_probability(crop, model)
-    # The cloud shadow label is ignored only where the model is confident the pixel is water.
-    shadow = (crop.scl == SCL_CLOUD_SHADOW) & (probability <= WATER_THRESHOLD)
-    hidden = missing(crop) | np.isin(crop.scl, CLOUD_CLASSES) | shadow
+    # Water and dry ground look the same in mountain shadow, so any water there counts as hidden.
+    skyline = scene_shadow(terrain, crop.acquired_at, crop.affine, crop.scl.shape)
+    shaded = (skyline > -SHADOW_TOLERANCE) & (probability > POSSIBLE)
+    hidden_by_sky = missing(crop) | np.isin(crop.scl, CLOUD_CLASSES)
+    hidden_by_sky |= believable_cloud_shadow(crop, inside, probability)
+    hidden = hidden_by_sky | shaded
     seen = inside & ~hidden
     visible_pct = 100 * seen.sum() / inside.sum()
     if visible_pct < MIN_VISIBLE_PCT:
-        return Measurement("cloudy", visible_pct, 0.0)
+        without_cloud = 100 * (inside & ~hidden_by_sky).sum() / inside.sum()
+        status = "cloudy" if without_cloud < MIN_VISIBLE_PCT else "shaded"
+        return Measurement(status, visible_pct, 0.0)
 
     green = np.nan_to_num(crop.band("B03"))
     mndwi = ratio(green, np.nan_to_num(crop.band("B11")))
