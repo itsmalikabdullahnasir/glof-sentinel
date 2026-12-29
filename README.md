@@ -4,9 +4,9 @@ An open, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitr
 
 > **Unofficial.** This is a research and awareness tool, not a warning service. Follow NDMA/GBDMA/PMD advisories. All areas are estimates.
 
-**Website: https://glof-sentinel.vercel.app**
+**Website: https://glof-sentinel.vercel.app** (copy on [GitHub Pages](https://itsmalikabdullahnasir.github.io/glof-sentinel/))
 
-![Map of the 20 tracked lakes](docs/images/website_map.jpg)
+![Film of the tracked lakes, all at one scale](docs/images/website_film.jpg)
 
 ## The problem
 
@@ -28,6 +28,19 @@ flowchart LR
 ```
 
 The dotted part is private and only used to review sudden changes. The public site does not need it. [PLAN.md](PLAN.md) has the design and first tests.
+
+## The valley below, a game
+
+![A night round of the game](docs/images/website_game.jpg)
+
+On [the play page](https://glof-sentinel.vercel.app/play) a lake breaks its dam and you warn the villages by phone, siren or runner before the water comes. Some alarms are false. There are three valleys and a round takes two to three minutes.
+
+- The water is a real flow simulation on the drawn valley ([water.ts](web/src/game/water.ts)). The rules are in [rules.ts](web/src/game/rules.ts), and tests check that the two agree.
+- Village names and river distances come from OpenStreetMap. **Everything else is simplified for play**, people and times included. It is not a flood map.
+
+## The films
+
+The home page and each lake page play two years of trusted readings. Only the areas and the two late summer outlines are measured. On other days the shore is moved in or out from those outlines until it covers the measured area ([shore.ts](web/src/lib/shore.ts)). Shisper and Passu have no trusted reading with water, so they have no film.
 
 ## Results so far
 
@@ -65,7 +78,7 @@ Details: [summary table](docs/results/two_year/summary.md) and [milestone 3, par
 
 [![Weekly lake update](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/workflows/weekly.yml/badge.svg)](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/workflows/weekly.yml)
 
-Every Wednesday a [GitHub job](.github/workflows/weekly.yml) looks for new images of all 20 lakes, measures them and saves the results in [data/observations](data/observations), one CSV file per lake. Vercel then rebuilds the website. [last_run.json](data/observations/last_run.json) shows when it last ran. See [milestone 4](docs/milestone-4.md).
+Every Wednesday a [GitHub job](.github/workflows/weekly.yml) looks for new images of all 20 lakes, measures them and saves the results in [data/observations](data/observations), one CSV file per lake. Vercel then rebuilds the website, and [another job](.github/workflows/pages.yml) refreshes the copy on GitHub Pages. [last_run.json](data/observations/last_run.json) shows when it last ran. See [milestone 4](docs/milestone-4.md).
 
 To run it on your own computer after the setup below:
 
@@ -94,6 +107,7 @@ Tests:
 
 ```powershell
 .venv\Scripts\python -m pytest pipeline\tests
+npm --prefix web test
 npm --prefix web run build
 ```
 
