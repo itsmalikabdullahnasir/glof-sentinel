@@ -22,7 +22,9 @@ Contains modified Copernicus Sentinel data (2018-2024, 2026), read through Micro
 
 ## Elevation
 
-Copernicus DEM GLO-30 (European Space Agency, from the TanDEM-X mission of DLR and Airbus), read through Microsoft Planetary Computer and used to find mountain shadow. The elevation files are not committed. It was measured between 2010 and 2015, so it does not show newer lakes such as Attabad's full extent or Shisper. The exact credit line its licence asks for must be confirmed before the public site goes live.
+Copernicus DEM GLO-30 (European Space Agency, from the TanDEM-X mission of DLR and Airbus), read through Microsoft Planetary Computer and used to find mountain shadow. The elevation files are not committed. It was measured between 2010 and 2015, so it does not show newer lakes such as Attabad's full extent or Shisper. 
+
+[Its licence](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf) asks for this credit: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 
 ## Surface water history
 
@@ -32,6 +34,16 @@ JRC Global Surface Water 1984-2020 (European Commission Joint Research Centre an
 
 - Attabad's northern arm is now mostly silt, so only its main basin is a good stable comparison.
 - Water in Passu Lake is partly muddy, and the simple water index misses some of it.
+
+## Files made for the website
+
+| File | Made by | Content |
+|---|---|---|
+| `summary.json` | `summarise.py` | Latest trusted area and late summer comparison of each lake |
+| `views/` | `export_views.py` | One late summer image and lake outline per lake and year |
+| `settlements.json` | `find_settlements.py` | OpenStreetMap places near the river, up to 30 km below each lake. Not a flood zone. © OpenStreetMap contributors, ODbL |
+| `lake_notes.json` | written by hand | A short note on each lake |
+| `validation/hand_outlines.geojson` | drawn by hand | Chatiboi on 1 October 2025, where the method counted glacier ice as water |
 
 ## Published Shisper areas
 
