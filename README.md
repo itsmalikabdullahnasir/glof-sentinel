@@ -12,7 +12,7 @@ An open, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitr
 
 Clear, full-lake measurements of Shisper Lake match published areas closely on the few dates that can be compared. Lakes choked with ice after a flood are still overestimated, and are marked low confidence. See [milestone 2](docs/milestone-2.md) for the misses as well as the matches.
 
-On Karambar, a clear high-altitude lake, 2025-26 readings were steady and within 5% of a 2020 inventory, after fixing a flaw that the first test exposed. Thin cloud can still make a lake look smaller than it is. See [milestone 3](docs/milestone-3.md).
+On Karambar, a clear high-altitude lake, 92% of the clearer 2025-26 summer readings were within 15% of their median, which was 5% below a 2020 inventory, after fixing a flaw that the first test exposed. Thin cloud can still make a lake look smaller than it is. See [milestone 3](docs/milestone-3.md).
 
 ## Setup
 
