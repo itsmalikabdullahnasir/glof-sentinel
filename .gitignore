@@ -21,3 +21,6 @@ output/
 # supabase cli
 supabase/.temp/
 supabase/.branches/
+
+# Local editor and preview settings
+.claude/
