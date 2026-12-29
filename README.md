@@ -27,7 +27,7 @@ flowchart LR
   DB -.-> A[Admin review page]
 ```
 
-The dotted part is built and tested on a local database, but has no hosted one yet. The public site does not need it. [PLAN.md](PLAN.md) has the design and first tests.
+The dotted part is set up but not in use yet: the hosted database is still empty. The public site does not need it. [PLAN.md](PLAN.md) has the design and first tests.
 
 ## Results so far
 

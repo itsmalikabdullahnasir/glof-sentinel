@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026) and built. The website is live at https://glof-sentinel.vercel.app. Still open: a hosted Supabase project for the private flags, and seeing the first scheduled weekly run. Results: [milestone 1](docs/milestone-1.md), [2](docs/milestone-2.md), [3](docs/milestone-3.md), [4](docs/milestone-4.md), [5](docs/milestone-5.md).
+Status: **approved** (29 December 2026) and built. The website is live at https://glof-sentinel.vercel.app. Still open: the first upload to the private Supabase database, and seeing the first scheduled weekly run. Results: [milestone 1](docs/milestone-1.md), [2](docs/milestone-2.md), [3](docs/milestone-3.md), [4](docs/milestone-4.md), [5](docs/milestone-5.md).
 
 This is the original plan. What was built differs in four ways:
 
