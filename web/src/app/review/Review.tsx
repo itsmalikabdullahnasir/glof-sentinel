@@ -6,6 +6,12 @@ import { formatArea, formatDate } from "@/lib/format";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+// A link from an email puts its result after the #. Read it before the client clears it.
+const link = new URLSearchParams(typeof window === "undefined" ? "" : window.location.hash.slice(1));
+const fromResetEmail = link.get("type") === "recovery";
+const linkFailed = link.has("error");
+
 const db = url && key ? createClient(url, key) : null;
 
 type Status = "open" | "confirmed" | "dismissed";
@@ -44,7 +50,7 @@ function ChangePassword() {
     setMessage(error ? `The password was not changed: ${error.message}` : "Your password is changed.");
   }
   return (
-    <details className="mt-10">
+    <details className="mt-8" open={fromResetEmail}>
       <summary className="cursor-pointer text-lake">Change password</summary>
       <form action={submit} className="mt-4 max-w-sm space-y-4">
         {[
@@ -71,7 +77,9 @@ function ChangePassword() {
 }
 
 function SignIn() {
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    linkFailed ? "That link has expired or was already used. For a new one, type your email and choose “Forgot password”." : "",
+  );
   const [email, setEmail] = useState("");
   async function submit(form: FormData) {
     const { error } = await db!.auth.signInWithPassword({
@@ -79,6 +87,20 @@ function SignIn() {
       password: String(form.get("password")),
     });
     setMessage(error ? "That email and password did not work. Check both and try again." : "");
+  }
+  async function sendReset() {
+    if (!email) {
+      setMessage("Type your email first.");
+      return;
+    }
+    const { error } = await db!.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/review`,
+    });
+    setMessage(
+      error
+        ? "The email could not be sent. Wait an hour and try again."
+        : "If this email has an account, a link to set a new password is on its way.",
+    );
   }
   return (
     <form action={submit} className="mt-8 max-w-sm space-y-4">
@@ -98,6 +120,9 @@ function SignIn() {
         <input name="password" type="password" autoComplete="current-password" required className={field} />
       </label>
       <button className={primary}>Sign in</button>
+      <button type="button" onClick={sendReset} className="link ml-4 cursor-pointer">
+        Forgot password
+      </button>
       <p role="alert">{message}</p>
     </form>
   );
@@ -137,6 +162,7 @@ function Flags({ session }: { session: Session }) {
           Sign out
         </button>
       </p>
+      {fromResetEmail && <ChangePassword />}
       <p role="alert">{problem}</p>
       {!admin && <p className="mt-6">This account is not allowed to review changes.</p>}
       {admin && flags?.length === 0 && <p className="mt-6">Nothing to review.</p>}
@@ -166,7 +192,7 @@ function Flags({ session }: { session: Session }) {
           </li>
         ))}
       </ul>
-      <ChangePassword />
+      {!fromResetEmail && <ChangePassword />}
     </div>
   );
 }
