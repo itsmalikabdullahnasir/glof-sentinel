@@ -6,15 +6,24 @@ An open, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitr
 
 **Status:** early development. See [PLAN.md](PLAN.md) for the design, first test results and milestones.
 
-## First results
+## Results so far
+
+On 30 randomly chosen lakes that were never used to design it, the method passed all four checks set in advance:
+
+| Check | Pass mark | Result |
+|---|---|---|
+| Typical area error | 15% or less | 4.3% |
+| Lakes within 25% of the inventory area | at least 70% | 88% |
+| Trusted scenes that are far too small | at most 5% | 2.6% |
+| Lakes with a trusted reading | at least 24 of 30 | 25 |
+
+This covers one autumn (2020) and lakes of at least 0.01 km².
+
+**It cannot yet be relied on for ice-choked lakes such as Shisper**, where a glacier has repeatedly dammed a lake that then burst. Almost all readings there are low confidence, including those during the 2022 flood:
 
 ![Shisper Lake: measured and published area](docs/images/shisper_series.png)
 
-Clear, full-lake measurements of Shisper Lake match published areas closely on the few dates that can be compared. Lakes choked with ice after a flood are still overestimated, and are marked low confidence. See [milestone 2](docs/milestone-2.md) for the misses as well as the matches.
-
-On Karambar, a clear high-altitude lake, 92% of the clearer 2025-26 summer readings were within 15% of their median, which was 5% below a 2020 inventory, after fixing a flaw that the first test exposed. 
-
-**The method is not ready for general use.** Borith, a lake never used to design it, failed all four checks: the water index is unreliable on dark lakes. See [milestone 3](docs/milestone-3.md).
+Black mountain shadow can also be mistaken for water. See [milestone 3](docs/milestone-3.md) for the full results, including earlier versions that failed.
 
 ## Setup
 
