@@ -61,7 +61,7 @@ export const LEVELS: Level[] = [
       { id: "darkut", name: "Darkut", km: 3.1, people: 240, x: 128, side: 1, arrival: 35 },
       { id: "umelsat", name: "Umelsat", km: 13.2, people: 110, x: 178, side: -1, arrival: 59 },
       { id: "tirsat", name: "Tirsat", km: 16.1, people: 160, x: 226, side: 1, siren: true, arrival: 98 },
-      { id: "hundur", name: "Hundur", km: 20.6, people: 210, x: 272, side: -1, noSignal: true, arrival: 145 },
+      { id: "hundur", name: "Hundur", km: 20.6, people: 210, x: 272, side: -1, noSignal: true, arrival: 143 },
     ],
   },
   {
@@ -102,11 +102,11 @@ export const LEVELS: Level[] = [
     bridge: { x: 140, travellers: 60, arrival: 37 },
     villages: [
       { id: "hasanabad", name: "Hasanabad", km: 8.9, people: 260, x: 126, side: -1, siren: true, arrival: 38 },
-      { id: "shayar", name: "Shayar Nagar", km: 10.5, people: 120, x: 158, side: 1, arrival: 56 },
+      { id: "shayar", name: "Shayar Nagar", km: 10.5, people: 120, x: 158, side: 1, arrival: 53 },
       { id: "hakucher", name: "Hakucher Nagar", km: 12.4, people: 90, x: 188, side: -1, noSignal: true, arrival: 65 },
       { id: "murtazabad", name: "Murtazabad", km: 13.9, people: 230, x: 220, side: 1, siren: true, arrival: 90 },
-      { id: "minapin", name: "Minapin", km: 21.9, people: 180, x: 256, side: -1, arrival: 127 },
-      { id: "pisan", name: "Pisan", km: 23.8, people: 140, x: 294, side: 1, arrival: 136 },
+      { id: "minapin", name: "Minapin", km: 21.9, people: 180, x: 256, side: -1, arrival: 125 },
+      { id: "pisan", name: "Pisan", km: 23.8, people: 140, x: 294, side: 1, arrival: 135 },
     ],
   },
 ];

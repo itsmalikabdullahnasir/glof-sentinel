@@ -1,6 +1,6 @@
 // Shallow water on the valley: every cell passes water to its lower neighbours (the "virtual
 // pipes" method). It is what the player sees, and it sets how long the flood takes. Pure.
-import { DAM, LAKE_LEVEL, NX, NZ, smooth, type Terrain } from "./terrain.ts";
+import { DAM, LAKE_LEVEL, MID, NX, NZ, smooth, type Terrain } from "./terrain.ts";
 
 export const STEP = 1 / 30; // seconds
 const GRAVITY = 10;
@@ -30,7 +30,7 @@ export class Water {
     for (let x = 20; x < DAM + 3; x++) {
       for (let z = 1; z < NZ - 1; z++) {
         const k = x * NZ + z;
-        if (Math.hypot((x - 50) / 21, (z - 62) / 19) < 1.3 && x < DAM) {
+        if (Math.hypot((x - 50) / 21, (z - MID) / 19) < 1.3 && x < DAM) {
           this.depth[k] = Math.max(LAKE_LEVEL - this.ground[k], 0);
         }
       }
@@ -40,7 +40,7 @@ export class Water {
   /** Lowers the dam. `gap` goes from 0 (whole) to 1 (open). */
   breach(gap: number) {
     this.open = gap;
-    for (let x = DAM - 14; x < DAM + 16; x++) {
+    for (let x = DAM - 14; x < DAM + 27; x++) {
       const middle = this.terrain.riverZ(x);
       for (let z = Math.floor(middle - 12); z < middle + 12; z++) {
         const k = x * NZ + z;
@@ -58,7 +58,7 @@ export class Water {
     const push = GRAVITY * dt;
     // Keeps a surge going for the whole valley, as water behind the drawn lake would.
     if (this.open > 0.5) {
-      for (let z = 56; z < 69; z++) for (let x = 44; x < 56; x++) depth[x * NZ + z] += 0.32 * dt * this.feed;
+      for (let z = MID - 6; z < MID + 7; z++) for (let x = 44; x < 56; x++) depth[x * NZ + z] += 0.32 * dt * this.feed;
     }
     for (let x = 22; x < end; x++) {
       for (let z = 1, k = x * NZ + 1; z < NZ - 1; z++, k++) {

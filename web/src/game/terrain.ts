@@ -6,6 +6,7 @@ export const NX = 320; // cells along the valley, from the glacier down
 export const NZ = 128; // cells across, from the far wall to the near edge
 export const DAM = 72; // where the dam stands
 export const LAKE_LEVEL = 60;
+export const MID = 76; // where the lake and the river lie, across the valley
 
 export type Spot = { x: number; y: number; z: number };
 export type Terrain = {
@@ -75,7 +76,7 @@ export function makeTerrain(level: Level): Terrain {
   const phase = level.seed * 1.7;
   // The river swings gently, and runs straight through the lake.
   const riverZ = (x: number) =>
-    62 +
+    MID +
     smooth(DAM, DAM + 40, x) *
       (9 * Math.sin(x / 26 + phase) + 5 * Math.sin(x / 13 + phase * 2.3)) *
       (1 - 0.3 * smooth(270, 320, x));
@@ -107,7 +108,7 @@ export function makeTerrain(level: Level): Terrain {
       const crags = ridge(x / 46 + 3, z / 46 + phase);
       // The far wall rises into peaks. The near one stays low, so the valley can be seen.
       const peak = near
-        ? 15 + 9 * crags + 8 * smooth(120, 40, x)
+        ? 8 + 8 * crags + 14 * smooth(120, 60, x)
         : (26 + 74 * crags) * mix(1, 0.72, smooth(120, 320, x));
       let rise = peak * (1 - Math.exp((-out * steep) / (near ? 13 : 24)));
       rise += out > 0 ? (value(x / 5, z / 5) - 0.5) * Math.min(out * 0.35, 3.4) : 0;
@@ -115,27 +116,29 @@ export function makeTerrain(level: Level): Terrain {
       // River bed.
       h -= 2.1 * (1 - smooth(1.6, 3.6, d));
 
-      if (x < DAM + 16) {
+      if (x < DAM + 26) {
+        const plain = h;
         // The lake basin behind its dam.
-        const inBasin = Math.hypot((x - 50) / 21, (z - 62) / 19);
+        const inBasin = Math.hypot((x - 50) / 21, (z - MID) / 19);
         const bowl = 44 + 17 * smooth(0.62, 1.12, inBasin);
         h = mix(Math.min(h, bowl + 40 * Math.max(inBasin - 1.12, 0)), h, smooth(1.15, 1.9, inBasin));
         h = Math.max(h, inBasin > 1.05 ? 58 + 18 * smooth(1.05, 1.6, inBasin) * (near ? 0.5 : 1) : 0);
         // The dam: a curved wall of rubble, or a tongue of ice from the side.
-        const bend = DAM - 0.012 * (z - 62) ** 2 * 0.6;
+        const bend = DAM - 0.012 * (z - MID) ** 2 * 0.6;
         const wall = Math.exp(-(((x - bend) / 7.5) ** 2));
-        const top = 62.6 + (value(x / 4, z / 4) - 0.5) * 2 + 0.16 * Math.abs(z - 62);
+        const top = 62.6 + (value(x / 4, z / 4) - 0.5) * 2 + 0.16 * Math.abs(z - MID);
         h = mix(h, Math.max(h, top), smooth(0.12, 0.8, wall));
-        if (wall > 0.16 && Math.abs(z - 62) < 34) cover[k] = level.dam === "ice" ? COVER.ice : COVER.moraine;
+        if (wall > 0.16 && Math.abs(z - MID) < 34) cover[k] = level.dam === "ice" ? COVER.ice : COVER.moraine;
         // The glacier comes down into the lake.
-        const tongue = 1 - smooth(13, 21, Math.abs(z - 61 - 5 * Math.sin(x / 13)));
+        const tongue = 1 - smooth(13, 21, Math.abs(z - MID - 4 * Math.sin(x / 13)));
         const ice = tongue * smooth(39, 32, x);
         if (ice > 0) {
-          const cracks = 1.5 * Math.abs(Math.sin(x * 0.85 + 1.8 * value(x / 7, z / 7) + ((z - 61) / 11) ** 2));
-          const surface = 65 + (36 - x) * 0.62 + 5 * (1 - ((z - 61) / 20) ** 2) - cracks;
+          const cracks = 1.5 * Math.abs(Math.sin(x * 0.85 + 1.8 * value(x / 7, z / 7) + ((z - MID) / 11) ** 2));
+          const surface = 65 + (36 - x) * 0.62 + 5 * (1 - ((z - MID) / 20) ** 2) - cracks;
           h = mix(h, Math.max(surface, 58), ice);
           if (ice > 0.35) cover[k] = COVER.ice;
         }
+        h = mix(h, plain, smooth(DAM + 3, DAM + 26, x));
       }
       height[k] = h;
     }

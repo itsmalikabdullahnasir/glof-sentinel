@@ -12,6 +12,7 @@
   --color-faint: #9fb0b3;
   --color-amber: #fdf0d2;
   --color-umber: #5c4100;
+  --color-signal: #f6b93b;
   --font-sans: var(--font-body);
   --font-display: var(--font-display-face);
 }
