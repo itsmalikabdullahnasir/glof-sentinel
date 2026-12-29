@@ -7,8 +7,8 @@
 | Public repo and Python package | Done |
 | Five seed lakes | Done; each outline checked against imagery |
 | Database schema, access rules, seed data | Done; tested in a local PostGIS database |
-| Hosted Supabase project | **Blocked:** an organization administrator is at their free project limit |
-| Supabase security advisors | Not run; they need the hosted project |
+| Hosted Supabase project | Created later the same day; see [milestone 5](milestone-5.md) |
+| Supabase security advisors | Run on the hosted project: nothing reported |
 
 ## Seed lakes
 
