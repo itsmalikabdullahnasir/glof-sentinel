@@ -4,7 +4,30 @@ An open, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitr
 
 > **Unofficial.** This is a research and awareness tool, not a warning service. Follow NDMA/GBDMA/PMD advisories. All areas are estimates.
 
-**Status:** early development. See [PLAN.md](PLAN.md) for the design, first test results and milestones.
+**Website: https://glof-sentinel.vercel.app**
+
+![Map of the 20 tracked lakes](docs/images/website_map.jpg)
+
+## The problem
+
+Glacial lakes in northern Pakistan can burst and flood the valleys below. Official lists and maps exist, but it is hard to find open data on how large each lake is now, how it changed and how certain that is. This project measures 20 lakes from every new satellite image and publishes all results, including the failures.
+
+![Chatiboi Glacier lake in 2025 and 2026](docs/images/website_lake.jpg)
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  PC[Planetary Computer<br/>Sentinel-2 and elevation] --> P[Python pipeline]
+  GH[GitHub Actions<br/>every Wednesday] --> P
+  P -->|commits CSV, outlines, images| D[data folder]
+  D --> W[Next.js site on Vercel]
+  W --> V[Map, lake pages, downloads]
+  P -.->|private flags| DB[(Supabase)]
+  DB -.-> A[Admin review page]
+```
+
+The dotted part is built and tested on a local database, but has no hosted one yet. The public site does not need it. [PLAN.md](PLAN.md) has the design and first tests.
 
 ## Results so far
 
@@ -17,7 +40,7 @@ On 30 randomly chosen lakes that were never used to design it, the method passed
 | Trusted scenes that are far too small | at most 5% | 2.6% |
 | Lakes with a trusted reading | at least 24 of 30 | 25 |
 
-This covers one autumn (2020) and lakes of at least 0.01 km².
+This covers one autumn (2020) and lakes of at least 0.01 km². The shadow check was added after this test.
 
 **It cannot yet be relied on for ice-choked lakes such as Shisper**, where a glacier has repeatedly dammed a lake that then burst. Almost all readings there are low confidence, including those during the 2022 flood:
 
@@ -42,7 +65,7 @@ Details: [summary table](docs/results/two_year/summary.md) and [milestone 3, par
 
 [![Weekly lake update](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/workflows/weekly.yml/badge.svg)](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/workflows/weekly.yml)
 
-Every Wednesday a [GitHub job](.github/workflows/weekly.yml) looks for new images of all 20 lakes, measures them and saves the results in [data/observations](data/observations), one CSV file per lake. [last_run.json](data/observations/last_run.json) shows when it last ran. See [milestone 4](docs/milestone-4.md).
+Every Wednesday a [GitHub job](.github/workflows/weekly.yml) looks for new images of all 20 lakes, measures them and saves the results in [data/observations](data/observations), one CSV file per lake. Vercel then rebuilds the website. [last_run.json](data/observations/last_run.json) shows when it last ran. See [milestone 4](docs/milestone-4.md).
 
 To run it on your own computer after the setup below:
 
@@ -52,7 +75,7 @@ To run it on your own computer after the setup below:
 
 ## Setup
 
-Needs Python 3.12. Docker is only needed for the database tests.
+Needs Python 3.12, and Node.js 22 or newer for the website. Docker and the Supabase CLI are only needed for the database tests.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -60,4 +83,30 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install --no-deps -e pipeline
 ```
 
-Data sources and licences are listed in [data/README.md](data/README.md). Progress: [milestone 1](docs/milestone-1.md), [milestone 2](docs/milestone-2.md), [milestone 3](docs/milestone-3.md), [milestone 4](docs/milestone-4.md).
+Website, at http://localhost:3000:
+
+```powershell
+npm --prefix web ci
+npm --prefix web run dev
+```
+
+Tests:
+
+```powershell
+.venv\Scripts\python -m pytest pipeline\tests
+npm --prefix web run build
+```
+
+Settings are only needed for the private review page; see [.env.example](.env.example).
+
+## Limitations
+
+- **Not a warning system.** A lake can fill or burst between two images, and cloud can hide it for weeks.
+- Most lakes give no trusted area from December to April.
+- Unreliable for lakes full of ice (Shisper) and where glacier ice meets the water (Chatiboi in 2025).
+- It measures area, not depth, volume or how strong the dam is, so it does not say how dangerous a lake is.
+- SUPARCO's list gives no coordinates. Lakes were matched by map position and size, and SUPARCO has not confirmed the matches.
+
+## Sources and licences
+
+Data sources and licences are listed in [data/README.md](data/README.md). Progress: [milestone 1](docs/milestone-1.md), [milestone 2](docs/milestone-2.md), [milestone 3](docs/milestone-3.md), [milestone 4](docs/milestone-4.md), [milestone 5](docs/milestone-5.md).
