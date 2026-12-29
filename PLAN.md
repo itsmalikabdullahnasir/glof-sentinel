@@ -1,6 +1,6 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, winter shadow no longer produces trusted false lakes (though the winter test failed one of its four checks), and 20 lakes have been measured over two years; see [results](docs/milestone-3.md). Next is the weekly job.
+Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, winter shadow no longer produces trusted false lakes (though the winter test failed one of its four checks), and 20 lakes have been measured over two years; see [results](docs/milestone-3.md). Milestone 4 is in progress: the weekly job runs on GitHub and saves results as files, and the database upload waits for Supabase; see [notes](docs/milestone-4.md).
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
@@ -163,7 +163,7 @@ Work is committed and pushed in small steps as each piece is finished. Each mile
 | Weekly checks can miss a fast drainage | State clearly that this is not an early warning system |
 | Small lakes: 0.01 km² is only 100 pixels | Show uncertainty; set a minimum size after validation |
 | Supabase free limits and inactivity pausing | Confirm current limits in milestone 1; compress images; alert on failed runs |
-| GitHub can disable scheduled jobs in inactive public repos | Show "last updated" on the site; document how to re-enable |
+| GitHub can disable scheduled jobs in inactive public repos | Each run commits its results, which counts as activity. Show "last updated" on the site; document how to re-enable |
 | Planetary Computer changes or goes down | Keep the data source behind one interface so it can be replaced |
 
 ## 9. Sources and licences

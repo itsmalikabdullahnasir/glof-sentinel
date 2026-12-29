@@ -38,6 +38,18 @@ The tracker now covers 20 lakes, 7 of them in Chitral. The 14 newest come from t
 
 Details: [summary table](docs/results/two_year/summary.md) and [milestone 3, part 5](docs/milestone-3.md#part-5-twenty-lakes-over-two-years).
 
+## Weekly update
+
+[![Weekly lake update](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/workflows/weekly.yml/badge.svg)](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/workflows/weekly.yml)
+
+Every Wednesday a [GitHub job](.github/workflows/weekly.yml) looks for new images of all 20 lakes, measures them and saves the results in [data/observations](data/observations), one CSV file per lake. [last_run.json](data/observations/last_run.json) shows when it last ran. See [milestone 4](docs/milestone-4.md).
+
+To run it on your own computer after the setup below:
+
+```powershell
+.venv\Scripts\python pipeline\scripts\weekly_update.py
+```
+
 ## Setup
 
 Needs Python 3.12. Docker is only needed for the database tests.
@@ -48,4 +60,4 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install --no-deps -e pipeline
 ```
 
-Data sources and licences are listed in [data/README.md](data/README.md). Progress: [milestone 1](docs/milestone-1.md), [milestone 2](docs/milestone-2.md), [milestone 3](docs/milestone-3.md).
+Data sources and licences are listed in [data/README.md](data/README.md). Progress: [milestone 1](docs/milestone-1.md), [milestone 2](docs/milestone-2.md), [milestone 3](docs/milestone-3.md), [milestone 4](docs/milestone-4.md).
