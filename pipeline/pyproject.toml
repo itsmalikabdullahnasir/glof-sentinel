@@ -23,9 +23,13 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
 plots = ["matplotlib"]
+train = ["scikit-learn"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+glof_sentinel = ["water_model.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

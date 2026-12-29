@@ -1,12 +1,15 @@
 """Measure open lake area in one Sentinel-2 crop.
 
-Thresholds were chosen on Shisper Lake, December 2021 to June 2022. Version 0.2 also counts
-split lakes and detects bare lake ice, after errors found in 2019. Version 0.3 adds very dark
-water, after errors found on Karambar in 2020. Version 0.4 stops trusting pixels that may be
-thin cloud or shadow. See docs/milestone-2.md and docs/milestone-3.md.
+Each pixel gets a water probability from a small logistic model. Its inputs are the brightness of
+six bands, three band ratios, and how dark the pixel is compared with the ground around the lake.
+The model was fitted on 30 randomly drawn inventory lakes and four known ones by
+pipeline/scripts/train_water.py, and its numbers are in water_model.json. See
+docs/redesign-protocol.md for how it was chosen and tested.
 """
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 from rasterio.features import geometry_mask
@@ -15,29 +18,32 @@ from scipy import ndimage
 from .lakes import Lake
 from .sentinel2 import Crop
 
-METHOD_VERSION = "s2-0.4"
+METHOD_VERSION = "s2-1.0"
 PIXEL_M2 = 100
 
-NDWI_THRESHOLD = 0.04
-NDWI_SPREAD = 0.02  # the area change over +/- this threshold feeds the uncertainty
-DARK_WATER_MAX = 0.04  # reflectance in green, NIR and SWIR
-SMOOTHING = 5  # median filter width in pixels
+WATER_THRESHOLD = 0.3  # below 0.5 because lake edge pixels are part water
+SURE, POSSIBLE = 0.65, 0.15  # the area between these feeds the uncertainty
+BAND_SMOOTHING = 3  # median filter width in pixels
+PROBABILITY_SMOOTHING = 0.7  # Gaussian sigma in pixels
 MIN_LAKE_PIXELS = 30  # smaller bodies are reported as no lake
 MIN_VISIBLE_PCT = 70
-FROZEN_PCT = 40
+SNOWY_PCT = 40
 
 # SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
 # Class 11 (snow/ice) is not masked: it often covers real lake water here.
-HIDDEN_CLASSES = (0, 1, 3, 8, 9, 10)
-SCL_SHADOW = 2
+MISSING_CLASSES = (0, 1)
+CLOUD_CLASSES = (8, 9, 10)
+SCL_CLOUD_SHADOW = 3  # often painted over dark lakes by mistake
 SCL_WATER = 6
+
+_MODEL = json.loads(Path(__file__).with_name("water_model.json").read_text("utf-8"))
 
 
 @dataclass
 class Measurement:
     status: str  # ok, cloudy or frozen
-    visible_pct: float  # of the search area, without cloud, shadow or unclear pixels
-    snow_pct: float  # snow or lake ice, of the visible search area
+    visible_pct: float  # of the search area, without cloud, shadow or missing pixels
+    snow_pct: float  # snow or ice, of the visible search area
     area_m2: float | None = None
     uncertainty_m2: float | None = None
     ice_pct: float | None = None  # of the lake body
@@ -49,6 +55,37 @@ def ratio(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     # Offset-corrected reflectance can be slightly negative in deep shadow.
     a, b = np.maximum(a, 0), np.maximum(b, 0)
     return (a - b) / np.maximum(a + b, 0.01)
+
+
+def missing(crop: Crop) -> np.ndarray:
+    # A pixel is missing only if every band is. On very dark water some bands are stored as 0.
+    return np.isin(crop.scl, MISSING_CLASSES) | np.isnan(crop.refl).all(axis=0)
+
+
+def features(crop: Crop) -> np.ndarray:
+    """Model inputs for every pixel, shape (rows, cols, 12)."""
+    bands = np.stack([ndimage.median_filter(b, BAND_SMOOTHING) for b in np.nan_to_num(crop.refl)])
+    blue, green, red, nir, swir1, swir2 = bands = np.maximum(bands, 0)
+    clear = ~missing(crop) & ~np.isin(crop.scl, (SCL_CLOUD_SHADOW, *CLOUD_CLASSES))
+    if clear.sum() <= 200:
+        clear = np.ones_like(clear)
+    # Brightness of the surrounding ground, so haze and low sun affect both sides of the ratio.
+    nir_ratio = nir / max(np.percentile(nir[clear], 75), 0.05)
+    swir_ratio = swir1 / max(np.percentile(swir1[clear], 75), 0.05)
+
+    def log(x):
+        return np.log(x + 0.01)
+
+    layers = [log(b) for b in bands]
+    layers += [ratio(green, nir), ratio(green, swir1), ratio(red, nir)]
+    layers += [log(nir_ratio), log(swir_ratio), log(np.minimum(nir_ratio, swir_ratio))]
+    return np.stack(layers, axis=-1).astype("float32")
+
+
+def water_probability(crop: Crop, model: dict = _MODEL) -> np.ndarray:
+    scaled = (features(crop) - np.array(model["mean"])) / np.array(model["scale"])
+    score = scaled @ np.array(model["weights"]) + model["intercept"]
+    return ndimage.gaussian_filter(1 / (1 + np.exp(-score)), PROBABILITY_SMOOTHING)
 
 
 def drop_specks(water: np.ndarray) -> np.ndarray:
@@ -74,61 +111,48 @@ def grade(visible_pct: float, ice_pct: float, relative_error: float) -> str:
     return "low"
 
 
-def measure(crop: Crop, lake: Lake) -> Measurement:
+def measure(crop: Crop, lake: Lake, model: dict = _MODEL) -> Measurement:
     inside = ~geometry_mask([lake.extent], crop.scl.shape, crop.affine)
-    # A pixel is missing only if every band is. On very dark water some bands are stored as 0.
-    missing = np.isnan(crop.refl).all(axis=0)
-    hidden = np.isin(crop.scl, HIDDEN_CLASSES) | missing
+    probability = water_probability(crop, model)
+    # The cloud shadow label is ignored only where the model is confident the pixel is water.
+    shadow = (crop.scl == SCL_CLOUD_SHADOW) & (probability <= WATER_THRESHOLD)
+    hidden = missing(crop) | np.isin(crop.scl, CLOUD_CLASSES) | shadow
     seen = inside & ~hidden
     visible_pct = 100 * seen.sum() / inside.sum()
     if visible_pct < MIN_VISIBLE_PCT:
         return Measurement("cloudy", visible_pct, 0.0)
 
-    blue, green, red, nir, swir = (
-        np.nan_to_num(crop.band(b)) for b in ("B02", "B03", "B04", "B08", "B11")
-    )
-    ndwi, mndwi = ratio(green, nir), ratio(green, swir)
-    smooth = ndimage.median_filter(ndwi, SMOOTHING)
-    # Clear, deep lakes reflect almost nothing, so their NDWI is 0/0 noise. Accept those pixels
-    # when the scene classification also says water; darkness alone could be mountain shadow.
-    dark = np.maximum(np.maximum(green, nir), swir) < DARK_WATER_MAX
-    dark_water = dark & (crop.scl == SCL_WATER)
-    # Snow and bare lake ice are both dark in SWIR. Bare ice is grey, so its NDWI is near zero.
-    grey = (smooth <= NDWI_THRESHOLD) & ~dark_water
-    frozen = (mndwi > 0.4) & ((green > 0.35) | grey)
-    snow_pct = 100 * (frozen & seen).sum() / seen.sum()
-    if snow_pct > FROZEN_PCT:
-        return Measurement("frozen", visible_pct, snow_pct)
+    green = np.nan_to_num(crop.band("B03"))
+    mndwi = ratio(green, np.nan_to_num(crop.band("B11")))
+    water = probability > WATER_THRESHOLD
+    icy = (mndwi > 0.4) & ((green > 0.35) | ~water)
+    snow_pct = float(100 * (icy & seen).sum() / seen.sum())
+    snowy = snow_pct > SNOWY_PCT
 
     def body(threshold):
-        return drop_specks((((smooth > threshold) & (mndwi > 0)) | dark_water) & seen)
+        return drop_specks((probability > threshold) & seen)
 
-    mask = body(NDWI_THRESHOLD)
-    # Thin cloud and deep shadow hide water without being masked. Signs of it: the scene
-    # classification says water or shadow where the index says land, or a flat, bluish spectrum.
+    mask, possible = body(WATER_THRESHOLD), body(POSSIBLE)
+    # Signs of thin cloud: a flat, bluish spectrum, or land where the scene classification says
+    # water. These pixels stay visible but add to the uncertainty.
+    blue, red, swir = (np.nan_to_num(crop.band(b)) for b in ("B02", "B04", "B11"))
     haze = (blue >= red) & (swir < green) & (mndwi < 0.4)
-    unclear = seen & ~mask & (np.isin(crop.scl, (SCL_SHADOW, SCL_WATER)) | haze)
-    hidden |= unclear
-    visible_pct = 100 * (inside & ~hidden).sum() / inside.sum()
-    if visible_pct < MIN_VISIBLE_PCT:
-        return Measurement("cloudy", visible_pct, snow_pct)
-
+    doubt = seen & ~water & (haze | (crop.scl == SCL_WATER))
+    hidden_error = ((inside & hidden) | doubt).sum() * PIXEL_M2  # any of it could be water
     if not mask.any():
+        if snowy:  # the lake is probably under ice and snow
+            return Measurement("frozen", visible_pct, snow_pct)
         # "No lake" is a real result, but only as good as the view of the search area.
-        confidence = "high" if visible_pct >= 95 and snow_pct <= 5 else "low"
-        area, ice_pct = 0.0, 0.0
-        error = float((MIN_LAKE_PIXELS + (inside & hidden).sum()) * PIXEL_M2)
-        return Measurement(
-            "ok", visible_pct, snow_pct, area, error, ice_pct, confidence, np.zeros_like(mask)
-        )
+        sure = visible_pct >= 95 and snow_pct <= 5 and not (possible | doubt).any()
+        error = float(MIN_LAKE_PIXELS * PIXEL_M2 + hidden_error + possible.sum() * PIXEL_M2)
+        confidence = "high" if sure else "low"
+        return Measurement("ok", visible_pct, snow_pct, 0.0, error, 0.0, confidence, mask)
 
     area = float(mask.sum() * PIXEL_M2)
     outline_error = 5 * perimeter_m(mask)
-    low, high = body(NDWI_THRESHOLD + NDWI_SPREAD), body(NDWI_THRESHOLD - NDWI_SPREAD)
-    threshold_error = (high.sum() - low.sum()) * PIXEL_M2 / 2
-    hidden_error = (inside & hidden).sum() * PIXEL_M2  # any of it could be water
-    error = float(np.sqrt(outline_error**2 + threshold_error**2 + hidden_error**2))
-    ice = (green > 0.25) & (mndwi > 0.6)
-    ice_pct = 100 * (ice & mask).sum() / mask.sum()
-    confidence = grade(visible_pct, ice_pct, error / area)
+    model_error = (possible.sum() - body(SURE).sum()) * PIXEL_M2 / 2
+    error = float(np.sqrt(outline_error**2 + model_error**2 + hidden_error**2))
+    ice_pct = float(100 * ((green > 0.25) & (mndwi > 0.6) & mask).sum() / mask.sum())
+    # Snow around a lake often means that ice hides part of it.
+    confidence = "low" if snowy else grade(visible_pct, ice_pct, error / area)
     return Measurement("ok", visible_pct, snow_pct, area, error, ice_pct, confidence, mask)
