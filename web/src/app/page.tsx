@@ -2,14 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Change } from "@/components/Change";
 import { LakeMap } from "@/components/LakeMap";
+import { LakePlate } from "@/components/LakePlate";
 import { Silhouette } from "@/components/Silhouette";
-import { getViews, lakes, lastRun, years } from "@/lib/data";
+import { filmDays, getFilm, getViews, lakes, lastRun, years } from "@/lib/data";
 import { formatArea, formatDate } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import type { Lake } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: SITE } };
 
+const films = lakes.map(getFilm).filter((f) => f !== null);
+const PLATE_NOTE = `The film shows two years of readings, with every lake at the same scale. Between two readings the shore is filled in evenly. Pale ice means no trusted reading: most lakes freeze or fall into mountain shadow in winter. ${lakes
+  .filter((l) => !films.some((f) => f.slug === l.slug))
+  .map((l) => l.name)
+  .join(" and ")} had no trusted reading with water, so they are not drawn.`;
 const regions = [...new Set(lakes.map((l) => l.region))].sort();
 
 function Row({ lake }: { lake: Lake }) {
@@ -53,22 +59,40 @@ export default function Home() {
     area: l.seasons[years[1]]?.area ?? l.latest?.area ?? 0,
   }));
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="grid items-end gap-x-12 gap-y-6 pt-12 pb-8 lg:grid-cols-[3fr_2fr]">
-        <h1 className="text-4xl font-bold sm:text-5xl">
-          {lakes.length} mountain lakes, measured from space every week
-        </h1>
-        <div className="space-y-3">
-          <p>
-            Glacial lakes in Gilgit-Baltistan and Chitral can burst and flood the valleys below. This
-            site shows how large each one is, and how far each measurement can be trusted.
-          </p>
-          <p className="text-muted">
-            Newest image: {formatDate(lastRun.newest_image)}. Last checked:{" "}
-            {formatDate(lastRun.finished_at)}.
-          </p>
+    <>
+      <section className="bg-ink text-white">
+        <div className="mx-auto grid max-w-[88rem] gap-x-14 gap-y-8 px-4 pt-10 pb-10 sm:px-6 lg:grid-cols-[21rem_1fr] lg:pt-14 xl:grid-cols-[25rem_1fr]">
+          <div>
+            <h1 className="text-4xl font-bold sm:text-5xl">
+              {lakes.length} mountain lakes, measured from space every week
+            </h1>
+            <p className="mt-5 text-milk">
+              Glacial lakes in Gilgit-Baltistan and Chitral can burst and flood the valleys below.
+              This site shows how large each one is, and how far each measurement can be trusted.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/play"
+                className="rounded-md bg-amber px-5 py-3 font-semibold text-umber hover:bg-white"
+              >
+                Play: The valley below
+              </Link>
+              <a href="#map" className="rounded-md border border-milk/40 px-5 py-3 hover:border-white">
+                See the map
+              </a>
+            </div>
+            <p className="mt-7 text-[0.95rem] text-milk/75">
+              Newest image: {formatDate(lastRun.newest_image)}. Last checked:{" "}
+              {formatDate(lastRun.finished_at)}.
+            </p>
+            <p className="mt-5 max-w-md text-[0.95rem] text-milk/75 max-lg:hidden">{PLATE_NOTE}</p>
+          </div>
+          <LakePlate films={films} from={filmDays[0]} to={filmDays[1]} />
+          <p className="text-[0.95rem] text-milk/75 lg:hidden">{PLATE_NOTE}</p>
         </div>
       </section>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="map" className="scroll-mt-6 pt-14 pb-5 text-2xl font-bold">Where they are</h2>
       <LakeMap
         label="Map of the tracked lakes. The same lakes are listed in the table below."
         lakes={points}
@@ -131,6 +155,7 @@ export default function Home() {
         not drawn to a common scale. From December to April most lakes are frozen, cloudy or in
         mountain shadow, so the latest area can be months old.
       </p>
-    </div>
+      </div>
+    </>
   );
 }

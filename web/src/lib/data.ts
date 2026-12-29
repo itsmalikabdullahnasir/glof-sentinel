@@ -1,6 +1,7 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { dayOf, makeFilm } from "./film";
 import type { Lake, Observation, Settlement, Status, View } from "./types";
 
 const DATA = join(process.cwd(), "../data");
@@ -36,3 +37,17 @@ export function getObservations(slug: string): Observation[] {
     };
   });
 }
+
+export function getFilm(lake: Lake) {
+  const views = getViews(lake.slug);
+  return makeFilm(lake, getObservations(lake.slug), years.map((y) => views[y]).filter(Boolean));
+}
+
+/** First and last day in the records, as day numbers. */
+export const filmDays = lakes.reduce(
+  ([from, to], { slug }) => {
+    const all = getObservations(slug);
+    return [Math.min(from, dayOf(all[0].date)), Math.max(to, dayOf(all[all.length - 1].date))];
+  },
+  [Infinity, -Infinity],
+) as [number, number];

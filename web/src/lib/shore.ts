@@ -27,9 +27,9 @@ export function parsePath(path: string): Ring[] {
     .filter((ring) => ring.length >= 6);
 }
 
-const each = (rings: Ring[], use: (ax: number, ay: number, bx: number, by: number) => void) => {
+const each = (rings: Ring[], visit: (ax: number, ay: number, bx: number, by: number) => void) => {
   for (const r of rings) {
-    for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) use(r[j], r[j + 1], r[i], r[i + 1]);
+    for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) visit(r[j], r[j + 1], r[i], r[i + 1]);
   }
 };
 
@@ -192,4 +192,24 @@ export function contour(field: Float32Array, shore: Shore, level: number): Ring[
     if (ring.length >= 6) rings.push(ring);
   }
   return rings;
+}
+
+/** Adds the rings to a canvas path with their corners rounded off. */
+export function trace(
+  path: Pick<CanvasPath, "moveTo" | "quadraticCurveTo" | "closePath">,
+  rings: Ring[],
+  scale: number,
+  dx: number,
+  dy: number,
+) {
+  for (const r of rings) {
+    const n = r.length;
+    const x = (i: number) => r[i % n] * scale + dx;
+    const y = (i: number) => r[(i + 1) % n] * scale + dy;
+    path.moveTo((x(0) + x(n - 2)) / 2, (y(0) + y(n - 2)) / 2);
+    for (let i = 0; i < n; i += 2) {
+      path.quadraticCurveTo(x(i), y(i), (x(i) + x(i + 2)) / 2, (y(i) + y(i + 2)) / 2);
+    }
+    path.closePath();
+  }
 }

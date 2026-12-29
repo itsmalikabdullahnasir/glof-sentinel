@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { AreaChart } from "@/components/AreaChart";
 import { Change } from "@/components/Change";
 import { Compare } from "@/components/Compare";
+import { LakeFilm } from "@/components/LakeFilm";
 import { LakeMap } from "@/components/LakeMap";
-import { getNote, getObservations, getSettlements, getViews, lakes, years } from "@/lib/data";
+import { filmDays, getFilm, getNote, getObservations, getSettlements, getViews, lakes, years } from "@/lib/data";
 import { CONFIDENCE, formatArea, formatDate, LAKE_TYPES, STATUS } from "@/lib/format";
 import { file, SITE } from "@/lib/site";
 
@@ -31,6 +32,8 @@ export default async function LakePage({ params }: Props) {
   const views = getViews(slug);
   const [before, after] = years.map((y) => views[y]);
   const observations = getObservations(slug);
+  const film = getFilm(lake);
+  const compare = before && after && <Compare name={lake.name} before={before} after={after} />;
   const settlements = getSettlements(slug);
   const place = { id: slug, name: lake.name, lon: lake.seed_lon, lat: lake.seed_lat, area: 0 };
   const facts: [string, React.ReactNode][] = [
@@ -53,10 +56,15 @@ export default async function LakePage({ params }: Props) {
       <h1 className="mt-1 text-4xl font-bold sm:text-5xl">{lake.name}</h1>
       <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-[3fr_2fr]">
         <div>
-          {before && after ? (
-            <Compare name={lake.name} before={before} after={after} />
+          {film ? (
+            <LakeFilm
+              film={film}
+              images={[before, after].filter(Boolean).map((v) => v.image)}
+              from={filmDays[0]}
+              to={filmDays[1]}
+            />
           ) : (
-            <p className="text-muted">No clear late summer image yet.</p>
+            (compare ?? <p className="text-muted">No clear late summer image yet.</p>)
           )}
         </div>
         <div>
@@ -71,6 +79,20 @@ export default async function LakePage({ params }: Props) {
           </dl>
         </div>
       </div>
+
+      {film && (
+        <p className="mt-6 max-w-3xl text-[0.95rem] text-muted">
+          How the film is made: only the areas and the two late summer outlines are measured. The
+          shore on other days is moved in or out from those outlines until it covers the measured
+          area. The film uses the middle of every three readings, so a single odd one does not show.
+        </p>
+      )}
+      {film && compare && (
+        <section className="mt-16">
+          <h2 className="mb-5 text-2xl font-bold">Two summers, side by side</h2>
+          {compare}
+        </section>
+      )}
 
       <section className="mt-16">
         <h2 className="mb-5 text-2xl font-bold">Area over time</h2>
