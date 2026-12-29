@@ -24,3 +24,9 @@ Contains modified Copernicus Sentinel data (2022, 2026), read through Microsoft 
 
 - Attabad's northern arm is now mostly silt, so only its main basin is a good stable comparison.
 - Water in Passu Lake is partly muddy, and the simple water index misses some of it.
+
+## Published Shisper areas
+
+`validation/shisper_published.csv` holds areas quoted in the text of Lovell & Muhammad (2025), *Journal of Glaciology*, [doi:10.1017/jog.2024.80](https://doi.org/10.1017/jog.2024.80), CC BY 4.0. The paper often gives a period ("late May") and not a day, so the `start` and `end` dates are my reading of its wording. `use` separates the season used to design the method from the ones used to test it.
+
+The authors' mapped outlines are at [doi:10.17029/f65b69a0-180f-470f-b79e-61c71b18e147](https://doi.org/10.17029/f65b69a0-180f-470f-b79e-61c71b18e147) (CC BY 4.0). The site blocks automated downloads, so they are not used yet.

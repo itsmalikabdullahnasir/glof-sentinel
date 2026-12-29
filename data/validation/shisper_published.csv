@@ -1,0 +1,17 @@
+start,end,area_km2,error_pct,use,paper_wording
+2018-10-01,2018-11-05,0,,test,first formed by the middle of November 2018
+2019-05-20,2019-05-31,0.29,9,test,maximum in late May 2019
+2019-07-25,2019-07-31,0,,test,largely dry by the end of July 2019
+2019-12-20,2019-12-31,0.33,6,test,by the end of December 2019
+2020-02-05,2020-02-05,0.04,12,test,image of 5 February 2020
+2020-05-20,2020-05-28,0.32,8,test,by the end of May 2020; drained on 29 May
+2020-06-10,2020-06-20,0.02,17,test,by the middle of June 2020
+2021-05-10,2021-05-10,0.40,4,test,maximum by 10 May 2021
+2021-05-20,2021-05-20,0.20,,test,half the maximum size by 20 May 2021
+2021-06-15,2021-06-30,0,,test,drained completely in early June 2021
+2021-07-20,2021-07-31,0.05,16,test,maximum by the end of July 2021
+2021-11-05,2021-11-25,0,,test,drained by the end of October 2021; refilling by early December
+2022-05-05,2022-05-05,0.38,4,tune,peak on 5 May 2022
+2022-05-10,2022-05-10,0.09,6,tune,10 May 2022
+2022-05-14,2022-06-20,0.02,25,tune,remainder of May and into June 2022
+2022-07-15,2024-09-06,0,,test,drained by early July 2022; no lake to 6 September 2024
