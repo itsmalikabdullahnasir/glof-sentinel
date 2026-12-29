@@ -1,6 +1,13 @@
 # GLOF Sentinel: plan
 
-Status: **approved** (29 December 2026). Milestone 1 is done except for the hosted Supabase project; see [results](docs/milestone-1.md). Milestone 2 is done; see [results](docs/milestone-2.md). Milestone 3 is in progress: the redesigned method passed its test on 30 unseen lakes, winter shadow no longer produces trusted false lakes (though the winter test failed one of its four checks), and 20 lakes have been measured over two years; see [results](docs/milestone-3.md). Milestone 4 is in progress: the weekly job runs on GitHub and saves results as files, and the database upload waits for Supabase; see [notes](docs/milestone-4.md).
+Status: **approved** (29 December 2026) and built. The website is live at https://glof-sentinel.vercel.app. Still open: a hosted Supabase project for the private flags, and seeing the first scheduled weekly run. Results: [milestone 1](docs/milestone-1.md), [2](docs/milestone-2.md), [3](docs/milestone-3.md), [4](docs/milestone-4.md), [5](docs/milestone-5.md).
+
+This is the original plan. What was built differs in four ways:
+
+- **The public site reads files, not the database.** The weekly job commits its results to this repository and Vercel rebuilds the site. The database only holds private flags for review.
+- **Settlements** are in `data/settlements.json`, so the `villages` and `lake_villages` tables are empty.
+- **The "new water body" flag was not built.** The program only looks inside the search area of known lakes.
+- **Radar is not used in the weekly job,** because it was only reliable at Karambar.
 
 An open, weekly, reproducible tracker of glacial lake area in Gilgit-Baltistan and Chitral.
 
