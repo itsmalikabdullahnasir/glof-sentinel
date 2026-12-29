@@ -122,3 +122,16 @@ def test_real_shisper_crops(day, area_km2, confidence):
     m = measure(Crop.load(HERE / f"data/shisper_{day}.npz"), lake)
     assert m.area_m2 / 1e6 == pytest.approx(area_km2, abs=0.005)
     assert m.confidence == confidence
+
+
+def test_lake_split_by_ice_counts_both_parts():
+    crop = scene(SQUARE)
+    rock = np.array([ROCK[b] for b in BANDS], "float32")[:, None, None]
+    crop.refl[:, 45:55, :] = rock
+    assert measure(crop, LAKE).area_m2 == pytest.approx(120_000, rel=0.03)
+
+
+def test_bare_lake_ice_is_frozen():
+    grey_ice = {"B02": 0.25, "B03": 0.25, "B04": 0.25, "B08": 0.25, "B11": 0.04, "B12": 0.03}
+    m = measure(scene((slice(20, 80), slice(20, 80)), fill=grey_ice), LAKE)
+    assert m.status == "frozen" and m.area_m2 is None
