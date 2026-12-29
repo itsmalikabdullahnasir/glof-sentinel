@@ -1,7 +1,8 @@
 """Measure open lake area in one Sentinel-2 crop.
 
 Thresholds were chosen on Shisper Lake, December 2021 to June 2022. Version 0.2 also counts
-split lakes and detects bare lake ice, after errors found in 2019. See docs/milestone-2.md.
+split lakes and detects bare lake ice, after errors found in 2019. Version 0.3 adds very dark
+water, after errors found on Karambar in 2020. See docs/milestone-2.md and docs/milestone-3.md.
 """
 
 from dataclasses import dataclass
@@ -13,11 +14,12 @@ from scipy import ndimage
 from .lakes import Lake
 from .sentinel2 import Crop
 
-METHOD_VERSION = "s2-0.2"
+METHOD_VERSION = "s2-0.3"
 PIXEL_M2 = 100
 
 NDWI_THRESHOLD = 0.04
 NDWI_SPREAD = 0.02  # the area change over +/- this threshold feeds the uncertainty
+DARK_WATER_MAX = 0.04  # reflectance in green, NIR and SWIR
 SMOOTHING = 5  # median filter width in pixels
 MIN_LAKE_PIXELS = 30  # smaller bodies are reported as no lake
 MIN_VISIBLE_PCT = 70
@@ -26,6 +28,7 @@ FROZEN_PCT = 40
 # SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
 # Class 11 (snow/ice) is not masked: it often covers real lake water here.
 HIDDEN_CLASSES = (0, 1, 3, 8, 9, 10)
+SCL_WATER = 6
 
 
 @dataclass
@@ -80,14 +83,19 @@ def measure(crop: Crop, lake: Lake) -> Measurement:
     green, nir, swir = (np.nan_to_num(crop.band(b)) for b in ("B03", "B08", "B11"))
     ndwi, mndwi = ratio(green, nir), ratio(green, swir)
     smooth = ndimage.median_filter(ndwi, SMOOTHING)
+    # Clear, deep lakes reflect almost nothing, so their NDWI is 0/0 noise. Accept those pixels
+    # when the scene classification also says water; darkness alone could be mountain shadow.
+    dark = np.maximum(np.maximum(green, nir), swir) < DARK_WATER_MAX
+    dark_water = dark & (crop.scl == SCL_WATER)
     # Snow and bare lake ice are both dark in SWIR. Bare ice is grey, so its NDWI is near zero.
-    frozen = (mndwi > 0.4) & ((green > 0.35) | (smooth <= NDWI_THRESHOLD))
+    grey = (smooth <= NDWI_THRESHOLD) & ~dark_water
+    frozen = (mndwi > 0.4) & ((green > 0.35) | grey)
     snow_pct = 100 * (frozen & seen).sum() / seen.sum()
     if snow_pct > FROZEN_PCT:
         return Measurement("frozen", visible_pct, snow_pct)
 
     def body(threshold):
-        return drop_specks((smooth > threshold) & (mndwi > 0) & seen)
+        return drop_specks((((smooth > threshold) & (mndwi > 0)) | dark_water) & seen)
 
     mask = body(NDWI_THRESHOLD)
     if not mask.any():

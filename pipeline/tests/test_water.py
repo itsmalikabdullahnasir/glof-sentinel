@@ -135,3 +135,16 @@ def test_bare_lake_ice_is_frozen():
     grey_ice = {"B02": 0.25, "B03": 0.25, "B04": 0.25, "B08": 0.25, "B11": 0.04, "B12": 0.03}
     m = measure(scene((slice(20, 80), slice(20, 80)), fill=grey_ice), LAKE)
     assert m.status == "frozen" and m.area_m2 is None
+
+
+def test_black_clear_water_is_measured():
+    """Karambar, September 2020: every band sat at the 0.0001 floor, so NDWI was zero."""
+    black = dict.fromkeys(BANDS, 0.0001)
+    crop = scene(SQUARE, fill=black)
+    crop.scl[SQUARE] = 6
+    m = measure(crop, LAKE)
+    assert m.area_m2 == pytest.approx(160_000, rel=0.02) and m.confidence == "high"
+
+
+def test_dark_shadow_is_not_water():
+    assert measure(scene(SQUARE, fill=dict.fromkeys(BANDS, 0.0001), scl=2), LAKE).area_m2 == 0
