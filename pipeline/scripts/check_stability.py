@@ -6,10 +6,11 @@ high and medium confidence scenes from July to October:
   2. for Karambar, the median is within 15% of the 2020 inventory area (2.654 km²).
 """
 
-import csv
 import statistics
 from collections import Counter
 from pathlib import Path
+
+from series import read_series
 
 ROOT = Path(__file__).resolve().parents[2]
 KARAMBAR_KM2 = 2.654
@@ -20,8 +21,7 @@ def main():
     print("|---|---|---|---|---|---|")
     counts = {}
     for slug in ("karambar", "attabad"):
-        with (ROOT / "output" / f"{slug}_series.csv").open(encoding="utf-8") as file:
-            rows = [r for r in csv.DictReader(file) if r["date"] >= "2025"]
+        rows = [r for r in read_series(slug) if r["date"] >= "2025"]
         counts[slug] = Counter((r["status"], r["confidence"]) for r in rows)
         areas = [
             float(r["area_km2"])

@@ -9,6 +9,8 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
+from series import read_series
+
 ROOT = Path(__file__).resolve().parents[2]
 RANK = {"high": 0, "medium": 1, "low": 2}
 
@@ -19,7 +21,7 @@ def read(path):
 
 
 def main():
-    series = [r for r in read(ROOT / "output/shisper_series.csv") if r["status"] == "ok"]
+    series = [r for r in read_series("shisper") if r["status"] == "ok"]
     errors, empties = [], []
     print("| Use | Period | Published km² | Measured km² | Date | Confidence | Error |")
     print("|---|---|---|---|---|---|---|")

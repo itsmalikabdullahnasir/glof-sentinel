@@ -8,6 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from series import read_series
 
 ROOT = Path(__file__).resolve().parents[2]
 STYLE = {
@@ -23,7 +24,7 @@ def read(path):
 
 
 def main():
-    rows = [r for r in read(ROOT / "output/shisper_series.csv") if r["status"] == "ok"]
+    rows = [r for r in read_series("shisper") if r["status"] == "ok"]
     fig, ax = plt.subplots(figsize=(11, 4.6))
     ax.axvspan(date(2021, 11, 20), date(2022, 7, 5), color="#f3ead7", zorder=0)
     ax.text(date(2022, 3, 13), 0.475, "tuning\nseason", ha="center", va="top", fontsize=8)
