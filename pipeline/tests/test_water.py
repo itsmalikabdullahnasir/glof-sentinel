@@ -169,6 +169,20 @@ def test_fully_shaded_scene_gives_no_area():
     assert m.status == "shaded" and m.area_m2 is None
 
 
+@pytest.mark.parametrize(("shaded_columns", "expected"), [(8, 160_000), (30, 40_000)])
+def test_shaded_lake_edge_is_kept_only_if_the_lake_is_mostly_sunlit(
+    monkeypatch, shaded_columns, expected
+):
+    """Karambar lost a fifth of its area each November when its shaded edge was cut off."""
+    shade = np.full((100, 100), -30.0)
+    shade[:, 70 - shaded_columns :] = 10
+    monkeypatch.setattr("glof_sentinel.water.scene_shadow", lambda *_: shade)
+    m = measure(scene(SQUARE), LAKE)
+    assert m.area_m2 == pytest.approx(expected, rel=0.05)
+    assert m.confidence == ("medium" if shaded_columns == 8 else "low")
+    assert m.uncertainty_m2 >= shaded_columns * 40 * 100
+
+
 def test_bright_ground_in_mountain_shadow_is_still_dry():
     assert measure(scene(), LAKE, PIT).area_m2 == 0
 

@@ -33,6 +33,7 @@ MIN_LAKE_PIXELS = 30  # smaller bodies are reported as no lake
 MIN_VISIBLE_PCT = 70
 SNOWY_PCT = 40
 SHADOW_TOLERANCE = 3  # degrees; also treat ground this close to mountain shadow as shaded
+MAX_SHADED_SHARE = 0.25  # a lake with more of it in mountain shadow is hidden, not measured
 WIDE_SHADOW_PCT = 25  # a cloud shadow label covering more land than this is believed
 
 # SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
@@ -132,15 +133,25 @@ def believable_cloud_shadow(crop: Crop, inside: np.ndarray, probability: np.ndar
     return shadow & (probability <= WATER_THRESHOLD)
 
 
+def mostly_sunlit(water: np.ndarray, shade: np.ndarray) -> np.ndarray:
+    """Water bodies with only a small part in shadow. Cutting that part off would look like a
+    shrinking lake each winter."""
+    labels, _ = ndimage.label(water)
+    sizes = np.maximum(np.bincount(labels.ravel()), 1)
+    shaded = np.bincount(labels.ravel(), weights=shade.ravel())
+    return water & (shaded / sizes <= MAX_SHADED_SHARE)[labels]
+
+
 def measure(crop: Crop, lake: Lake, terrain: Terrain, model: dict = _MODEL) -> Measurement:
     inside = ~geometry_mask([lake.extent], crop.scl.shape, crop.affine)
     probability = water_probability(crop, model)
-    # Water and dry ground look the same in mountain shadow, so any water there counts as hidden.
-    skyline = scene_shadow(terrain, crop.acquired_at, crop.affine, crop.scl.shape)
-    shaded = (skyline > -SHADOW_TOLERANCE) & (probability > POSSIBLE)
     hidden_by_sky = missing(crop) | np.isin(crop.scl, CLOUD_CLASSES)
     hidden_by_sky |= believable_cloud_shadow(crop, inside, probability)
-    hidden = hidden_by_sky | shaded
+    skyline = scene_shadow(terrain, crop.acquired_at, crop.affine, crop.scl.shape)
+    shade = skyline > -SHADOW_TOLERANCE
+    shaded_lake_edge = mostly_sunlit((probability > WATER_THRESHOLD) & inside, shade) & shade
+    # Water and dry ground look the same in mountain shadow, so other water there counts as hidden.
+    hidden = hidden_by_sky | (shade & (probability > POSSIBLE) & ~shaded_lake_edge)
     seen = inside & ~hidden
     visible_pct = 100 * seen.sum() / inside.sum()
     if visible_pct < MIN_VISIBLE_PCT:
@@ -164,7 +175,9 @@ def measure(crop: Crop, lake: Lake, terrain: Terrain, model: dict = _MODEL) -> M
     blue, red, swir = (np.nan_to_num(crop.band(b)) for b in ("B02", "B04", "B11"))
     haze = (blue >= red) & (swir < green) & (mndwi < 0.4)
     doubt = seen & ~water & (haze | (crop.scl == SCL_WATER))
-    hidden_error = ((inside & hidden) | doubt).sum() * PIXEL_M2  # any of it could be water
+    hidden_error = (
+        (inside & hidden) | doubt | (seen & shaded_lake_edge)
+    ).sum() * PIXEL_M2  # any of it could be water
     if not mask.any():
         if snowy:  # the lake is probably under ice and snow
             return Measurement("frozen", visible_pct, snow_pct)
