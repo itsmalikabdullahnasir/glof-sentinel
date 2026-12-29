@@ -29,7 +29,9 @@ def main():
     summary = []
     for slug, number in INVENTORY_IDS.items():
         truth, usable = inventory[number], []
-        crops = [Crop.load(p) for p in (ROOT / "data/raw/crops" / slug).glob("*.npz")]
+        crops = [
+            Crop.load(p) for p in (ROOT / "data/raw/crops" / slug).glob("S2?_MSIL2A_2020*.npz")
+        ]
         for crop in sorted(crops, key=lambda c: c.acquired_at):
             day = crop.acquired_at.date().isoformat()
             if not FIRST <= day <= LAST:
