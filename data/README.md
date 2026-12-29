@@ -20,6 +20,14 @@
 
 Contains modified Copernicus Sentinel data (2018-2024, 2026), read through Microsoft Planetary Computer.
 
+## Elevation
+
+Copernicus DEM GLO-30 (European Space Agency, from the TanDEM-X mission of DLR and Airbus), read through Microsoft Planetary Computer and used to find mountain shadow. The elevation files are not committed. It was measured between 2010 and 2015, so it does not show newer lakes such as Attabad's full extent or Shisper. The exact credit line its licence asks for must be confirmed before the public site goes live.
+
+## Surface water history
+
+JRC Global Surface Water 1984-2020 (European Commission Joint Research Centre and Google), read through Microsoft Planetary Computer. It was used once, to choose dry test sites with no recorded water. The sites are in `validation/dry_sites.geojson`.
+
 ## Notes from checking the lakes by eye
 
 - Attabad's northern arm is now mostly silt, so only its main basin is a good stable comparison.
