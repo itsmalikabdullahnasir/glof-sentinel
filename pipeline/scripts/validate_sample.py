@@ -7,6 +7,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from fetch_terrain import terrain_for
 from sample_score import lakes_in_split, sample_lake_data, score
 
 from glof_sentinel.water import METHOD_VERSION, measure
@@ -18,7 +19,9 @@ OUT = ROOT / f"docs/results/sample_test_{METHOD_VERSION}.md"
 def run(job):
     slug, row = job
     data = sample_lake_data("test", slug, row)
-    rows = [(m.area_m2, m.confidence) for m in (measure(c, data.lake) for c in data.crops)]
+    terrain = terrain_for(slug)
+    found = [measure(c, data.lake, terrain) for c in data.crops]
+    rows = [(m.area_m2, m.confidence) for m in found]
     return slug, data.area_m2, rows
 
 

@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+from fetch_terrain import terrain_for
 from rasterio.features import geometry_mask
 from sample_score import lakes_in_split, sample_lake_data, score
 from scipy import ndimage
@@ -111,7 +112,9 @@ def fit(x, y, weight) -> dict:
 
 def evaluate(job):
     crops, lake, model = job
-    return [(m.area_m2, m.confidence) for m in (measure(c, lake, model) for c in crops)]
+    terrain = terrain_for(lake.slug)
+    found = [measure(c, lake, terrain, model) for c in crops]
+    return [(m.area_m2, m.confidence) for m in found]
 
 
 def main():

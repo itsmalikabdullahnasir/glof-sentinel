@@ -7,6 +7,7 @@ confidence scenes from 15 August to 15 October 2020 is within 15% of the invento
 import statistics
 from pathlib import Path
 
+from fetch_terrain import terrain_for
 from rasterio.features import geometry_mask
 
 from glof_sentinel.inventory import load_inventory
@@ -28,7 +29,7 @@ def main():
     print("|---|---|---|---|---|---|---|")
     summary = []
     for slug, number in INVENTORY_IDS.items():
-        truth, usable = inventory[number], []
+        truth, usable, terrain = inventory[number], [], terrain_for(slug)
         crops = [
             Crop.load(p) for p in (ROOT / "data/raw/crops" / slug).glob("S2?_MSIL2A_2020*.npz")
         ]
@@ -36,7 +37,7 @@ def main():
             day = crop.acquired_at.date().isoformat()
             if not FIRST <= day <= LAST:
                 continue
-            m = measure(crop, lakes[slug])
+            m = measure(crop, lakes[slug], terrain)
             if m.status != "ok":
                 print(f"| {slug} | {day} | {m.status} | | | | |")
                 continue

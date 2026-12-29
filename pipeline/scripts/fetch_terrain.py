@@ -4,11 +4,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from glof_sentinel.lakes import load_lakes
-from glof_sentinel.terrain import fetch_terrain
+from glof_sentinel.terrain import Terrain, fetch_terrain
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "data/raw/terrain"
 WINDOW_M = 2000  # dry sites are looked for this far from each lake
+
+
+def terrain_for(slug: str) -> Terrain:
+    return Terrain.load(FOLDER / f"{slug}.npz")
 
 
 def main():

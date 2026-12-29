@@ -12,6 +12,8 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 
+from fetch_terrain import terrain_for
+
 from glof_sentinel.lakes import load_lakes
 from glof_sentinel.radar import (
     PAIR_DAYS,
@@ -29,14 +31,16 @@ ROOT = Path(__file__).resolve().parents[2]
 SPLIT = "2026-01-01"
 
 
-def optical(path, lake):
+def optical(path, lake, terrain):
     crop = Crop.load(path)
-    return crop.acquired_at, measure(crop, lake)
+    return crop.acquired_at, measure(crop, lake, terrain)
 
 
 def check(slug, lake, pool):
     paths = list((ROOT / "data/raw/crops" / slug).glob("S2?_MSIL2A_202[56]*.npz"))
-    results = list(pool.map(partial(optical, lake=lake), paths, chunksize=8))
+    results = list(
+        pool.map(partial(optical, lake=lake, terrain=terrain_for(slug)), paths, chunksize=8)
+    )
     outlines = [
         OpticalOutline(when, m.mask) for when, m in results if m.confidence in ("high", "medium")
     ]
