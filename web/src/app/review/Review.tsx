@@ -32,9 +32,10 @@ const button =
 
 function SignIn() {
   const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
   async function submit(form: FormData) {
     const { error } = await db!.auth.signInWithPassword({
-      email: String(form.get("email")),
+      email,
       password: String(form.get("password")),
     });
     setMessage(error ? "That email and password did not work. Check both and try again." : "");
@@ -44,7 +45,14 @@ function SignIn() {
     <form action={submit} className="mt-8 max-w-sm space-y-4">
       <label className="block">
         Email
-        <input name="email" type="email" autoComplete="username" required className={field} />
+        <input
+          type="email"
+          autoComplete="username"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className={field}
+        />
       </label>
       <label className="block">
         Password
