@@ -146,5 +146,30 @@ def test_black_clear_water_is_measured():
     assert m.area_m2 == pytest.approx(160_000, rel=0.02) and m.confidence == "high"
 
 
-def test_dark_shadow_is_not_water():
-    assert measure(scene(SQUARE, fill=dict.fromkeys(BANDS, 0.0001), scl=2), LAKE).area_m2 == 0
+def test_dark_shadow_is_unclear_not_water_or_dry():
+    crop = scene(SQUARE, fill=dict.fromkeys(BANDS, 0.0001))
+    crop.scl[SQUARE] = 2
+    m = measure(crop, LAKE)
+    assert m.area_m2 == 0 and m.confidence == "low"
+    assert m.uncertainty_m2 >= 150_000
+
+
+def test_bands_stored_as_zero_on_dark_water_are_not_missing():
+    crop = scene(SQUARE)
+    crop.scl[SQUARE] = 6
+    crop.refl[(BANDS.index("B08"), *SQUARE)] = np.nan
+    m = measure(crop, LAKE)
+    assert m.area_m2 == pytest.approx(160_000, rel=0.02) and m.visible_pct > 99
+
+
+@pytest.mark.parametrize("scl", [6, 7])
+def test_unmasked_thin_cloud_over_a_lake_is_not_trusted(scl):
+    """Karambar, 20 July 2026: thin cloud hid a quarter of the lake at high confidence."""
+    haze = {"B02": 0.09, "B03": 0.088, "B04": 0.085, "B08": 0.087, "B11": 0.08, "B12": 0.07}
+    crop = scene(SQUARE)
+    for i, band in enumerate(BANDS):
+        crop.refl[i, 30:45, 30:70] = haze[band]
+    crop.scl[30:45, 30:70] = scl
+    m = measure(crop, LAKE)
+    assert m.confidence == "low"
+    assert m.area_m2 + m.uncertainty_m2 >= 155_000
