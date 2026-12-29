@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from rasterio.features import geometry_mask
+from shapely import union_all
 
 from glof_sentinel.inventory import load_inventory
 from glof_sentinel.lakes import Lake, load_lakes
@@ -44,7 +45,8 @@ def sample_lake_data(split: str, slug: str, row) -> LakeData:
     folder = ROOT / "data/raw/sample" / split / slug
     crops = [Crop.load(p) for p in sorted(folder.glob("*.npz"))]
     truth = ~geometry_mask(outlines, crops[0].scl.shape, crops[0].affine)
-    return LakeData(lake, crops, truth, sum(g.area for g in outlines))
+    # The inventory lists some lakes twice, so overlapping outlines are merged, not added.
+    return LakeData(lake, crops, truth, union_all(outlines).area)
 
 
 def score(results: dict[str, list], areas: dict[str, float]) -> tuple[str, bool]:
