@@ -168,8 +168,57 @@ Radar still works only at Karambar, where its area error fell from 8% to 2-4%.
 ## Limits
 
 - **Shisper:** of the readings above 0.05 km², only 5 of 59 are trusted, and at least one of those 5 is false. No published full-lake date has a trusted reading, and the mean error on those dates is 30% (n=4), against 4% (n=3) for the old method. The 2022 drainage shows up only in low confidence readings, and on 10 May the lake was still measured at more than twice the published area. The method cannot yet be relied on to detect a flood there.
-- **Shadow:** deep shadow looks the same as deep water. On 26 November 2022 a dry, shaded valley floor at Shisper was reported as a 0.72 km² lake at medium confidence. The shadow label was right and the model overrode it. So readings from November to May should not be trusted yet. A unit test marks this as a known failure. Elevation data, sun angle or a second scene could help.
+- **Shadow:** on 26 November 2022 a dry valley floor at Shisper was reported as a 0.72 km² lake at medium confidence. The satellite's cloud shadow label was right and the model overrode it. This section first blamed mountain shadow, which was wrong. Both kinds of shadow are dealt with in [part 4](#part-4-winter-shadow).
 - **Seasons:** the 30-lake test covers one autumn. It does not test winter, summer melt or drainage.
 - **Test design:** search areas came from the inventory outlines, so errors farther than 100 m from a lake are not counted.
 
 Data: [test result](results/sample_test_s2-1.0.md), [design score](results/design_score_s2-1.0.md), and the other `s2-1.0` files in [results](results).
+
+# Part 4: winter shadow
+
+29 December 2026. Optical method `s2-1.1`. Rules and pass marks: [shadow protocol](shadow-protocol.md), committed before any winter image was downloaded (`38f64c9`).
+
+**In short:** the fix removed every trusted false lake, but the test as a whole **failed**, because one check was missed. The miss comes from one lake that really did shrink over the winter.
+
+## Result on unseen winter images
+
+The method was locked in `4a45051`, then the test ran once: 299 images of the 30 test lakes and their 103 dry sites, November 2021 to March 2022.
+
+| Check | Pass mark | s2-1.0 | s2-1.1 | Verdict |
+|---|---|---|---|---|
+| Trusted false lakes on dry ground | at most 1% | 16 of 1,028 | **0 of 1,028** | pass |
+| Trusted lake readings far too small | at most 5% | 2 of 7 | **2 of 7** | **FAIL** |
+| Good readings kept | at least 70% | - | **4 of 4** | pass |
+| Autumn 2020 test, repeated | all four marks | pass | **pass** | pass |
+
+False lakes at any confidence fell from 140 to 5.
+
+**The failed check.** Both small readings are of inv2166, in March 2022: 0.177 and 0.167 km² against 0.313 in the inventory. Looking at the images afterwards, the lake level fell steadily from November, and the measured outline follows the water's edge. The mark assumed that lakes keep their September 2020 size all winter, which was a mistake in the test design. The verdict stays as it is, because a pass mark changed after seeing the result proves nothing.
+
+## What changed
+
+- **Mountain shadow:** worked out for each image from elevation data and the sun's position. Water and dry ground look the same there, so possible water in shadow counts as hidden, and a mostly hidden lake is recorded as "shaded" with no area.
+- **Lake edges:** a lake with up to a quarter of its area in shadow keeps that part, with more uncertainty.
+- **Cloud shadow:** the satellite's label is believed when it also covers much of the land around the search area.
+
+The water model is unchanged. See the protocol for how the settings were chosen.
+
+## Known lakes
+
+| Lake | Change from s2-1.0 |
+|---|---|
+| Shisper | The false 0.72 km² lake is gone, and no false lake after the 2022 flood is trusted. 17 of 72 scenes still show one at low confidence. Accuracy on full-lake dates is unchanged (30% mean error) |
+| Attabad | **Winter coverage is lost:** 22 trusted readings from November to March became 1, because the lake lies in a deep gorge. Steadiness from July to October rose from 79% to 84%, still below the 90% mark. It is still 16.5% above the inventory |
+| Karambar | Areas unchanged. Six tiny false winter readings became "frozen" |
+| Borith | No change |
+
+Radar at Attabad now just passes the usable mark on one orbit (overlap 0.71, area error +11%), because the shaded outlines it was calibrated on are gone. That margin is too thin to rely on.
+
+## Limits
+
+- **Winter readings are rare.** Only 7 of 299 test images gave a trusted lake area, from 2 of the 30 lakes. The rest were mostly frozen or cloudy. The test says a lot about false lakes and very little about winter lake sizes.
+- **Images of one site are not independent.** The 16 false lakes of the old method came from the dry sites around only 5 lakes.
+- **Shaded water is not measured.** A lake that forms in deep winter shadow would be missed until the sun reaches it.
+- **April and May** were not tested.
+
+Data: [test result](results/winter_test_s2-1.1.md) and the other `s2-1.1` files in [results](results).

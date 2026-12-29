@@ -36,6 +36,8 @@ The same 60 lakes as the [redesign](redesign-protocol.md). No lakes are added.
 | Good readings kept | At least 70% of the winter lake readings that s2-1.0 trusted and got within 25% are still trusted and within 25% |
 | Autumn not harmed | The autumn 2020 test still passes all four of its marks |
 
+Result: the first, third and fourth checks passed and the second failed. See [milestone 3, part 4](milestone-3.md#part-4-winter-shadow).
+
 The fix passes only if all four pass. If s2-1.0 itself gives fewer than 10 trusted false lakes on the test's dry sites, the first check shows nothing, and the test counts as inconclusive.
 
 ## Changes after the design stage, before the test
