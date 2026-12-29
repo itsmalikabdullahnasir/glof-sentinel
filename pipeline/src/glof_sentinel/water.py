@@ -2,7 +2,8 @@
 
 Thresholds were chosen on Shisper Lake, December 2021 to June 2022. Version 0.2 also counts
 split lakes and detects bare lake ice, after errors found in 2019. Version 0.3 adds very dark
-water, after errors found on Karambar in 2020. See docs/milestone-2.md and docs/milestone-3.md.
+water, after errors found on Karambar in 2020. Version 0.4 stops trusting pixels that may be
+thin cloud or shadow. See docs/milestone-2.md and docs/milestone-3.md.
 """
 
 from dataclasses import dataclass
@@ -14,7 +15,7 @@ from scipy import ndimage
 from .lakes import Lake
 from .sentinel2 import Crop
 
-METHOD_VERSION = "s2-0.3"
+METHOD_VERSION = "s2-0.4"
 PIXEL_M2 = 100
 
 NDWI_THRESHOLD = 0.04
@@ -28,13 +29,14 @@ FROZEN_PCT = 40
 # SCL: 0 no data, 1 defective, 3 cloud shadow, 8 and 9 cloud, 10 thin cirrus.
 # Class 11 (snow/ice) is not masked: it often covers real lake water here.
 HIDDEN_CLASSES = (0, 1, 3, 8, 9, 10)
+SCL_SHADOW = 2
 SCL_WATER = 6
 
 
 @dataclass
 class Measurement:
     status: str  # ok, cloudy or frozen
-    visible_pct: float
+    visible_pct: float  # of the search area, without cloud, shadow or unclear pixels
     snow_pct: float  # snow or lake ice, of the visible search area
     area_m2: float | None = None
     uncertainty_m2: float | None = None
@@ -74,13 +76,17 @@ def grade(visible_pct: float, ice_pct: float, relative_error: float) -> str:
 
 def measure(crop: Crop, lake: Lake) -> Measurement:
     inside = ~geometry_mask([lake.extent], crop.scl.shape, crop.affine)
-    hidden = np.isin(crop.scl, HIDDEN_CLASSES) | np.isnan(crop.refl).any(axis=0)
+    # A pixel is missing only if every band is. On very dark water some bands are stored as 0.
+    missing = np.isnan(crop.refl).all(axis=0)
+    hidden = np.isin(crop.scl, HIDDEN_CLASSES) | missing
     seen = inside & ~hidden
     visible_pct = 100 * seen.sum() / inside.sum()
     if visible_pct < MIN_VISIBLE_PCT:
         return Measurement("cloudy", visible_pct, 0.0)
 
-    green, nir, swir = (np.nan_to_num(crop.band(b)) for b in ("B03", "B08", "B11"))
+    blue, green, red, nir, swir = (
+        np.nan_to_num(crop.band(b)) for b in ("B02", "B03", "B04", "B08", "B11")
+    )
     ndwi, mndwi = ratio(green, nir), ratio(green, swir)
     smooth = ndimage.median_filter(ndwi, SMOOTHING)
     # Clear, deep lakes reflect almost nothing, so their NDWI is 0/0 noise. Accept those pixels
@@ -98,10 +104,20 @@ def measure(crop: Crop, lake: Lake) -> Measurement:
         return drop_specks((((smooth > threshold) & (mndwi > 0)) | dark_water) & seen)
 
     mask = body(NDWI_THRESHOLD)
+    # Thin cloud and deep shadow hide water without being masked. Signs of it: the scene
+    # classification says water or shadow where the index says land, or a flat, bluish spectrum.
+    haze = (blue >= red) & (swir < green) & (mndwi < 0.4)
+    unclear = seen & ~mask & (np.isin(crop.scl, (SCL_SHADOW, SCL_WATER)) | haze)
+    hidden |= unclear
+    visible_pct = 100 * (inside & ~hidden).sum() / inside.sum()
+    if visible_pct < MIN_VISIBLE_PCT:
+        return Measurement("cloudy", visible_pct, snow_pct)
+
     if not mask.any():
         # "No lake" is a real result, but only as good as the view of the search area.
         confidence = "high" if visible_pct >= 95 and snow_pct <= 5 else "low"
-        area, error, ice_pct = 0.0, float(MIN_LAKE_PIXELS * PIXEL_M2), 0.0
+        area, ice_pct = 0.0, 0.0
+        error = float((MIN_LAKE_PIXELS + (inside & hidden).sum()) * PIXEL_M2)
         return Measurement(
             "ok", visible_pct, snow_pct, area, error, ice_pct, confidence, np.zeros_like(mask)
         )
@@ -110,8 +126,7 @@ def measure(crop: Crop, lake: Lake) -> Measurement:
     outline_error = 5 * perimeter_m(mask)
     low, high = body(NDWI_THRESHOLD + NDWI_SPREAD), body(NDWI_THRESHOLD - NDWI_SPREAD)
     threshold_error = (high.sum() - low.sum()) * PIXEL_M2 / 2
-    touching = ndimage.binary_dilation(mask, iterations=3) & inside & hidden
-    hidden_error = touching.sum() * PIXEL_M2
+    hidden_error = (inside & hidden).sum() * PIXEL_M2  # any of it could be water
     error = float(np.sqrt(outline_error**2 + threshold_error**2 + hidden_error**2))
     ice = (green > 0.25) & (mndwi > 0.6)
     ice_pct = 100 * (ice & mask).sum() / mask.sum()
