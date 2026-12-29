@@ -6,7 +6,7 @@ import { LakePlate } from "@/components/LakePlate";
 import { Silhouette } from "@/components/Silhouette";
 import { filmDays, getFilm, getViews, lakes, lastRun, years } from "@/lib/data";
 import { formatArea, formatDate } from "@/lib/format";
-import { SITE } from "@/lib/site";
+import { BASE, SITE } from "@/lib/site";
 import type { Lake } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: SITE } };
@@ -98,6 +98,32 @@ export default function Home() {
         lakes={points}
         className="h-[26rem] sm:h-[34rem]"
       />
+      <section className="relative mt-14 overflow-hidden rounded-lg bg-ink text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+        <img
+          src={`${BASE}/valley.webp`}
+          alt="The valley of the game at night: a flood comes out of the cloud towards a village with lit windows and a bridge."
+          width={1600}
+          height={600}
+          loading="lazy"
+          className="h-64 w-full object-cover object-[35%_50%] sm:h-[27rem]"
+        />
+        <div className="p-5 sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex sm:items-end sm:justify-between sm:gap-10 sm:bg-ink/85 sm:px-8 sm:py-6">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">The valley below</h2>
+            <p className="mt-2 max-w-2xl text-milk">
+              A short game about warning time. A lake breaks its dam, and you have a radio, a few calls
+              and some minutes. Whom do you warn first, and is the alarm even true?
+            </p>
+          </div>
+          <Link
+            href="/play"
+            className="mt-4 inline-block shrink-0 rounded-md bg-amber px-6 py-3 font-semibold text-umber hover:bg-white sm:mt-0"
+          >
+            Play
+          </Link>
+        </div>
+      </section>
       <section className="mt-14">
         <h2 className="text-2xl font-bold">What changed from {years[0]} to {years[1]}</h2>
         <p className="mt-3 max-w-3xl">

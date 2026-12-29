@@ -43,6 +43,7 @@ function lessonFor(g: Game, r: Result): Lesson {
 
 function headline(r: Result): string {
   if (r.percent === 100) return "Everyone reached high ground";
+  if (r.percent >= 95) return "Nearly everyone reached high ground";
   if (r.percent >= 75) return "Most people reached high ground";
   if (r.percent > 0) return "The water was faster than the warning";
   return "No warning reached the valley";
@@ -63,7 +64,7 @@ export function EndScreen({ game, best, onAgain, onNext, onLeave }: Props) {
     <div className="absolute inset-0 overflow-y-auto bg-ink/70 lg:right-auto lg:w-[34rem] lg:bg-transparent">
       <div className="min-h-full bg-ink/95 p-5 sm:p-8" role="region" aria-label="How the round ended">
         <p className="text-milk/80">{game.level.lake}</p>
-        <h1 ref={(el) => el?.focus({ preventScroll: true })} tabIndex={-1} className="mt-1 text-3xl font-bold outline-none sm:text-4xl">
+        <h1 ref={(el) => el?.focus({ preventScroll: true })} tabIndex={-1} className="mt-1 text-3xl font-bold sm:text-4xl" style={{ outline: "none" }}>
           {headline(r)}
         </h1>
         <p className="mt-4 flex items-baseline gap-3">

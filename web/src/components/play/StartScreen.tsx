@@ -11,6 +11,7 @@ type Props = {
   onSound: () => void;
 };
 
+export const shortName = (lake: string) => lake.replace(" Glacier lake", "").replace("Lake near ", "");
 const WHEN = { day: "Day", dusk: "Evening", night: "Night" };
 
 export function StartScreen({ chosen, best, loud, onChoose, onStart, onSound }: Props) {
@@ -32,7 +33,7 @@ export function StartScreen({ chosen, best, loud, onChoose, onStart, onSound }: 
             className="min-h-16 cursor-pointer rounded-md border border-white/25 px-3 py-2 text-left leading-tight hover:border-white focus-visible:outline-white aria-pressed:border-amber aria-pressed:bg-white/10"
           >
             <span className="flex flex-wrap justify-between gap-x-3">
-              <span className="font-semibold max-lg:text-[0.95rem]">{l.lake.replace(" Glacier lake", "").replace("Lake near ", "")}</span>
+              <span className="font-semibold max-lg:text-[0.95rem]">{shortName(l.lake)}</span>
               <span className="text-[0.88rem] text-milk/80">{WHEN[l.light]}</span>
             </span>
             <span className="mt-0.5 block text-[0.9rem] text-milk/80 max-lg:hidden">{l.title}</span>

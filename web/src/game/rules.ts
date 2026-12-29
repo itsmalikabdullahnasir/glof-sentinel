@@ -181,7 +181,7 @@ export function call(g: Game, i: number) {
 export function closeBridge(g: Game) {
   if (whyNotBridge(g)) return;
   dial(g, "bridge", CALL_TIME);
-  note(g, "dial", "Calling the men at the bridge.");
+  note(g, "dial", "Calling the guards at the bridge.");
 }
 export function askLookout(g: Game) {
   if (whyNotLookout(g)) return;

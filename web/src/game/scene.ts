@@ -486,6 +486,10 @@ export class Scene {
     return this.project([50, 68, MID]);
   }
 
+  get size() {
+    return { width: this.width, height: this.height };
+  }
+
   // Moving things
 
   /** Lets the water run. `game` is null on the start screen, where nothing happens. */
@@ -580,7 +584,7 @@ export class Scene {
         const moving = t > 0 && t < 1 && !s?.cut;
         const bob = moving && !this.calm ? Math.abs(Math.sin(this.clock * 7 + w.n * 9)) * 0.25 : 0;
         dot([p[0], p[1] + 1 + bob, p[2]], 0.95, w.colour, 1, 2, w.n);
-        if (dark > 0.4 && (t > 0 || stuck)) dot([p[0], p[1] + 1.4, p[2]], 2.8, [1, 0.66, 0.28], 0.8 * dark, 1);
+        if (dark > 0.4 && (t > 0 || stuck)) dot([p[0], p[1] + 1.4, p[2]], 2.8, [1, 0.66, 0.28], (t < 1 ? 0.8 : 0.22) * dark, 1);
       });
     });
     // The runner, brighter than the rest.
@@ -602,7 +606,7 @@ export class Scene {
       lamps.set([h.x, h.y + 4, h.z, dark * 0.62 * low], i * 8);
       lamps.set([s.x, s.y + 2.5, s.z, fire * (0.25 + dark * 1.1)], i * 8 + 4);
       if (fire > 0.02) {
-        dot([s.x, s.y + 1, s.z], 4.5 + dark * 3.5, [1, 0.6, 0.22], 0.75 * fire, 1);
+        dot([s.x, s.y + 1, s.z], 4.5 + dark * 3, [1, 0.56, 0.2], 0.55 * fire, 1);
         dot([s.x, s.y + 0.8, s.z], 1.5, [1, 0.88, 0.5], fire, 1);
       }
     });

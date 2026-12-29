@@ -10,7 +10,7 @@ import { EndScreen } from "./EndScreen";
 import { Icon } from "./icons";
 import { Marker } from "./Marker";
 import { loadBest, saveBest } from "./best";
-import { StartScreen } from "./StartScreen";
+import { shortName, StartScreen } from "./StartScreen";
 
 type Phase = "start" | "play" | "end";
 const calmNow = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,9 +18,9 @@ const calmNow = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 /** Free space around the valley, in pixels, for each screen. */
 function margins(width: number, phase: Phase): [number, number, number, number] {
   if (width >= 1024) {
-    if (phase === "start") return [60, 40, 60, 500];
-    if (phase === "end") return [60, 40, 60, 560];
-    return [120, 50, 215, 50];
+    if (phase === "start") return [70, 30, -20, 490];
+    if (phase === "end") return [70, 30, -20, 570];
+    return [120, 50, 165, 50];
   }
   return phase === "play" ? [150, 30, 318, 30] : [20, 24, 372, 24];
 }
@@ -129,7 +129,11 @@ export function ValleyGame() {
         pins.current.forEach((pin, i) => {
           if (!pin) return;
           const p = view.pin(i);
-          pin.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+          // On a phone the names stand beside the river, and must not run off the screen.
+          const room = pin.offsetWidth + 27;
+          const wide = view.size.width;
+          const x = wide >= 1024 ? p.x : g?.level.villages[i].side === 1 ? Math.max(p.x, room) : Math.min(p.x, wide - room);
+          pin.style.transform = `translate(${x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
         });
         const b = view.pinBridge();
         if (b && bridgePin.current) {
@@ -258,7 +262,7 @@ export function ValleyGame() {
             <div className="flex items-stretch gap-2">
               <p className="rounded-md bg-ink/85 px-3 py-1.5">
                 <span className="block font-display text-2xl leading-none font-bold tabular-nums">{time}</span>
-                <span className="text-xs text-milk/80">{level.lake}</span>
+                <span className="text-xs whitespace-nowrap text-milk/80">{shortName(level.lake)}</span>
               </p>
               <p className="rounded-md bg-ink/85 px-3 py-1.5" aria-label={`${g.calls} calls left`}>
                 <span className="flex h-6 items-center gap-1.5" aria-hidden="true">

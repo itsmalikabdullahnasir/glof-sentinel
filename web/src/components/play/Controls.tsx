@@ -88,7 +88,9 @@ function hint(g: rules.Game): string {
   if (!g.known && level.falseFirst > 0 && !Object.keys(alarm.checks).length) {
     return "It may be false. Checking takes time, and so does walking uphill.";
   }
-  const next = level.villages.findIndex((_, i) => !g.villages[i].warned && !g.villages[i].cut);
+  const next = level.villages.findIndex(
+    (_, i) => !g.villages[i].warned && !g.villages[i].cut && g.runner.to !== i && g.radio?.to !== i,
+  );
   if (next >= 0 && level.falseFirst === 0) {
     const v = level.villages[next];
     if (v.noSignal && g.runner.to === null) return `Phones do not work in ${v.name}. Send the runner early.`;
