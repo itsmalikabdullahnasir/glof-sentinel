@@ -1,13 +1,15 @@
-"""Copy the saved observations to Supabase, and the private flags with them. Safe to rerun.
+"""Copy the lakes, saved observations and private flags to Supabase. Safe to rerun.
 
-Needs SUPABASE_URL and SUPABASE_SECRET_KEY. Rows already there are left alone, so a flag that has
-been reviewed stays reviewed. Prints no flag details, because the GitHub job's log is public.
+Needs SUPABASE_URL and SUPABASE_SECRET_KEY. Lakes are updated to match data/lakes.geojson. Other
+rows already there are left alone, so a flag that has been reviewed stays reviewed.
+Prints no flag details, because the GitHub job's log is public.
 """
 
 import json
 import os
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 import requests
 from measure_lake import FIELDS
@@ -15,6 +17,7 @@ from review_flags import OBSERVATIONS, lake_flags
 from weekly_update import read_rows
 
 BATCH = 500
+LAKES = Path(__file__).resolve().parents[2] / "data/lakes.geojson"
 
 
 class Table:
@@ -60,8 +63,26 @@ def observation(lake_id: int, row: dict) -> dict:
     }
 
 
+def lake_row(feature: dict) -> dict:
+    p = feature["properties"]
+    names = ("slug", "name", "region", "lake_type", "is_control", "extent_source")
+    return {name: p[name] for name in names} | {
+        "seed_point": {"type": "Point", "coordinates": [p["seed_lon"], p["seed_lat"]]},
+        "max_extent": feature["geometry"],
+    }
+
+
+def sync_lakes(db: Table) -> dict[str, int]:
+    """Add or update every lake. Returns the database id of each."""
+    features = json.loads(LAKES.read_text(encoding="utf-8"))["features"]
+    prefer = {"Prefer": "resolution=merge-duplicates,return=representation"}
+    path = "lakes?on_conflict=slug&select=id,slug"
+    lakes = db.call("POST", path, json=[lake_row(f) for f in features], headers=prefer)
+    return {lake["slug"]: lake["id"] for lake in lakes}
+
+
 def upload(db: Table) -> dict:
-    ids = {lake["slug"]: lake["id"] for lake in db.call("GET", "lakes?select=id,slug")}
+    ids = sync_lakes(db)
     counts = {"observations": 0, "flags": 0}
     for slug, lake_id in ids.items():
         rows = [dict(zip(FIELDS, r, strict=True)) for r in read_rows(OBSERVATIONS / f"{slug}.csv")]
