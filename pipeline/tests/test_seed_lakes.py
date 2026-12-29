@@ -9,8 +9,8 @@ LAKES = json.loads((ROOT / "data/lakes.geojson").read_text(encoding="utf-8"))["f
 INVENTORY = ROOT / "data/raw/HKH-PK.zip"
 
 
-def test_six_unique_lakes():
-    assert len({f["properties"]["slug"] for f in LAKES}) == len(LAKES) == 6
+def test_twenty_unique_lakes():
+    assert len({f["properties"]["slug"] for f in LAKES}) == len(LAKES) == 20
 
 
 @pytest.mark.parametrize("lake", LAKES, ids=lambda f: f["properties"]["slug"])
@@ -19,7 +19,7 @@ def test_extent_is_valid_and_contains_seed(lake):
     assert extent.geom_type == "Polygon" and extent.is_valid
     assert extent.contains(Point(props["seed_lon"], props["seed_lat"]))
     west, south, east, north = extent.bounds
-    assert 71 < west < east < 78 and 35 < south < north < 37.5
+    assert 71 < west < east < 78 and 34.5 < south < north < 37.5
 
 
 @pytest.mark.skipif(not INVENTORY.exists(), reason="inventory not downloaded")
