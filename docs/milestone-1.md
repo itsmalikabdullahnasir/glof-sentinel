@@ -8,7 +8,7 @@
 | Five seed lakes | Done; each outline checked against imagery |
 | Database schema, access rules, seed data | Done; tested in a local PostGIS database |
 | Hosted Supabase project | Created later the same day; see [milestone 5](milestone-5.md) |
-| Supabase security advisors | Run on the hosted project: nothing reported |
+| Supabase security advisors | Run on the hosted project: nothing about the tables or access rules |
 
 ## Seed lakes
 

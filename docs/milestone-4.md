@@ -1,6 +1,6 @@
 # Milestone 4: weekly job
 
-29 December 2026. **Done except for two things:** a run started by the schedule has not been seen yet, and the database upload waits for its secret key.
+29 December 2026. **Done,** except that a run started by the schedule has not been seen yet.
 
 ## What it does
 

@@ -1,6 +1,6 @@
 # Milestone 5: website
 
-29 December 2026. **The public site is live** at https://glof-sentinel.vercel.app. The private review page is connected to a hosted database that is still empty: the upload key and the admin account have to be added by the owner.
+29 December 2026. **The public site is live** at https://glof-sentinel.vercel.app. The private review page is connected to a hosted database, which the weekly job fills.
 
 ## What is there
 
@@ -22,6 +22,7 @@ The site is built from the files in [`data`](../data) and needs no database. The
 | Weekly job, then site | [Started by hand](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/runs/52552399733): no new images, its commit started a new production build |
 | Desktop and phone width | Checked by eye in one browser (Chromium); no page is wider than the screen |
 | Upload to a local Supabase | 4,202 readings and 3 flags; a rerun added no readings |
+| Upload to the hosted Supabase | [First run](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/runs/52557630466): 20 lakes, 4,202 readings, 3 flags. [Second run](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/runs/52557978240): no new readings |
 | Who can see flags | The public and normal accounts cannot; an admin can see and review them |
 | Hosted database, as a visitor | Flags and run records are refused, and so is adding a lake |
 | Review page | Sign in, wrong password, confirm and reopen work on the local database |
@@ -36,7 +37,7 @@ Without the database key the job uploads nothing and does not print flags, becau
 
 ## Not done
 
-- **First upload to the hosted database.** The free Supabase project exists, its tables and access rules are in place, the security advisors report nothing, and the site is connected. Two steps are left for the owner: save the secret key as the GitHub secret `SUPABASE_SECRET_KEY`, and create an account to be made admin. The next weekly run then uploads the lakes, readings and flags.
+- **Leaked password check.** The security advisors suggest one thing: turning on the check of new passwords against known leaks. There is one account, so this is left as it is.
 - **A run started by the schedule** has not been seen yet. The first is due on Wednesday 30 December 2026.
 - **"New water body upstream of a settlement"** from the plan is not built. The program only looks inside the search area of known lakes.
 - **Radar** is not used on the site. It is only reliable at Karambar.
