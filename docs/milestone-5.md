@@ -25,7 +25,7 @@ The site is built from the files in [`data`](../data) and needs no database. The
 | Upload to the hosted Supabase | [First run](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/runs/52557630466): 20 lakes, 4,202 readings, 3 flags. [Second run](https://github.com/itsmalikabdullahnasir/glof-sentinel/actions/runs/52557978240): no new readings |
 | Who can see flags | The public and normal accounts cannot; an admin can see and review them |
 | Hosted database, as a visitor | Flags and run records are refused, and so is adding a lake |
-| Review page | Sign in, wrong password, confirm and reopen work on the local database |
+| Review page | Sign in, wrong password, change password, confirm and reopen work on the local database |
 
 To repeat the database tests: `supabase start`, then `bash supabase/tests/upload_local.sh`.
 
