@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const display = Archivo({ variable: "--font-display-face", subsets: ["latin"] });
@@ -10,6 +11,7 @@ const description =
   "How large the glacial lakes of Gilgit-Baltistan and Chitral are, measured each week from free satellite images. Unofficial research tool, not a warning service.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: { default: "GLOF Sentinel", template: "%s | GLOF Sentinel" },
   description,
   openGraph: { title: "GLOF Sentinel", description, type: "website" },
