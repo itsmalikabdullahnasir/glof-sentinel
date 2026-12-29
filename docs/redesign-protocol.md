@@ -29,6 +29,8 @@ Using high and medium confidence scenes only. A lake's measured area is the medi
 
 The method passes only if all four pass.
 
+Result: all four passed. See [milestone 3, part 3](milestone-3.md#part-3-the-redesign).
+
 ## Known limits of this test
 
 - The search area is drawn from the same outline used as truth, which keeps far-away mistakes out of the score.

@@ -1,6 +1,6 @@
 # Milestone 3, part 1: testing on Karambar and Attabad
 
-29 December 2026. See part 2 below for thin cloud, radar and the Borith test.
+29 December 2026. The method below was later replaced; see part 3 for the current one.
 
 **In short:** the first run failed on Karambar and exposed a real flaw. After a fix, Karambar passed a new test on unseen 2025-26 images. Attabad failed that test because its northern arm really does flood and dry out each year. Thin cloud is now the main known source of wrong readings.
 
@@ -121,3 +121,55 @@ Three lakes in a row have each exposed a new flaw, so fixing one lake at a time 
 3. Test it once on the other 30, and publish that score.
 
 Data: [Borith](results/borith_validation_s2-0.4.md), [radar](results/radar_check_s1-0.1.md) and full series in [results](results).
+
+# Part 3: the redesign
+
+29 December 2026. Optical method `s2-1.0`. Rules and pass marks: [redesign protocol](redesign-protocol.md), committed before any image was downloaded (`f72b625`).
+
+**In short:** the new method **passed all four checks** on 30 random lakes it had never seen. It suits ordinary mountain lakes in late summer and autumn. It is **not** yet reliable for ice-choked lakes such as Shisper.
+
+## Result on 30 unseen lakes
+
+The method was locked in `bbab254`, then the test ran once.
+
+| Check | Pass mark | New method | Old method, same lakes |
+|---|---|---|---|
+| Typical area error | 15% or less | **4.3%** | 13.9% |
+| Lakes within 25% | at least 70% | **88%** | 100% |
+| Trusted scenes far too small | at most 5% | **2.6%** (3 of 114) | 0% (0 of 17) |
+| Lakes with a trusted scene | at least 24 of 30 | **25** | 8 |
+
+The old method was run afterwards for comparison. It looks consistent only because it trusted few readings, on 8 lakes.
+
+**A scoring error, found afterwards.** The inventory lists some lakes twice (103 overlapping pairs in 8,808 outlines) and the scorer added both copies. This affected two test lakes and no design lakes. With overlaps merged, 92% of lakes are within 25%, no trusted scene is far too small, and the other two results do not change. The official score above is the original one.
+
+**Remaining misses.** At inv6524 (+44%) and inv969 (+27%) the measured outline follows the visible water, while the inventory outline leaves part of it out. Three of the five lakes with no trusted reading are only about 0.01 km², the smallest size sampled.
+
+## What changed
+
+- **Water rule:** a small logistic model with 12 inputs: six band brightnesses, three band ratios, and three measures of how dark a pixel is next to the ground around it. All its numbers are in [water_model.json](../pipeline/src/glof_sentinel/water_model.json).
+- **Cloud shadow label:** ignored where the model is confident of water, because it is often painted over dark lakes by mistake.
+- **Frozen:** reported only when no water is found. Snow on the ground nearby used to trigger it.
+- **Choice of model:** 36 variants were compared on the design lakes with whole lakes held out. More complex models were no more accurate and did worse at Shisper.
+
+## Known lakes
+
+These lakes were used in the design, so this is a check for damage, not a test.
+
+| Lake | Result |
+|---|---|
+| Borith | July-October 2025-26: 100% within 15% of the median (0.126 km²). It failed every check before |
+| Karambar | July-October 2025-26: 100% within 15%. Autumn 2020: 0.8% below the inventory |
+| Attabad | **Misses both marks:** 79% within 15%, and 16.5% above the inventory. Part of this is real, as its northern arm floods in summer |
+| Shisper, after the lake had gone | 19 of 67 scenes show a false lake, all low confidence, up to 0.05 km² |
+
+Radar still works only at Karambar, where its area error fell from 8% to 2-4%.
+
+## Limits
+
+- **Shisper:** of the readings above 0.05 km², only 5 of 59 are trusted. The 2022 drainage shows up only in low confidence readings, and on 10 May the lake was still measured at more than twice the published area. The method cannot yet be relied on to detect a flood there.
+- **Mountain shadow:** black shadow looks the same as deep water. A test marks this as a known failure. Elevation data could help.
+- **Seasons:** the 30-lake test covers one autumn. It does not test winter, summer melt or drainage.
+- **Test design:** search areas came from the inventory outlines, so errors farther than 100 m from a lake are not counted.
+
+Data: [test result](results/sample_test_s2-1.0.md), [design score](results/design_score_s2-1.0.md), and the other `s2-1.0` files in [results](results).
