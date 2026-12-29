@@ -27,7 +27,11 @@ def fmt(value, digits):
 
 
 def one(path, lake, terrain):
-    crop = Crop.load(path)
+    return describe(Crop.load(path), lake, terrain)
+
+
+def describe(crop, lake, terrain) -> tuple:
+    """One row of the series, in the order of FIELDS."""
     m = measure(crop, lake, terrain)
     km2 = [None if v is None else v / 1e6 for v in (m.area_m2, m.uncertainty_m2)]
     return (
