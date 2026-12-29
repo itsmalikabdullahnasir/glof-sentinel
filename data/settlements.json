@@ -1,0 +1,1195 @@
+{
+ "shisper": [
+  {
+   "name": "Hasanabad",
+   "osm_id": 4025930371,
+   "lon": 74.5988253,
+   "lat": 36.2961309,
+   "river_km": 8.9
+  },
+  {
+   "name": "Shayar Nagar",
+   "osm_id": 738979001,
+   "lon": 74.6173532,
+   "lat": 36.2956603,
+   "river_km": 10.5
+  },
+  {
+   "name": "Hakucher Nagar",
+   "osm_id": 738978986,
+   "lon": 74.613734,
+   "lat": 36.2735026,
+   "river_km": 12.4
+  },
+  {
+   "name": "Murtazabad",
+   "osm_id": 735133953,
+   "lon": 74.5997081,
+   "lat": 36.2820888,
+   "river_km": 13.9
+  },
+  {
+   "name": "Minapin",
+   "osm_id": 738297220,
+   "lon": 74.5358705,
+   "lat": 36.2523366,
+   "river_km": 21.9
+  },
+  {
+   "name": "Pisan",
+   "osm_id": 738297218,
+   "lon": 74.5177383,
+   "lat": 36.2500808,
+   "river_km": 23.8
+  },
+  {
+   "name": "Gulmet Nagar",
+   "osm_id": 738288616,
+   "lon": 74.4781245,
+   "lat": 36.2413722,
+   "river_km": 29.1
+  },
+  {
+   "name": "Khanabad",
+   "osm_id": 738288583,
+   "lon": 74.4540999,
+   "lat": 36.2461727,
+   "river_km": 30.0
+  }
+ ],
+ "passu": [
+  {
+   "name": "Passu",
+   "osm_id": 271959710,
+   "lon": 74.8943261,
+   "lat": 36.4658158,
+   "river_km": 1.7
+  },
+  {
+   "name": "Khuramabad",
+   "osm_id": 752658621,
+   "lon": 74.9127901,
+   "lat": 36.4394867,
+   "river_km": 5.5
+  },
+  {
+   "name": "Zarabad",
+   "osm_id": 747797741,
+   "lon": 74.8958606,
+   "lat": 36.4309057,
+   "river_km": 8.1
+  },
+  {
+   "name": "Husseini",
+   "osm_id": 739670280,
+   "lon": 74.875443,
+   "lat": 36.4253556,
+   "river_km": 10.2
+  },
+  {
+   "name": "Gulkin",
+   "osm_id": 732647425,
+   "lon": 74.8623226,
+   "lat": 36.4064357,
+   "river_km": 13.3
+  },
+  {
+   "name": "Gulmit",
+   "osm_id": 271958121,
+   "lon": 74.862464,
+   "lat": 36.3878939,
+   "river_km": 15.1
+  },
+  {
+   "name": "Shishkat Bala",
+   "osm_id": 732670170,
+   "lon": 74.8642534,
+   "lat": 36.3548329,
+   "river_km": 20.2
+  },
+  {
+   "name": "Nazimabad-Pyeen",
+   "osm_id": 738949728,
+   "lon": 74.8690536,
+   "lat": 36.3394868,
+   "river_km": 22.1
+  },
+  {
+   "name": "Bulchi Dās",
+   "osm_id": 732670366,
+   "lon": 74.8732983,
+   "lat": 36.3231001,
+   "river_km": 23.9
+  },
+  {
+   "name": "Ainabad",
+   "osm_id": 738949729,
+   "lon": 74.8682818,
+   "lat": 36.3160751,
+   "river_km": 24.6
+  }
+ ],
+ "badswat": [
+  {
+   "name": "Bilhans",
+   "osm_id": 4012093326,
+   "lon": 74.0056239,
+   "lat": 36.532983,
+   "river_km": 3.7
+  },
+  {
+   "name": "Tashnalot",
+   "osm_id": 4012091853,
+   "lon": 73.9677671,
+   "lat": 36.5263666,
+   "river_km": 7.5
+  },
+  {
+   "name": "Rehmatabad Mujawir",
+   "osm_id": 4012091965,
+   "lon": 73.9443636,
+   "lat": 36.5118147,
+   "river_km": 10.1
+  },
+  {
+   "name": "Immit",
+   "osm_id": 4012086524,
+   "lon": 73.9051773,
+   "lat": 36.5030826,
+   "river_km": 14.4
+  },
+  {
+   "name": "Mominabad",
+   "osm_id": 4012086604,
+   "lon": 73.8724485,
+   "lat": 36.5106916,
+   "river_km": 18.0
+  },
+  {
+   "name": "Dalti",
+   "osm_id": 4012083187,
+   "lon": 73.8458726,
+   "lat": 36.5015513,
+   "river_km": 19.7
+  },
+  {
+   "name": "Gishgish",
+   "osm_id": 4012078160,
+   "lon": 73.8471109,
+   "lat": 36.469527,
+   "river_km": 23.1
+  },
+  {
+   "name": "Thapushkin",
+   "osm_id": 4012076045,
+   "lon": 73.8359325,
+   "lat": 36.4697346,
+   "river_km": 23.3
+  },
+  {
+   "name": "Barjungal",
+   "osm_id": 4012071655,
+   "lon": 73.8461211,
+   "lat": 36.4455603,
+   "river_km": 25.6
+  },
+  {
+   "name": "Asambar",
+   "osm_id": 4012068394,
+   "lon": 73.8320133,
+   "lat": 36.4171597,
+   "river_km": 29.7
+  },
+  {
+   "name": "Shonas",
+   "osm_id": 4012071571,
+   "lon": 73.8451938,
+   "lat": 36.407202,
+   "river_km": 30.0
+  }
+ ],
+ "karambar": [],
+ "attabad": [
+  {
+   "name": "Attabad Payeen",
+   "osm_id": 4029344870,
+   "lon": 74.7971327,
+   "lat": 36.3112712,
+   "river_km": 7.4
+  },
+  {
+   "name": "Sarat",
+   "osm_id": 4029338291,
+   "lon": 74.7956281,
+   "lat": 36.3091621,
+   "river_km": 7.8
+  },
+  {
+   "name": "Ahmadabad",
+   "osm_id": 737823267,
+   "lon": 74.7328276,
+   "lat": 36.3055127,
+   "river_km": 14.9
+  },
+  {
+   "name": "Ganish",
+   "osm_id": 3522720016,
+   "lon": 74.6683879,
+   "lat": 36.3131445,
+   "river_km": 21.2
+  },
+  {
+   "name": "Sumayar Nagar",
+   "osm_id": 752260178,
+   "lon": 74.6546555,
+   "lat": 36.3053692,
+   "river_km": 23.0
+  },
+  {
+   "name": "Garelth",
+   "osm_id": 4027222555,
+   "lon": 74.6512965,
+   "lat": 36.315728,
+   "river_km": 23.4
+  },
+  {
+   "name": "Sheraz",
+   "osm_id": 735104914,
+   "lon": 74.635532,
+   "lat": 36.3125366,
+   "river_km": 24.8
+  },
+  {
+   "name": "Dorkhan",
+   "osm_id": 8925705444,
+   "lon": 74.6300348,
+   "lat": 36.314057,
+   "river_km": 25.2
+  },
+  {
+   "name": "Askurdass Nagar",
+   "osm_id": 738978997,
+   "lon": 74.6352286,
+   "lat": 36.3012112,
+   "river_km": 25.6
+  },
+  {
+   "name": "Shayar Nagar",
+   "osm_id": 738979001,
+   "lon": 74.6173532,
+   "lat": 36.2956603,
+   "river_km": 26.9
+  },
+  {
+   "name": "Aliabad",
+   "osm_id": 734223824,
+   "lon": 74.6166723,
+   "lat": 36.3059806,
+   "river_km": 27.3
+  },
+  {
+   "name": "Hasanabad",
+   "osm_id": 4025930371,
+   "lon": 74.5988253,
+   "lat": 36.2961309,
+   "river_km": 28.4
+  },
+  {
+   "name": "Murtazabad",
+   "osm_id": 735133953,
+   "lon": 74.5997081,
+   "lat": 36.2820888,
+   "river_km": 30.0
+  },
+  {
+   "name": "Hakucher Nagar",
+   "osm_id": 738978986,
+   "lon": 74.613734,
+   "lat": 36.2735026,
+   "river_km": 30.0
+  }
+ ],
+ "borith": [
+  {
+   "name": "Husseini",
+   "osm_id": 739670280,
+   "lon": 74.875443,
+   "lat": 36.4253556,
+   "river_km": 1.9
+  },
+  {
+   "name": "Gulkin",
+   "osm_id": 732647425,
+   "lon": 74.8623226,
+   "lat": 36.4064357,
+   "river_km": 5.7
+  },
+  {
+   "name": "Gulmit",
+   "osm_id": 271958121,
+   "lon": 74.862464,
+   "lat": 36.3878939,
+   "river_km": 7.5
+  },
+  {
+   "name": "Shishkat Bala",
+   "osm_id": 732670170,
+   "lon": 74.8642534,
+   "lat": 36.3548329,
+   "river_km": 12.6
+  },
+  {
+   "name": "Nazimabad-Pyeen",
+   "osm_id": 738949728,
+   "lon": 74.8690536,
+   "lat": 36.3394868,
+   "river_km": 14.5
+  },
+  {
+   "name": "Bulchi Dās",
+   "osm_id": 732670366,
+   "lon": 74.8732983,
+   "lat": 36.3231001,
+   "river_km": 16.3
+  },
+  {
+   "name": "Ainabad",
+   "osm_id": 738949729,
+   "lon": 74.8682818,
+   "lat": 36.3160751,
+   "river_km": 17.0
+  },
+  {
+   "name": "Attabad Payeen",
+   "osm_id": 4029344870,
+   "lon": 74.7971327,
+   "lat": 36.3112712,
+   "river_km": 24.9
+  },
+  {
+   "name": "Sarat",
+   "osm_id": 4029338291,
+   "lon": 74.7956281,
+   "lat": 36.3091621,
+   "river_km": 25.4
+  }
+ ],
+ "chatiboi": [
+  {
+   "name": "Wadinkot Pechus/Garamchasma Yarkhoon",
+   "osm_id": 4029337366,
+   "lon": 73.2746437,
+   "lat": 36.8113096,
+   "river_km": 2.1
+  },
+  {
+   "name": "Khismanja Saleemabad",
+   "osm_id": 4029337354,
+   "lon": 73.2172343,
+   "lat": 36.8050796,
+   "river_km": 7.6
+  },
+  {
+   "name": "Faizabad Inchipun",
+   "osm_id": 4029337350,
+   "lon": 73.1528462,
+   "lat": 36.8100634,
+   "river_km": 14.7
+  },
+  {
+   "name": "Kankhum Yarkhoon",
+   "osm_id": 4029337353,
+   "lon": 73.1028643,
+   "lat": 36.8256239,
+   "river_km": 19.4
+  },
+  {
+   "name": "Ghaireroom",
+   "osm_id": 4029337352,
+   "lon": 73.0667513,
+   "lat": 36.8096377,
+   "river_km": 23.3
+  },
+  {
+   "name": "Lutgaz Zichkhoon",
+   "osm_id": 4029337356,
+   "lon": 73.0453084,
+   "lat": 36.8075381,
+   "river_km": 25.8
+  },
+  {
+   "name": "Rukut & Khairabad",
+   "osm_id": 4029337361,
+   "lon": 73.0417991,
+   "lat": 36.7896124,
+   "river_km": 28.1
+  },
+  {
+   "name": "Yarkhun Lusht",
+   "osm_id": 4029337368,
+   "lon": 73.0248349,
+   "lat": 36.7944166,
+   "river_km": 29.0
+  }
+ ],
+ "lashkargaz": [
+  {
+   "name": "Garel",
+   "osm_id": 4029337351,
+   "lon": 73.3763732,
+   "lat": 36.8689137,
+   "river_km": 11.0
+  },
+  {
+   "name": "Chilmarabad",
+   "osm_id": 4029337346,
+   "lon": 73.3437183,
+   "lat": 36.8391351,
+   "river_km": 15.8
+  },
+  {
+   "name": "Shakarwarz",
+   "osm_id": 4029337362,
+   "lon": 73.3386843,
+   "lat": 36.8303479,
+   "river_km": 16.9
+  },
+  {
+   "name": "Chikar",
+   "osm_id": 4029337345,
+   "lon": 73.3161937,
+   "lat": 36.8127229,
+   "river_km": 19.4
+  },
+  {
+   "name": "Wadinkot Pechus/Garamchasma Yarkhoon",
+   "osm_id": 4029337366,
+   "lon": 73.2746437,
+   "lat": 36.8113096,
+   "river_km": 24.2
+  },
+  {
+   "name": "Khismanja Saleemabad",
+   "osm_id": 4029337354,
+   "lon": 73.2172343,
+   "lat": 36.8050796,
+   "river_km": 29.7
+  }
+ ],
+ "bashkar-gol": [
+  {
+   "name": "Sur Luspur",
+   "osm_id": 3552003884,
+   "lon": 72.4675113,
+   "lat": 36.0499623,
+   "river_km": 23.3
+  },
+  {
+   "name": "Baleem Laspur",
+   "osm_id": 4027213111,
+   "lon": 72.4465376,
+   "lat": 36.0638984,
+   "river_km": 25.7
+  },
+  {
+   "name": "Broke Laspur",
+   "osm_id": 4025996387,
+   "lon": 72.455531,
+   "lat": 36.0906661,
+   "river_km": 29.5
+  },
+  {
+   "name": "Phurat Laspur",
+   "osm_id": 4025913712,
+   "lon": 72.4577067,
+   "lat": 36.1004204,
+   "river_km": 30.0
+  }
+ ],
+ "zhagi-chhat": [],
+ "suroor-ojorik": [
+  {
+   "name": "Safaid Arkari",
+   "osm_id": 4009198693,
+   "lon": 71.6806433,
+   "lat": 36.2036224,
+   "river_km": 14.2
+  },
+  {
+   "name": "Purponi",
+   "osm_id": 4009198689,
+   "lon": 71.6765951,
+   "lat": 36.1988973,
+   "river_km": 14.8
+  },
+  {
+   "name": "Siyah Arkari",
+   "osm_id": 4009198703,
+   "lon": 71.6697275,
+   "lat": 36.1994223,
+   "river_km": 15.2
+  },
+  {
+   "name": "Afzalabad",
+   "osm_id": 4009196569,
+   "lon": 71.6750047,
+   "lat": 36.1872876,
+   "river_km": 16.5
+  },
+  {
+   "name": "Shol Lotkoh",
+   "osm_id": 4009198701,
+   "lon": 71.6758544,
+   "lat": 36.1574909,
+   "river_km": 20.0
+  },
+  {
+   "name": "Shali Lotkoh",
+   "osm_id": 4009198699,
+   "lon": 71.6699266,
+   "lat": 36.1391615,
+   "river_km": 22.6
+  },
+  {
+   "name": "Muzhigram Arkari",
+   "osm_id": 4009196583,
+   "lon": 71.6780452,
+   "lat": 36.1047224,
+   "river_km": 26.8
+  },
+  {
+   "name": "Pechoch",
+   "osm_id": 4009196588,
+   "lon": 71.6823324,
+   "lat": 36.092847,
+   "river_km": 28.2
+  }
+ ],
+ "madak-lasht": [
+  {
+   "name": "Istangole",
+   "osm_id": 4010641601,
+   "lon": 71.9598349,
+   "lat": 35.9625576,
+   "river_km": 17.1
+  },
+  {
+   "name": "Koghzi",
+   "osm_id": 3559510896,
+   "lon": 71.935775,
+   "lat": 35.9417663,
+   "river_km": 19.5
+  },
+  {
+   "name": "Barghuzi",
+   "osm_id": 3559510897,
+   "lon": 71.9342944,
+   "lat": 35.9485934,
+   "river_km": 19.7
+  },
+  {
+   "name": "Kuju Bala",
+   "osm_id": 4010494058,
+   "lon": 71.9042512,
+   "lat": 35.9436568,
+   "river_km": 22.8
+  },
+  {
+   "name": "Kuju Payeen",
+   "osm_id": 4009302950,
+   "lon": 71.8857834,
+   "lat": 35.936172,
+   "river_km": 25.0
+  },
+  {
+   "name": "Ragh",
+   "osm_id": 4009251653,
+   "lon": 71.8814938,
+   "lat": 35.9313726,
+   "river_km": 25.5
+  },
+  {
+   "name": "Kari Danin",
+   "osm_id": 4009196577,
+   "lon": 71.8488193,
+   "lat": 35.9204536,
+   "river_km": 30.0
+  }
+ ],
+ "darband": [
+  {
+   "name": "Mushin",
+   "osm_id": 4008934461,
+   "lon": 71.4334172,
+   "lat": 36.0092071,
+   "river_km": 7.6
+  },
+  {
+   "name": "Ushiyak",
+   "osm_id": 7287467929,
+   "lon": 71.4405488,
+   "lat": 36.0074526,
+   "river_km": 8.4
+  },
+  {
+   "name": "Gohik",
+   "osm_id": 4008934456,
+   "lon": 71.4552727,
+   "lat": 36.0067017,
+   "river_km": 9.6
+  },
+  {
+   "name": "Birzin",
+   "osm_id": 12508944423,
+   "lon": 71.4571794,
+   "lat": 35.999517,
+   "river_km": 10.2
+  },
+  {
+   "name": "Ughuti",
+   "osm_id": 12508944607,
+   "lon": 71.4635522,
+   "lat": 36.0045024,
+   "river_km": 10.3
+  },
+  {
+   "name": "Sastik",
+   "osm_id": 12508944422,
+   "lon": 71.4585045,
+   "lat": 35.9959711,
+   "river_km": 10.6
+  },
+  {
+   "name": "Gufti",
+   "osm_id": 12508944394,
+   "lon": 71.476155,
+   "lat": 35.9953251,
+   "river_km": 12.2
+  },
+  {
+   "name": "Naugh Phhatti",
+   "osm_id": 12508944397,
+   "lon": 71.4811664,
+   "lat": 35.9964659,
+   "river_km": 12.6
+  },
+  {
+   "name": "Ghalok",
+   "osm_id": 12508944395,
+   "lon": 71.4830521,
+   "lat": 35.9943492,
+   "river_km": 12.7
+  },
+  {
+   "name": "Parabak",
+   "osm_id": 4008934467,
+   "lon": 71.4882643,
+   "lat": 35.9914478,
+   "river_km": 13.5
+  },
+  {
+   "name": "Khalarik",
+   "osm_id": 12508944396,
+   "lon": 71.4878597,
+   "lat": 35.9939232,
+   "river_km": 13.5
+  },
+  {
+   "name": "Khugick Lotkoh",
+   "osm_id": 4008934459,
+   "lon": 71.498608,
+   "lat": 35.9862678,
+   "river_km": 14.8
+  },
+  {
+   "name": "Rui",
+   "osm_id": 4008934468,
+   "lon": 71.5046135,
+   "lat": 35.9893681,
+   "river_km": 15.1
+  },
+  {
+   "name": "What",
+   "osm_id": 12508944869,
+   "lon": 71.5186167,
+   "lat": 35.985428,
+   "river_km": 16.5
+  },
+  {
+   "name": "Kuch",
+   "osm_id": 12508944899,
+   "lon": 71.5247021,
+   "lat": 35.982758,
+   "river_km": 17.2
+  },
+  {
+   "name": "Zhiture",
+   "osm_id": 4008934475,
+   "lon": 71.5323143,
+   "lat": 35.9873083,
+   "river_km": 18.1
+  },
+  {
+   "name": "Jitur",
+   "osm_id": 12508944901,
+   "lon": 71.531501,
+   "lat": 35.9877874,
+   "river_km": 18.1
+  },
+  {
+   "name": "Burbuno",
+   "osm_id": 4008934450,
+   "lon": 71.5444371,
+   "lat": 35.987061,
+   "river_km": 19.2
+  },
+  {
+   "name": "Yorjogh",
+   "osm_id": 12508944388,
+   "lon": 71.5454618,
+   "lat": 35.974278,
+   "river_km": 19.3
+  },
+  {
+   "name": "Beshqeer Bala",
+   "osm_id": 12508944390,
+   "lon": 71.5538772,
+   "lat": 35.9778777,
+   "river_km": 19.6
+  },
+  {
+   "name": "Izh",
+   "osm_id": 12508944387,
+   "lon": 71.5574201,
+   "lat": 35.9878432,
+   "river_km": 20.5
+  },
+  {
+   "name": "Garam Chasma",
+   "osm_id": 4008934454,
+   "lon": 71.5597728,
+   "lat": 35.9935183,
+   "river_km": 20.9
+  },
+  {
+   "name": "Chirvil",
+   "osm_id": 4008750995,
+   "lon": 71.5667642,
+   "lat": 35.9959654,
+   "river_km": 21.6
+  },
+  {
+   "name": "Chirvill",
+   "osm_id": 12508944903,
+   "lon": 71.5679574,
+   "lat": 35.9983717,
+   "river_km": 21.8
+  },
+  {
+   "name": "Murigajal",
+   "osm_id": 4008733362,
+   "lon": 71.5726173,
+   "lat": 35.9948248,
+   "river_km": 22.2
+  },
+  {
+   "name": "Turi Gajal",
+   "osm_id": 12508944902,
+   "lon": 71.5798545,
+   "lat": 35.994004,
+   "river_km": 22.8
+  },
+  {
+   "name": "Mizhigram",
+   "osm_id": 4007323820,
+   "lon": 71.6193287,
+   "lat": 36.008154,
+   "river_km": 27.0
+  },
+  {
+   "name": "Ucho",
+   "osm_id": 4007363544,
+   "lon": 71.6256703,
+   "lat": 36.0063777,
+   "river_km": 27.5
+  },
+  {
+   "name": "Bespun",
+   "osm_id": 12508944904,
+   "lon": 71.6469504,
+   "lat": 36.0093013,
+   "river_km": 29.7
+  },
+  {
+   "name": "Mogh",
+   "osm_id": 4007312177,
+   "lon": 71.6543542,
+   "lat": 36.0125926,
+   "river_km": 29.9
+  }
+ ],
+ "darkut": [
+  {
+   "name": "Darkut",
+   "osm_id": 4023015414,
+   "lon": 73.4353263,
+   "lat": 36.645692,
+   "river_km": 3.1
+  },
+  {
+   "name": "Umelsat",
+   "osm_id": 4021799910,
+   "lon": 73.4377506,
+   "lat": 36.5650332,
+   "river_km": 13.2
+  },
+  {
+   "name": "Tirsat",
+   "osm_id": 4020926953,
+   "lon": 73.4295583,
+   "lat": 36.5460238,
+   "river_km": 16.1
+  },
+  {
+   "name": "Hundur",
+   "osm_id": 4019713440,
+   "lon": 73.413828,
+   "lat": 36.5156151,
+   "river_km": 20.6
+  },
+  {
+   "name": "Barkulti",
+   "osm_id": 4016234574,
+   "lon": 73.3941042,
+   "lat": 36.4788991,
+   "river_km": 25.4
+  }
+ ],
+ "atro-sar": [
+  {
+   "name": "Handis",
+   "osm_id": 11465101228,
+   "lon": 73.7445525,
+   "lat": 36.5677649,
+   "river_km": 16.8
+  },
+  {
+   "name": "Howar",
+   "osm_id": 11465101229,
+   "lon": 73.7949972,
+   "lat": 36.5689031,
+   "river_km": 21.4
+  },
+  {
+   "name": "Gutulti",
+   "osm_id": 4012085027,
+   "lon": 73.7954579,
+   "lat": 36.5647157,
+   "river_km": 21.7
+  },
+  {
+   "name": "Faizabad Ishkhoman",
+   "osm_id": 4012085047,
+   "lon": 73.8290377,
+   "lat": 36.5351163,
+   "river_km": 26.2
+  },
+  {
+   "name": "Ishkoman Payeen",
+   "osm_id": 4012085235,
+   "lon": 73.8188963,
+   "lat": 36.5316876,
+   "river_km": 26.4
+  },
+  {
+   "name": "Tushkin",
+   "osm_id": 4012085050,
+   "lon": 73.8511251,
+   "lat": 36.5165392,
+   "river_km": 29.4
+  },
+  {
+   "name": "Dalti",
+   "osm_id": 4012083187,
+   "lon": 73.8458726,
+   "lat": 36.5015513,
+   "river_km": 30.0
+  }
+ ],
+ "chatorkhand": [
+  {
+   "name": "Birgal / Kuchdeh",
+   "osm_id": 4012067857,
+   "lon": 73.8327152,
+   "lat": 36.3294613,
+   "river_km": 14.0
+  },
+  {
+   "name": "Phamani",
+   "osm_id": 4012068389,
+   "lon": 73.814511,
+   "lat": 36.3078653,
+   "river_km": 18.1
+  },
+  {
+   "name": "Hasis",
+   "osm_id": 4012067350,
+   "lon": 73.7907787,
+   "lat": 36.2888279,
+   "river_km": 21.9
+  },
+  {
+   "name": "Hatoon/Mayoon",
+   "osm_id": 3997319257,
+   "lon": 73.7563146,
+   "lat": 36.2659331,
+   "river_km": 26.6
+  }
+ ],
+ "khukhush": [
+  {
+   "name": "Bersat",
+   "osm_id": 3994644340,
+   "lon": 72.6956848,
+   "lat": 36.1643211,
+   "river_km": 25.0
+  },
+  {
+   "name": "Helti Teru",
+   "osm_id": 3994648233,
+   "lon": 72.7298183,
+   "lat": 36.1632083,
+   "river_km": 28.1
+  }
+ ],
+ "rama": [
+  {
+   "name": "Rama",
+   "osm_id": 3736366110,
+   "lon": 74.8033193,
+   "lat": 35.3547751,
+   "river_km": 3.6
+  },
+  {
+   "name": "Chongra",
+   "osm_id": 4012106577,
+   "lon": 74.8351189,
+   "lat": 35.3637622,
+   "river_km": 6.4
+  },
+  {
+   "name": "Astore",
+   "osm_id": 2777265389,
+   "lon": 74.8569804,
+   "lat": 35.3566152,
+   "river_km": 8.9
+  },
+  {
+   "name": "Lous Bala",
+   "osm_id": 12540384400,
+   "lon": 74.8674023,
+   "lat": 35.3661938,
+   "river_km": 11.6
+  },
+  {
+   "name": "Lous Pain",
+   "osm_id": 12540384399,
+   "lon": 74.8619443,
+   "lat": 35.3712165,
+   "river_km": 12.4
+  },
+  {
+   "name": "Harchu",
+   "osm_id": 4002650421,
+   "lon": 74.7961361,
+   "lat": 35.4502759,
+   "river_km": 24.5
+  },
+  {
+   "name": "Luksum",
+   "osm_id": 12540819996,
+   "lon": 74.7959738,
+   "lat": 35.4522729,
+   "river_km": 24.8
+  }
+ ],
+ "rupal": [
+  {
+   "name": "Yakme",
+   "osm_id": 6193808944,
+   "lon": 74.6762448,
+   "lat": 35.2053342,
+   "river_km": 7.4
+  },
+  {
+   "name": "Zili Rupal",
+   "osm_id": 6193808928,
+   "lon": 74.6914744,
+   "lat": 35.2115625,
+   "river_km": 8.6
+  },
+  {
+   "name": "Rupal",
+   "osm_id": 2679647321,
+   "lon": 74.7024222,
+   "lat": 35.2191175,
+   "river_km": 10.7
+  },
+  {
+   "name": "Ganaloi Shong",
+   "osm_id": 6193808922,
+   "lon": 74.7131467,
+   "lat": 35.2341137,
+   "river_km": 12.3
+  },
+  {
+   "name": "Gotme",
+   "osm_id": 6193808926,
+   "lon": 74.7279739,
+   "lat": 35.2243069,
+   "river_km": 13.6
+  },
+  {
+   "name": "Shame Bari",
+   "osm_id": 6193808927,
+   "lon": 74.7262359,
+   "lat": 35.2271728,
+   "river_km": 13.6
+  },
+  {
+   "name": "Tarshing",
+   "osm_id": 835525830,
+   "lon": 74.7335875,
+   "lat": 35.2348022,
+   "river_km": 14.5
+  },
+  {
+   "name": "Nihke",
+   "osm_id": 6193808925,
+   "lon": 74.7402477,
+   "lat": 35.2370406,
+   "river_km": 15.2
+  },
+  {
+   "name": "Zaipur",
+   "osm_id": 3559639583,
+   "lon": 74.7476433,
+   "lat": 35.2296468,
+   "river_km": 15.7
+  },
+  {
+   "name": "Zaipur Pain",
+   "osm_id": 6193848782,
+   "lon": 74.7618556,
+   "lat": 35.2295391,
+   "river_km": 17.3
+  },
+  {
+   "name": "Churit",
+   "osm_id": 3559639584,
+   "lon": 74.7699378,
+   "lat": 35.2307335,
+   "river_km": 18.0
+  },
+  {
+   "name": "Rehmanpur Bala",
+   "osm_id": 6193848784,
+   "lon": 74.7928405,
+   "lat": 35.2203541,
+   "river_km": 21.0
+  },
+  {
+   "name": "Tareze",
+   "osm_id": 6193848783,
+   "lon": 74.8013055,
+   "lat": 35.2220983,
+   "river_km": 21.7
+  },
+  {
+   "name": "Rampur",
+   "osm_id": 6193849085,
+   "lon": 74.803741,
+   "lat": 35.2176106,
+   "river_km": 22.1
+  },
+  {
+   "name": "Rehmanpur Pain",
+   "osm_id": 5337441791,
+   "lon": 74.8048353,
+   "lat": 35.2076003,
+   "river_km": 22.7
+  },
+  {
+   "name": "Dangat",
+   "osm_id": 6193848780,
+   "lon": 74.8223448,
+   "lat": 35.2161293,
+   "river_km": 24.0
+  },
+  {
+   "name": "Parizhot",
+   "osm_id": 6193848781,
+   "lon": 74.826411,
+   "lat": 35.2125968,
+   "river_km": 24.2
+  },
+  {
+   "name": "Shikalat",
+   "osm_id": 6193848779,
+   "lon": 74.8450684,
+   "lat": 35.2180226,
+   "river_km": 26.4
+  },
+  {
+   "name": "Bulashbar",
+   "osm_id": 11505199548,
+   "lon": 74.8499365,
+   "lat": 35.2246359,
+   "river_km": 27.4
+  },
+  {
+   "name": "Kamrot",
+   "osm_id": 11505196662,
+   "lon": 74.8528803,
+   "lat": 35.2318927,
+   "river_km": 28.3
+  }
+ ],
+ "kharmang": [
+  {
+   "name": "Piun",
+   "osm_id": 7572535111,
+   "lon": 76.5939475,
+   "lat": 34.9467907,
+   "river_km": 19.9
+  },
+  {
+   "name": "Partook",
+   "osm_id": 7572535114,
+   "lon": 76.5837365,
+   "lat": 34.9548352,
+   "river_km": 21.3
+  },
+  {
+   "name": "Hassanabad",
+   "osm_id": 7572535115,
+   "lon": 76.5418135,
+   "lat": 34.9712624,
+   "river_km": 25.9
+  },
+  {
+   "name": "Marcha",
+   "osm_id": 13191652411,
+   "lon": 76.5343527,
+   "lat": 34.9873142,
+   "river_km": 27.9
+  },
+  {
+   "name": "Ameerabad",
+   "osm_id": 13284034806,
+   "lon": 76.5187846,
+   "lat": 35.0002872,
+   "river_km": 29.9
+  }
+ ]
+}

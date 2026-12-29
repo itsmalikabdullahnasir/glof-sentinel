@@ -43,12 +43,14 @@ class Terrain:
             return cls(z["height"].astype("float32"), Affine(*z["affine"]))
 
 
-def fetch_terrain(bounds: tuple[float, float, float, float]) -> Terrain:
+def fetch_terrain(
+    bounds: tuple[float, float, float, float], reach: int = REACH, pixel: int = PIXEL
+) -> Terrain:
     """Read the Copernicus 30 m elevation model around UTM bounds."""
-    west, south = (v // PIXEL * PIXEL - REACH for v in bounds[:2])
-    east, north = (-(-v // PIXEL) * PIXEL + REACH for v in bounds[2:])
-    affine = Affine(PIXEL, 0, west, 0, -PIXEL, north)
-    shape = (round((north - south) / PIXEL), round((east - west) / PIXEL))
+    west, south = (v // pixel * pixel - reach for v in bounds[:2])
+    east, north = (-(-v // pixel) * pixel + reach for v in bounds[2:])
+    affine = Affine(pixel, 0, west, 0, -pixel, north)
+    shape = (round((north - south) / pixel), round((east - west) / pixel))
     to_wgs = Transformer.from_crs(UTM, 4326, always_xy=True)
     found = pystac_client.Client.open(STAC).search(
         collections=["cop-dem-glo-30"], bbox=to_wgs.transform_bounds(west, south, east, north)
