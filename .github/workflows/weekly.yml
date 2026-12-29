@@ -39,13 +39,18 @@ jobs:
       - name: Measure new images
         id: measure
         run: python -W ignore pipeline/scripts/weekly_update.py
+      - name: Update website images and summary
+        if: ${{ !cancelled() && steps.measure.outcome != 'skipped' }}
+        run: |
+          python pipeline/scripts/summarise.py
+          python -W ignore pipeline/scripts/export_views.py
       # Runs after a failure too: what was measured is kept, and the run still shows as failed.
       - name: Save results
         if: ${{ !cancelled() && steps.measure.outcome != 'skipped' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/observations
+          git add data/observations data/views data/summary.json
           if git diff --cached --quiet; then
             echo "Nothing to save"
             exit 0
@@ -55,3 +60,10 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           { echo '```json'; cat data/observations/last_run.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Private review flags. Without the two secrets this step does nothing.
+      - name: Upload to the database
+        if: ${{ !cancelled() && steps.measure.outcome != 'skipped' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python pipeline/scripts/upload.py
