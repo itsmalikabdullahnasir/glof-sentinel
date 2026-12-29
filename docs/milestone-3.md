@@ -222,3 +222,52 @@ Radar at Attabad now just passes the usable mark on one orbit (overlap 0.71, are
 - **April and May** were not tested.
 
 Data: [test result](results/winter_test_s2-1.1.md) and the other `s2-1.1` files in [results](results).
+
+# Part 5: twenty lakes over two years
+
+29 December 2026. Optical method `s2-1.1`, unchanged. 4,202 images of 20 lakes, 30 December 2024 to 27 or 28 December 2026.
+
+**In short:** Chatiboi grew by nearly half in a year, and the automatic comparison missed it. No other lake changed clearly. Cloud shadow still produces a few trusted false jumps.
+
+## What was measured
+
+| Result | Images |
+|---|---|
+| Lake area given | 1,766, of which 1,063 trusted (high or medium confidence) |
+| Cloudy | 1,744 |
+| Frozen | 656 |
+| In mountain shadow | 36 |
+
+There was no usable satellite pass in 25 of 2,080 lake-weeks. Every other week has a measurement or a stated reason for the gap.
+
+![Measured area of 20 lakes](images/two_years.png)
+
+The rule for comparing late summer 2025 with 2026 was committed before any result was seen. Its results are in the [summary table](results/two_year/summary.md), with every reading beside it.
+
+## What the images show
+
+All of this was checked by eye after the run, so it explains the results but does not test the method.
+
+- **Chatiboi, Chitral:** the rule said "no clear change" (0.249 to 0.277 km²), and that is wrong. In 2025 the glacier still covered part of the search area, and the method counted its dark front as water. Outlined by hand, the water covered about 0.20 km² on 1 October 2025, give or take 0.03. On 4 October 2026 it measured 0.28 km², when the outline matched the shore. That is growth of about 45%. All 2025 areas for this lake are too large, including the trusted ones.
+- **Badswat:** the late summer median rose from 0.72 to 0.88 km², which is within the uncertainty. The lake swings between about 0.35 and 0.90 km² every year, so the dates of the clear images matter.
+- **Shisper:** no lake in either summer. The four largest readings, up to 0.36 km², are all cloud shadow and all low confidence.
+- **Passu:** a small, muddy lake that fills each summer to about 0.07 to 0.08 km². Every summer reading is low confidence, so it cannot be compared.
+- **Seasonal lakes:** Rama, Madak Lasht, Chatorkhand, Kharmang and Attabad all shrink from late summer. They must be compared at the same time of year.
+
+## Trusted readings that jump
+
+Of 903 trusted readings with at least three trusted neighbours within 20 days (Shisper and Passu left out), 18 differ from those neighbours by more than 20%.
+
+- **7 are false growth from cloud shadow:** Bashkar Gol, Zhagi Chhat, Suroor Ojorik, Rupal and three at Madak Lasht. One of them was rated high confidence and showed more than twice the real area.
+- **The other 3 upward jumps are real** changes, at Badswat and Chatorkhand.
+- **The 8 downward ones** are a mix of ice or new snow over part of the lake, missed water, and real change.
+
+A growth flag will therefore need a second image that agrees, as shrinkage flags already did. [PLAN.md](../PLAN.md) is updated.
+
+## Limits
+
+- **Glacier fronts:** the method cannot separate bare glacier ice from water. Chatiboi's search area follows the ice edge of 4 October 2026, so if the glacier retreats further, new water outside it will be missed until the area is redrawn. If it advances, ice will be counted as water again.
+- **Lakes that outgrow their search area** are cut off at its edge, 100 to 150 m beyond the 2020 outline.
+- **Winter:** most lakes give no trusted reading from December to April.
+- **Lake matching:** SUPARCO publishes no coordinates, so the match to its list is mine. Areas agree well (typically within 4%), but nobody at SUPARCO has confirmed it.
+- **Two summers** are too few to show a trend.
