@@ -2,19 +2,22 @@ import { apply, lookAt, type Mat, perspective, times, type Vec } from "@/game/ma
 import { type Grid, heightAt, openSky } from "./grid";
 
 const FLOOR = -0.16;
-const FOV = 0.62;
+export const FOV = 0.62;
 
-const VERTEX = `#version 300 es
+const vertex = (declare = "", move = "") => `#version 300 es
 in vec3 at; in vec4 more; // normal, then open sky (or -1 for the cut sides)
 uniform mat4 view; uniform vec3 eye;
+${declare}
 out vec3 p; out vec3 n; out float sky; out float far;
-void main() { p = at; n = more.xyz; sky = more.w; far = distance(eye, at); gl_Position = view * vec4(at, 1.0); }`;
+void main() { p = at; n = more.xyz; sky = more.w; ${move} far = distance(eye, p); gl_Position = view * vec4(p, 1.0); }`;
 
-const FRAGMENT = `#version 300 es
+/** `declare` and `paint` let another scene paint over the land, see flood/scene.ts. */
+const fragment = (declare = "", paint = "") => `#version 300 es
 precision highp float;
 in vec3 p; in vec3 n; in float sky; in float far;
 uniform sampler2D photo, film; uniform vec4 frame; uniform vec3 eye; uniform float time, water; uniform vec3 air;
 out vec4 color;
+${declare}
 float wave(vec2 q) { return 0.6 * sin(dot(q, vec2(171.0, 63.0)) + time * 1.1) + 0.5 * sin(dot(q, vec2(-97.0, 211.0)) - time * 0.9) + 0.4 * sin(dot(q, vec2(283.0, -149.0)) + time * 1.6); }
 void main() {
   if (sky < -0.5) { // the cut side of the block
@@ -44,16 +47,18 @@ void main() {
     lit = mix(lit, mix(ice, lake, m.g), m.r * 0.94);
     lit = mix(lit, mix(vec3(1.0), vec3(1.0, 0.88, 0.3), m.g), m.b * 0.95);
   }
+  ${paint}
   lit = mix(lit, air, clamp((far - 2.0) * 0.09, 0.0, 0.3));
   color = vec4(pow(lit, vec3(0.62)), 1.0);
 }`;
 
+export type Extra = { vertex: [string, string]; fragment: [string, string]; names: string[] };
 export type Camera = { yaw: number; pitch: number; distance: number; at: Vec };
 
 export class LandScene {
-  private gl: WebGL2RenderingContext;
-  private program: WebGLProgram;
-  private spots: Record<string, WebGLUniformLocation | null> = {};
+  protected gl: WebGL2RenderingContext;
+  protected program: WebGLProgram;
+  protected spots: Record<string, WebGLUniformLocation | null> = {};
   private count = 0;
   private photo: WebGLTexture | null = null;
   private film: WebGLTexture | null = null;
@@ -61,12 +66,12 @@ export class LandScene {
   view: Mat = new Float32Array(16);
   eye: Vec = [0, 1, 2];
 
-  constructor(private canvas: HTMLCanvasElement, private grid: Grid, picture: TexImageSource, private frame: number[]) {
+  constructor(protected canvas: HTMLCanvasElement, protected grid: Grid, picture: TexImageSource, private frame: number[], extra?: Extra) {
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) throw new Error("no webgl");
     this.gl = gl;
     const program = (this.program = gl.createProgram()!);
-    for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+    for (const [kind, source] of [[gl.VERTEX_SHADER, vertex(...(extra?.vertex ?? []))], [gl.FRAGMENT_SHADER, fragment(...(extra?.fragment ?? []))]] as const) {
       const shader = gl.createShader(kind)!;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
@@ -75,14 +80,14 @@ export class LandScene {
     }
     gl.linkProgram(program);
     gl.useProgram(program);
-    for (const name of ["view", "eye", "photo", "film", "frame", "time", "water", "air"]) this.spots[name] = gl.getUniformLocation(program, name);
+    for (const name of ["view", "eye", "photo", "film", "frame", "time", "water", "air", ...(extra?.names ?? [])]) this.spots[name] = gl.getUniformLocation(program, name);
     this.build();
     this.photo = this.texture(picture, true);
     this.film = this.texture(new ImageData(1, 1), false);
     gl.enable(gl.DEPTH_TEST);
   }
 
-  private texture(source: TexImageSource, small: boolean) {
+  protected texture(source: TexImageSource, small: boolean) {
     const { gl } = this;
     const made = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, made);
@@ -164,6 +169,8 @@ export class LandScene {
     if (Math.abs(eye[0]) < 1.05 && Math.abs(eye[2]) < 1.05) eye[1] = Math.max(eye[1], heightAt(this.grid, eye[0], eye[2]) + 0.03);
     this.eye = eye;
     this.view = times(perspective(FOV, w / h, 0.02, 30), lookAt(eye, camera.at));
+    gl.useProgram(this.program);
+    gl.bindVertexArray(null);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(spots.view, false, this.view);
@@ -178,8 +185,12 @@ export class LandScene {
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, this.film);
     gl.uniform1i(spots.film, 1);
+    this.before();
     gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_INT, 0);
   }
+
+  /** For scenes that add to this one: set your own uniforms here. */
+  protected before() {}
 
   /** Where a point is on the canvas, in CSS pixels, or null when it is behind us. */
   project(p: Vec): [number, number] | null {

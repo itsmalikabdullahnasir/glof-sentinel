@@ -70,6 +70,25 @@ export function standAt(grid: Grid, lake: [number, number, number], peak: [numbe
   return { yaw: across, pitch: 0.7, distance: 1 };
 }
 
+/** Where a line of sight from `eye` along `way` first meets the ground, or null. */
+export function meet(grid: Grid, eye: [number, number, number], way: [number, number, number]): [number, number] | null {
+  let before = 0;
+  for (let t = 0.02; t < 9; t += 0.006) {
+    const [x, y, z] = [eye[0] + way[0] * t, eye[1] + way[1] * t, eye[2] + way[2] * t];
+    if (Math.abs(x) <= 1 && Math.abs(z) <= 1 && y < heightAt(grid, x, z)) {
+      let [a, b] = [before, t];
+      for (let k = 0; k < 12; k++) {
+        const m = (a + b) / 2;
+        if (eye[1] + way[1] * m < heightAt(grid, eye[0] + way[0] * m, eye[2] + way[2] * m)) b = m;
+        else a = m;
+      }
+      return [eye[0] + way[0] * b, eye[2] + way[2] * b];
+    }
+    before = t;
+  }
+  return null;
+}
+
 /** Whether the ground hides `to` from `from`. */
 export function hidden(grid: Grid, from: [number, number, number], to: [number, number, number]): boolean {
   for (let k = 1; k < 48; k++) {
