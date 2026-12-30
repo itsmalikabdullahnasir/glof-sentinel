@@ -41,6 +41,7 @@ JRC Global Surface Water 1984-2020 (European Commission Joint Research Centre an
 |---|---|---|
 | `summary.json` | `summarise.py` | Latest trusted area and late summer comparison of each lake |
 | `views/` | `export_views.py` | One late summer image and lake outline per lake and year |
+| `land/` | `export_land.py` | The ground around each lake for the 3D view: heights as a PNG (metres above the lowest point = (red × 256 + green) / 10), a satellite picture and `land.json`. Contains Copernicus DEM GLO-30 and modified Sentinel-2 data |
 | `settlements.json` | `find_settlements.py` | OpenStreetMap places near the river, up to 30 km below each lake. Not a flood zone. © OpenStreetMap contributors, ODbL |
 | `lake_notes.json` | written by hand | A short note on each lake |
 | `validation/hand_outlines.geojson` | drawn by hand | Chatiboi on 1 October 2025, where the method counted glacier ice as water |
