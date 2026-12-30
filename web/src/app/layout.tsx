@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 const NAV = [
   ["/", "Lakes"],
   ["/play", "Play"],
+  ["/3d", "3D"],
   ["/methods", "How it works"],
   ["/data", "Data"],
 ] as const;

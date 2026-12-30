@@ -13,6 +13,7 @@ mkdirSync(join(files, "observations"));
 for (const name of readdirSync(join(data, "views"))) {
   if (name.endsWith(".webp")) cpSync(join(data, "views", name), join(files, "views", name));
 }
+cpSync(join(data, "land"), join(files, "land"), { recursive: true });
 for (const name of readdirSync(join(data, "observations"))) {
   if (name.endsWith(".csv")) {
     cpSync(join(data, "observations", name), join(files, "observations", name));

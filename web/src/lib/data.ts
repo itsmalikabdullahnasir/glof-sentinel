@@ -1,6 +1,7 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Land } from "@/land/grid";
 import { dayOf, makeFilm } from "./film";
 import type { Lake, Observation, Settlement, Status, View } from "./types";
 
@@ -19,6 +20,8 @@ const settlements = json<Record<string, Settlement[]>>("settlements.json");
 
 export const getNote = (slug: string) => notes[slug];
 export const getSettlements = (slug: string) => settlements[slug] ?? [];
+const land = json<Record<string, Land>>("land/land.json");
+export const getLand = (slug: string) => land[slug];
 export const getViews = (slug: string) => json<Record<string, View>>(`views/${slug}.json`);
 
 export function getObservations(slug: string): Observation[] {
