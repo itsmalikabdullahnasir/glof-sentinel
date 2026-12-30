@@ -38,6 +38,12 @@ On [the play page](https://glof-sentinel.vercel.app/play) a lake breaks its dam 
 - The water is a real flow simulation on the drawn valley ([water.ts](web/src/game/water.ts)). The rules are in [rules.ts](web/src/game/rules.ts), and tests check that the two agree.
 - Village names and river distances come from OpenStreetMap. **Everything else is simplified for play**, people and times included. It is not a flood map.
 
+## Turn the water
+
+![A flood runs through the valley of Passu in the game](docs/images/website_flood.jpg)
+
+On [the flood page](https://glof-sentinel.vercel.app/flood) water runs over the real mountains in 3D, and you draw walls and dig channels to keep homes dry. There are 12 valleys, or you pour water wherever you like. The water follows the local inertia equations of the flood model [LISFLOOD-FP 8.0](https://gmd.copernicus.org/articles/14/3577/2021/) and is checked in `web/tests/flood.test.ts` (no water is lost, a pond stays still, an even slope matches Manning's formula). The homes and the floods are made up. **It is not a flood map.** `web/scripts/flood-levels.mjs` places the homes and plays every level with a careless, a random and a careful player.
+
 ## The lakes in 3D
 
 ![The lake in the Rupal valley, below Nanga Parbat](docs/images/website_3d.jpg)

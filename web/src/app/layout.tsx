@@ -21,6 +21,7 @@ const NAV = [
   ["/", "Lakes"],
   ["/play", "Play"],
   ["/3d", "3D"],
+  ["/flood", "Flood"],
   ["/methods", "How it works"],
   ["/data", "Data"],
 ] as const;
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="font-display text-xl font-bold tracking-tight">
               GLOF Sentinel
             </Link>
-            <nav aria-label="Main" className="flex gap-5 sm:gap-6">
+            <nav aria-label="Main" className="flex gap-4 sm:gap-6">
               {NAV.map(([href, label]) => (
                 <Link key={href} href={href} className="py-1 hover:text-lake hover:underline">
                   {label}

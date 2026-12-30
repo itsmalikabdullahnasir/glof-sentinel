@@ -101,6 +101,32 @@ export default function Home() {
       <section className="relative mt-14 overflow-hidden rounded-lg bg-ink text-white">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
         <img
+          src={`${BASE}/flood.webp`}
+          alt="A flood runs through a real mountain valley in 3D. Some of the small red houses are already under water."
+          width={1600}
+          height={600}
+          loading="lazy"
+          className="h-64 w-full object-cover object-[60%_50%] sm:h-[27rem]"
+        />
+        <div className="p-5 sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex sm:items-end sm:justify-between sm:gap-10 sm:bg-ink/85 sm:px-8 sm:py-6">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">Turn the water</h2>
+            <p className="mt-2 max-w-2xl text-milk">
+              A lake breaks out over real mountains. Draw walls, dig channels and keep the homes dry. Or just
+              hold your finger on a peak and watch where the water goes.
+            </p>
+          </div>
+          <Link
+            href="/flood"
+            className="mt-4 inline-block shrink-0 rounded-md bg-amber px-6 py-3 font-semibold text-umber hover:bg-white sm:mt-0"
+          >
+            Stop the flood
+          </Link>
+        </div>
+      </section>
+      <section className="relative mt-6 overflow-hidden rounded-lg bg-ink text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+        <img
           src={`${BASE}/lakes3d.webp`}
           alt="The lake of Bashkar Gol in 3D, blue between steep brown mountains."
           width={1600}
