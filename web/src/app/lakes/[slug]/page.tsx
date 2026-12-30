@@ -54,6 +54,11 @@ export default async function LakePage({ params }: Props) {
     <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
       <p className="text-muted">{lake.region}</p>
       <h1 className="mt-1 text-4xl font-bold sm:text-5xl">{lake.name}</h1>
+      <p className="mt-3">
+        <Link href={`/3d/${lake.slug}`} className="link">
+          See it in 3D
+        </Link>
+      </p>
       <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-[3fr_2fr]">
         <div>
           {film ? (

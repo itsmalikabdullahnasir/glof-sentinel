@@ -101,6 +101,32 @@ export default function Home() {
       <section className="relative mt-14 overflow-hidden rounded-lg bg-ink text-white">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
         <img
+          src={`${BASE}/lakes3d.webp`}
+          alt="The lake of Bashkar Gol in 3D, blue between steep brown mountains."
+          width={1600}
+          height={600}
+          loading="lazy"
+          className="h-64 w-full object-cover object-[48%_40%] sm:h-[27rem]"
+        />
+        <div className="p-5 sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex sm:items-end sm:justify-between sm:gap-10 sm:bg-ink/85 sm:px-8 sm:py-6">
+          <div>
+            <h2 className="text-2xl font-bold sm:text-3xl">Fly to the lakes</h2>
+            <p className="mt-2 max-w-2xl text-milk">
+              The real mountains around all {lakes.length} lakes in 3D, true to scale. Turn them, go down to the
+              shore and watch two years of water pass.
+            </p>
+          </div>
+          <Link
+            href="/3d"
+            className="mt-4 inline-block shrink-0 rounded-md bg-amber px-6 py-3 font-semibold text-umber hover:bg-white sm:mt-0"
+          >
+            Open the 3D lakes
+          </Link>
+        </div>
+      </section>
+      <section className="relative mt-6 overflow-hidden rounded-lg bg-ink text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+        <img
           src={`${BASE}/valley.webp`}
           alt="The valley of the game at night: a flood comes out of the cloud towards a village with lit windows and a bridge."
           width={1600}

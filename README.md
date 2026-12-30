@@ -38,6 +38,16 @@ On [the play page](https://glof-sentinel.vercel.app/play) a lake breaks its dam 
 - The water is a real flow simulation on the drawn valley ([water.ts](web/src/game/water.ts)). The rules are in [rules.ts](web/src/game/rules.ts), and tests check that the two agree.
 - Village names and river distances come from OpenStreetMap. **Everything else is simplified for play**, people and times included. It is not a flood map.
 
+## The lakes in 3D
+
+![The lake in the Rupal valley, below Nanga Parbat](docs/images/website_3d.jpg)
+
+`/3d` shows the ground around every lake as a model you can turn: a 12 km square with the heights
+of the Copernicus elevation model, true to scale, and the colours of the late summer Sentinel-2
+image. The two year film runs on the water. `pipeline/scripts/export_land.py` makes the squares.
+Limits: the heights were measured from 2010 to 2015, so newer ground such as fresh moraines is not in
+them, and the lake surface is drawn flat at one height.
+
 ## The films
 
 The home page and each lake page play two years of trusted readings. Only the areas and the two late summer outlines are measured. On other days the shore is moved in or out from those outlines until it covers the measured area ([shore.ts](web/src/lib/shore.ts)). Shisper and Passu have no trusted reading with water, so they have no film.
